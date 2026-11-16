@@ -1,0 +1,13 @@
+preprocessing:
+  database_path: "x"
+  recipe-filters:
+  # the least number of ingredients a recipe must have to be included in the dataset
+  min-ingredients: 3 
+  
+  # the least number of sites a ingredient must appear in to be included in the dataset
+  min-domains: 3 
+
+  # if True, recipies aren't filteres
+  # if False, 
+  double_recipies: False
+

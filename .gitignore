@@ -1,0 +1,5 @@
+# ignore the bigger data files
+data.nosynch/
+
+# ignore the venv
+.network-science/
