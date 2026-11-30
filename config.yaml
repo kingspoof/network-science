@@ -1,13 +1,14 @@
 preprocessing:
-  database_path: "x"
+  database_path: "/Users/lucien/Desktop/recipies-crawler/data.nosync/recipes.db"
+  output_path: "/Users/lucien/Desktop/network-science/data.nosynch/"
   recipe-filters:
-  # the least number of ingredients a recipe must have to be included in the dataset
-  min-ingredients: 3 
-  
-  # the least number of sites a ingredient must appear in to be included in the dataset
-  min-domains: 3 
+    # the least amount of times a recipie needs to be mentioned
+    min-mentions: 15
 
-  # if True, recipies aren't filteres
-  # if False, 
-  double_recipies: False
+    # the minimum number of ingredients a qualifying recipie must have
+    min-ingredients: 3
+
+    # if True, recipies aren't filteres
+    # if False, 
+    double_recipies: False
 
