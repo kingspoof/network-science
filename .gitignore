@@ -3,3 +3,6 @@ data.nosynch/
 
 # ignore the venv
 .network-science/
+
+# Claude Code folder
+.claude/
