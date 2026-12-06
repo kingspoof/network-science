@@ -111,3 +111,9 @@ webcolors==25.10.0
 webencodings==0.6.1
 websocket-client==1.9.2
 widgetsnbextension==4.0.16
+geopandas==1.2.1
+igraph==1.0.0
+pyogrio==0.13.0
+pyproj==3.8.0
+shapely==2.2.0
+texttable==1.7.4
