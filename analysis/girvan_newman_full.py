@@ -22,32 +22,20 @@ import time
 from pathlib import Path
 
 import igraph as ig
-import networkx as nx
 import numpy as np
 import pandas as pd
-from scipy.sparse import csr_matrix, triu
-from scipy.stats import poisson
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data.nosynch" / "girvan_newman_full"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from library import DATA_DIR, Cooccurrence, load_ingredient_info
+
+OUT = DATA_DIR / "girvan_newman_full"
 LOCAL_BELOW = 300  # components with fewer nodes are recomputed in the main process
 
 
 def build_backbone(level=0.01):
     """Same network as communities.ipynb: significance backbone, largest component, unweighted."""
-    info = pd.read_pickle(ROOT / "data.nosynch" / "ingredient_info.pkl")
-    pairs = info[["name", "recipe_ids"]].explode("recipe_ids")
-    ingredient = pd.Categorical(pairs["name"], categories=info["name"]).codes
-    recipe = pd.factorize(pairs["recipe_ids"])[0]
-    B = csr_matrix((np.ones(len(pairs), np.int32), (recipe, ingredient)))
-    names = info["name"].to_numpy()
-    R, N = B.shape
-    n = np.asarray(B.sum(axis=0)).ravel()
-    W = triu(B.T @ B, k=1).tocoo()
-    keep = poisson.sf(W.data - 1, n[W.row] * n[W.col] / R) < level / (N * (N - 1) / 2)
-    G = nx.Graph()
-    G.add_edges_from(zip(names[W.row[keep]], names[W.col[keep]]))
-    G = G.subgraph(max(nx.connected_components(G), key=len))
+    co = Cooccurrence(load_ingredient_info())
+    G = co.network(co.significant_links(level), weighted=False)
     nodes = list(G.nodes)
     index = {name: i for i, name in enumerate(nodes)}
     edges = np.array([(index[u], index[v]) for u, v in G.edges()], dtype=np.int64)
