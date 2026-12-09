@@ -33,8 +33,13 @@ Hosted in the Hugging Face bucket [thasprinkly/recipies](https://huggingface.co/
 | `ingredient_info.pkl` | Diet, food group, allergens per ingredient |
 | `recipes.db` | Raw scraped SQLite database (only with `--all`) |
 
-Load from a notebook in `analysis/` or `preprocessing/` with relative paths, e.g.
-`nx.read_gml("../data.nosynch/ingredient_graph.gml")`.
+Load them from a notebook in `analysis/` or `preprocessing/` with the loaders in `library/`:
+
+```python
+import sys
+sys.path.append("..")
+from library import load_graph, load_ingredient_info, load_ingredients, load_recipes
+```
 
 ## Updating the data
 
@@ -45,3 +50,11 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
 
 - `preprocessing/`: building the dataset and graph from `recipes.db`
 - `analysis/`: one notebook per person / topic, to avoid merge conflicts
+- `analysis/results/`: small results committed to git (e.g. from `girvan_newman_full.py`)
+- `library/`: code shared by several notebooks and scripts
+  - `data.py`: `DATA_DIR` and loaders for the files in `data.nosynch/`
+  - `cooccurrence.py`: `Cooccurrence` (recipe x ingredient matrix `B`, shared recipes per pair `W`,
+    the significance test for the backbone, and the full / backbone graphs)
+  - `randomisation.py`: `randomise_ingredient_graphs`, the recipe-shuffle null model
+
+If a function is copied into a second notebook, move it into `library/` instead.
