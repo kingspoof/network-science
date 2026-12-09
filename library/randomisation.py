@@ -48,3 +48,38 @@ def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | N
         graphs.append(cooccurrence_graph(names, shared_recipes(B)))
 
     return graphs
+
+
+def configuration_model(A, seed, rounds=5):
+    """Degree-preserving randomisation. One round = as many swap attempts as there are links."""
+    rng = np.random.default_rng(seed)
+    size = A.shape[0]
+    upper = sp.triu(A, k=1).tocoo()
+    start, end = upper.row.tolist(), upper.col.tolist()
+    E = len(start)
+
+    def key(a, b):  # one number per link, independent of direction
+        return a * size + b if a < b else b * size + a
+
+    links = {key(a, b) for a, b in zip(start, end)}
+    for _ in range(rounds):
+        for x, y, flip in zip(rng.integers(E, size=E).tolist(), rng.integers(E, size=E).tolist(),
+                              (rng.random(E) < 0.5).tolist()):
+            a, b = start[x], end[x]
+            c, d = (end[y], start[y]) if flip else (start[y], end[y])
+            if a == d or c == b:
+                continue
+            new1, new2 = key(a, d), key(c, b)
+            if new1 in links or new2 in links:
+                continue
+            links.difference_update((key(a, b), key(c, d)))
+            links.update((new1, new2))
+            end[x], start[y], end[y] = d, c, b
+
+    R = sp.csr_matrix((np.ones(E), (start, end)), shape=A.shape)
+    return (R + R.T).tocsr()
+
+
+def erdos_renyi(A, seed):
+    G = nx.gnm_random_graph(A.shape[0], A.nnz // 2, seed=seed)
+    return nx.to_scipy_sparse_array(G, format="csr")
