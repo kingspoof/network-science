@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
-from library.cooccurrence import cooccurrence_graph, shared_recipes
+from library.cooccurrence import Cooccurrence, cooccurrence_graph, shared_recipes
 
 
 def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | None = None) -> list[nx.Graph]:
@@ -19,13 +19,30 @@ def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | N
     n: number of randomised graphs to generate
     seed: random seed, for reproducible graphs
     """
+    names = np.asarray(pd.factorize(ingredients['name'])[1])
+    graphs = []
+    for B in _shuffled_incidences(ingredients, n, seed):
+        graphs.append(cooccurrence_graph(names, shared_recipes(B)))
+
+    return graphs
+
+
+def shuffled_cooccurrences(ingredients: pd.DataFrame, n: int, seed: int | None = None):
+    """Yield n Cooccurrence objects built on shuffled recipes (same shuffle as randomise_ingredient_graphs):
+    every recipe keeps its size and every ingredient its number of recipes, the combinations are random.
+    Use them like the real Cooccurrence, e.g. co.top_links(k) for a backbone of the same size as the real one."""
+    names = np.asarray(pd.factorize(ingredients['name'])[1])
+    for B in _shuffled_incidences(ingredients, n, seed):
+        yield Cooccurrence.from_incidence(B, names)
+
+
+def _shuffled_incidences(ingredients: pd.DataFrame, n: int, seed: int | None):
+    """Yield n shuffled recipe x ingredient matrices; columns in the order of pd.factorize(ingredients['name'])."""
     rng = np.random.default_rng(seed)
     recipe_idx, _ = pd.factorize(ingredients['recipe_id'])
     ingredient_codes, names = pd.factorize(ingredients['name'])
-    names = np.asarray(names)
     n_recipes, n_ingredients = recipe_idx.max() + 1, len(names)
 
-    graphs = []
     for _ in range(n):
         # shuffling the ingredient column keeps both the recipe sizes and the ingredient frequencies
         codes = rng.permutation(ingredient_codes)
@@ -41,13 +58,10 @@ def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | N
             rows = np.unique(np.concatenate([duplicates, rng.integers(0, len(codes), len(duplicates))]))
             codes[rows] = rng.permutation(codes[rows])
 
-        B = sp.csr_matrix(
+        yield sp.csr_matrix(
             (np.ones(len(codes), dtype=np.int32), (recipe_idx, codes)),
             shape=(n_recipes, n_ingredients),
         )
-        graphs.append(cooccurrence_graph(names, shared_recipes(B)))
-
-    return graphs
 
 
 def configuration_model(A, seed, rounds=5):

@@ -10,5 +10,5 @@ from library.cooccurrence import Cooccurrence, cooccurrence_graph, drop_low_degr
 from library.diet import DIETS, diet_subset, recipe_diets
 from library.data import DATA_DIR, ROOT, load_graph, load_ingredient_info, load_ingredients, load_recipes
 from library.measures import knn_curve, measures
-from library.randomisation import configuration_model, erdos_renyi, randomise_ingredient_graphs
+from library.randomisation import configuration_model, erdos_renyi, randomise_ingredient_graphs, shuffled_cooccurrences
 from library.robustness import FRACTIONS, attack, betweenness_order, breakdown_point, degree_order, random_failure

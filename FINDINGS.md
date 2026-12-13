@@ -42,8 +42,35 @@ Networks: full (8,612 nodes, 1,748,421 links, mean degree 406) and backbone (6,5
 - Backbone with only nodes of degree >= 50: 835 nodes, 35,176 links, all connected.
   Clustering 0.49, path length 2.01, assortativity -0.10 (null comparison not yet reported).
 
-Caveats: recipe cliques inflate clustering (need a bipartite null model); backbone loses ~25% of ingredients, mostly rare;
-only 3 null samples; no goodness-of-fit test for the power law.
+Caveats: backbone loses ~25% of ingredients, mostly rare; only 3 null samples; no goodness-of-fit test for the power
+law. Recipe cliques are ruled out as the cause (see Backbone checks).
+
+## Backbone checks (owner: Jonas, `analysis/backbone_checks.ipynb`)
+
+Is the backbone's structure real, or an artifact? Bipartite null model: ingredients shuffled across recipes (recipe
+sizes and ingredient counts kept, so recipe cliques stay; `library.shuffled_cooccurrences`, 5 seeds). On shuffled data
+almost nothing is significant, so we compare the same number of strongest links (`Cooccurrence.top_links(k)`,
+k = 84,102 = the real backbone).
+
+| | clustering | path length | assortativity | breakdown, degree attack |
+|---|---|---|---|---|
+| backbone, real | 0.53 | 3.15 | -0.23 | 0.15 |
+| backbone, configuration model | 0.13 | 2.96 | -0.13 | 0.20 |
+| backbone size, shuffled recipes | 0.02 | 3.33 | +0.24 | 0.54-0.55 |
+| full, real | 0.73 | 1.95 | -0.36 | |
+| full, shuffled recipes | 0.81 | 1.93 | -0.46 | |
+
+- **Recipe cliques do not explain the backbone.** Shuffled recipes give almost no triangles (0.02 vs 0.53), an
+  assortative network and no early breakdown (0.54 vs 0.15). The structure comes from which ingredients are combined.
+- **The full network's clustering is entirely cliques and popularity**: shuffled recipes are even more clustered (0.81)
+  than real ones (0.73).
+- **The significance test has few, harmless false positives**: ~715 pairs per shuffle (0.85% of the backbone), all
+  among very popular ingredients (salt with sugar, garlic, water, egg) with observed / expected ~1.1, caused by long
+  recipes. With the recipe-length correction ~12 remain; that backbone (78,785 pairs) gives the same results
+  (global_structure section 4).
+
+Caveats: the shuffled backbone spans all 8,612 ingredients (real: 6,516), so degrees differ; the configuration model
+is the comparison at equal degrees. Mixed cuisines (Roger's stratified backbone) not yet tested.
 
 ## Communities (owner: Roger, `analysis/communities.ipynb`)
 
@@ -286,7 +313,7 @@ _Not started._ Derive recipe diet from ingredient `diet`; compare against size-m
 - Missing ingredients: pairs with high neighbourhood overlap that never co-occur (untried combinations).
 
 **Checks on the whole analysis**
-- Bipartite null model (randomise the recipe-ingredient network, keep recipe sizes and ingredient counts): does the backbone clustering gap (0.53 vs 0.13) survive? `library.randomise_ingredient_graphs` already does this shuffle; build the backbone on it.
+- Bipartite null model (randomise the recipe-ingredient network, keep recipe sizes and ingredient counts): does the backbone clustering gap (0.53 vs 0.13) survive? (Done, Jonas: yes, see Backbone checks.)
 - Subsample recipes (e.g. half): are the hubs and clustering stable?
 - Nestedness of the bipartite network (do rare ingredients only appear with common ones?).
 - Domain bias: does a single source website drive structure or communities?

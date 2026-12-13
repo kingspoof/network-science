@@ -4,6 +4,7 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
+from scipy.sparse.csgraph import connected_components
 from scipy.stats import poisson
 
 
@@ -68,9 +69,21 @@ class Cooccurrence:
             (np.ones(len(self.pairs), np.int32), (recipe, ingredient)),
             shape=(len(recipe_ids), len(self.names)),
         )
-        self.R, self.N = self.B.shape
-        self.n = np.asarray(self.B.sum(axis=0)).ravel()
-        self.W = shared_recipes(self.B)
+        self._set_incidence(self.B)
+
+    @classmethod
+    def from_incidence(cls, B: sp.spmatrix, names: np.ndarray) -> "Cooccurrence":
+        """Build from a recipe x ingredient 0/1 matrix directly (e.g. a shuffled one); pairs is then None."""
+        co = cls.__new__(cls)
+        co.names, co.pairs = np.asarray(names), None
+        co._set_incidence(sp.csr_matrix(B))
+        return co
+
+    def _set_incidence(self, B: sp.csr_matrix):
+        self.B = B
+        self.R, self.N = B.shape
+        self.n = np.asarray(B.sum(axis=0)).ravel()
+        self.W = shared_recipes(B)
 
     def expected(self, factor: float = 1.0) -> np.ndarray:
         """Shared recipes of every pair in W if ingredients were placed in recipes independently: n_i * n_j / R.
@@ -83,6 +96,29 @@ class Cooccurrence:
         """Boolean mask over the pairs in W: True if the pair belongs to the backbone at this level
         (tail="over"), or to the anti-network of pairs that avoid each other (tail="under")."""
         return significant_links(self.W.data, self.expected(factor), self.N, level, tail)
+
+    def log_pvalues(self, factor: float = 1.0) -> np.ndarray:
+        """Log p-value of every pair in W for sharing at least as many recipes as observed (small = strong link).
+        Logs keep the order of pairs whose p-values would underflow to 0."""
+        return poisson.logsf(self.W.data - 1, self.expected(factor))
+
+    def top_links(self, k: int, factor: float = 1.0) -> np.ndarray:
+        """Boolean mask over the pairs in W: the k pairs with the smallest p-values.
+
+        With k = significant_links().sum() this is the backbone. Choosing the same k in a null model compares
+        networks of equal size, whatever the significance level (in a null model almost nothing is significant)."""
+        keep = np.zeros(len(self.W.data), dtype=bool)
+        keep[np.argsort(self.log_pvalues(factor), kind="stable")[:k]] = True
+        return keep
+
+    def adjacency(self, keep: np.ndarray) -> tuple[sp.csr_matrix, np.ndarray]:
+        """Unweighted symmetric adjacency matrix of the pairs selected by keep, restricted to the largest connected
+        component, and the names of its nodes (row order). For library.measures and library.robustness."""
+        A = sp.csr_matrix((np.ones(keep.sum()), (self.W.row[keep], self.W.col[keep])), shape=(self.N, self.N))
+        A = (A + A.T).tocsr()
+        labels = connected_components(A, directed=False)[1]
+        nodes = np.flatnonzero(labels == np.bincount(labels).argmax())
+        return A[nodes][:, nodes], self.names[nodes]
 
     def graph(self) -> nx.Graph:
         """The full weighted co-occurrence graph, with every ingredient (as saved in ingredient_graph.gml)."""
