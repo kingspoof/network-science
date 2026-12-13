@@ -14,7 +14,8 @@ Owner and notebook in the heading so others know where to look.
 Agreements and dependencies:
 - Community detection is Roger's only. Jonas uses Roger's communities to explain the early breakdown of the backbone, so that step comes last.
 - Roger and Jonas both need vegetarian/vegan recipe subsets. Write the helper once in `library/` and share it (`Cooccurrence(info, recipe_subset=...)` already takes the recipe ids).
-- Roger decides the minimum recipe count per country before a regional backbone is trusted.
+- Roger decides the minimum recipe count per country before a regional backbone is trusted. Done: 500 recipes for
+  signature profiles, 2,000 for backbones (see Signature ingredients).
 - Lucien and Jonas check that their clustering coefficients agree on the full network before comparing numbers.
 - If Roger falls behind, hand the cuisine similarity map and universal vs local links to Lucien (lightest load).
 - Quick checks (domain bias, recipe subsampling) go to whoever finishes first.
@@ -91,8 +92,48 @@ _Not started._ Use `significant_links(..., tail="under")`; restrict to ingredien
 ## Substitutes (owner: Lucien)
 _Not started._ Idea: high neighbourhood overlap in the full network but low direct co-occurrence; check against `food_group`.
 
-## Signature ingredients (owner: Roger)
-_Not started._ Idea: per-country over-representation, plus per-region backbones to look for onion/carrot/celery-type triangles.
+## Signature ingredients (owner: Roger, `analysis/signatures.ipynb`)
+Signatures themselves: _not started._ Idea: per-country over-representation, plus per-region backbones to look for
+onion/carrot/celery-type triangles. Done so far: the groundwork, i.e. which groups have enough recipes and whether
+websites or language distort them.
+
+**Minimum recipe count (decided).** Method: draw two separate random samples of `R` recipes from the same country, and
+one sample from each of two different countries. Then find the `R` at which same-country samples agree clearly more
+than different-country samples. This was measured on the 12 countries with at least 16,000 recipes, with 3 seeds.
+Signature profile = log over-representation of the 1,173 ingredients used in >= 500 recipes; agreement = Pearson r.
+Backbone = the usual test on the sample alone; agreement = overlap of the link sets (Jaccard).
+
+| | minimum | evidence | groups that pass |
+|---|---|---|---|
+| signature profile | **500 recipes** | same country: r 0.81 (90% of comparisons >= 0.75), above every pair of neighbouring countries (median 0.46) | 68 countries, 34 languages |
+| backbone | **2,000 recipes** | same and different countries separate only from 1,000 recipes; the same-country overlap levels off from 2,000 (0.54, max 0.59 at 8,000) | 50 countries, 30 languages |
+
+**Website bias: neglected at country level.** Many countries come from a single website, so we compared 87 websites
+(>= 2,000 recipes, 1,000 per sample). Two halves of one website agree at r 0.87, two websites of the same country at
+0.70, and websites of different countries at 0.21. A website does add its own style, but the country effect is about
+three times larger (0.70 - 0.21 against 0.87 - 0.70). So a single website stands for its country well enough, and we
+treat websites as samples of their country. Exceptions and limits: Spain's two websites agree at only 0.27. For
+backbones the website effect is relatively larger (overlap 0.47 within a website, 0.22 between websites of one country,
+0.07 between countries), so backbone comparisons of single-website countries are weaker evidence.
+
+**Language as a marker of cuisine (tested).** Hypothesis: language marks a cuisine better than country does
+(Chile/Colombia vs US/UK/Australia). Pairs of the 59 countries with >= 1,000 recipes, profile r:
+
+| | same region | other region |
+|---|---|---|
+| same language | 0.46 | 0.26 |
+| other language | 0.34 | 0.13 |
+
+Partly supported. Sharing a language raises similarity in both columns, but geography is the stronger factor:
+neighbours with different languages are more alike than distant countries with the same language. The most similar
+distant same-language pairs follow colonial history (GB-ZA, AU-ZA, BO-ES, DZ-FR, BR-PT). The least similar are
+English-language websites from Asia (GB-PH, IE-PH, CN-ZA). So language is used only as a second lens on the cuisine map
+(colour by language), not as the grouping.
+Caveats: 47% of recipes have no detected language; a country's language is the most common language of its recipes,
+which for IN, PH, CN means the website's language, not the cuisine's.
+
+Results for reuse: `analysis/results/country_agreement_1000.csv` (country x country agreement, 1,000 recipes, mean of
+3 seeds), `analysis/results/country_info.csv` (language, region, websites, recipes per country).
 
 ## Dietary profiles (owner: Jonas)
 _Not started._ Derive recipe diet from ingredient `diet`; compare against size-matched random subsamples.
@@ -137,5 +178,5 @@ _Not started._ Derive recipe diet from ingredient `diet`; compare against size-m
 - Domain bias: does a single source website drive structure or communities?
 
 ## Open questions
-- Minimum recipe count per country before its backbone is trusted.
-- Does any single `domain` (source website) drive the community structure?
+- Does any single `domain` (source website) drive the community structure? (At country level the website effect is
+  small, see Signature ingredients. Not yet tested for the communities.)
