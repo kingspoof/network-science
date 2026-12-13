@@ -405,3 +405,11 @@ the pescatarian ones; country shares depend on their websites.
   local links). Do the global-structure results (clustering, assortativity, robustness) hold on the
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
+- Jonas's parts, to discuss:
+  - Meat companions (diets) partly reflect which cuisines cook with meat. Worth a within-country comparison, or is
+    the caveat enough?
+  - Cocktails count as vegan and baking dominates vegetarian recipes. Filter drinks (and baking) out, or report it as
+    a finding about the data?
+  - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
+  - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
+  - Lucien and Jonas: compare the clustering coefficients on the full network (agreed in the work split, not done yet).
