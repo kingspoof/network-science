@@ -56,5 +56,7 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
   - `cooccurrence.py`: `Cooccurrence` (recipe x ingredient matrix `B`, shared recipes per pair `W`,
     the significance test for the backbone, and the full / backbone graphs)
   - `randomisation.py`: `randomise_ingredient_graphs`, the recipe-shuffle null model
+  - `diet.py`: `recipe_diets` (diet of every recipe, derived from its ingredients) and `diet_subset`
+    (recipe ids of one diet, for `Cooccurrence(info, recipe_subset=...)`)
 
 If a function is copied into a second notebook, move it into `library/` instead.
