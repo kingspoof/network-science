@@ -86,6 +86,11 @@ communities. The full network is near-clique and only gives popularity groups. N
   weakly anyway (0.26 on the intact backbone). Southeast Asia gets weaker without cookpad.com (0.70 vs 0.88) but
   survives.
 
+Results for reuse: `analysis/results/consensus_partition.csv`, one row per backbone ingredient: `community` (id,
+0 = largest), `community_label` (its 3 most used ingredients), `community_size` and `membership_score` (share of the
+50 Louvain runs in which the ingredient sits with its consensus community; low = shared between communities, a
+candidate bridge).
+
 Caveats:
 - "Origin region" is derived from the same recipes (where an ingredient is over-represented), so it is not fully
   independent of the network.
@@ -96,7 +101,6 @@ Caveats:
 - About half of the backbone links only reflect that two ingredients belong to the same cuisines (see Universal vs
   local links). Without them South and Southeast Asia merge and the North American community dissolves, so the
   regional communities mean "used in the same cuisines" more than "combined in the same recipes".
-- The consensus partition is not yet saved to `analysis/results/` for others to reuse.
 
 ## Anti-network / taboos (owner: Lucien)
 _Not started._ Use `significant_links(..., tail="under")`; restrict to ingredients above a recipe-count threshold.
