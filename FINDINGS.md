@@ -99,6 +99,27 @@ configuration model (1 seed).
   leaf, pepper, sugar, salt, scallion, ginger. Soy sauce and sesame oil drop out: much of their degree is "used in East
   Asian cooking", not "combined with many things".
 
+## What holds the backbone together? (owner: Jonas, `analysis/breakdown.ipynb`)
+
+Backbone (6,516 ingredients) with Roger's consensus communities.
+
+- **It crumbles, it does not split into cuisines.** Under the degree attack every community leaves the largest
+  component at the same pace. At 15% removed the largest component (2,665) still mixes all cuisines; the rest is
+  2,372 single ingredients plus tiny clusters of variants (ube, mandarin, speculoos, shiso/shochu, sago).
+- **Satellites explain the fragility.** 43% of non-hub ingredients (2,372, median degree 2) are linked only to the 15%
+  best-connected ones (garlic, onion, scallion, ginger, olive oil, soy sauce ...). Rare ingredients attach to hubs, not
+  to each other (the disassortativity). Americas and West Africa have the fewest satellites and hold longest.
+- **Hubs matter more than bridges.** Removing the ingredients with most links into other communities breaks it later
+  (0.19) than removing the best-connected (0.16 static, 0.15 recalculated). Main cross-cuisine bridges: garlic, ginger,
+  bay leaf, coriander, water, carrot, cumin; most cross-cuisine among well-connected ingredients: white vinegar,
+  water, coriander, cumin, avocado, yogurt, carrot, lime juice, shrimp (65-76% of their links).
+- **No allergen or food group holds cooking together.** Removing all ingredients of one allergen leaves 98-100%
+  connected, the same as degree-matched random removal, even milk (883 ingredients, 52% of recipes, 18% of links) and
+  gluten (966, 57% of recipes). Without all animal products (2,221 ingredients, 41% of links) 96.5% stays connected
+  and every community survives: 54-88% of each community's ingredients are vegan.
+
+Caveats: static removal (no rewiring or substitution); degree-matched baseline by degree deciles.
+
 ## Communities (owner: Roger, `analysis/communities.ipynb`)
 
 Network: unweighted backbone (6,516 nodes, 84,089 links). It gave the highest modularity and the most recognisable
@@ -346,9 +367,9 @@ the pescatarian ones; country shares depend on their websites.
 - Residual of backbone degree vs recipe count: which ingredients are more versatile than their popularity suggests.
 
 **Structure of the backbone**
-- Community detection (Louvain/Leiden): do communities match cuisines, food groups, or something unexpected? Tests the "groups held together by hubs" explanation for the early breakdown.
-- Bridge ingredients: betweenness and participation across communities.
-- Which nodes go first under degree attack, and what detaches.
+- Community detection (Louvain/Leiden): do communities match cuisines, food groups, or something unexpected? (Done, Roger; the early breakdown is explained in "What holds the backbone together?", Jonas.)
+- Bridge ingredients: betweenness and participation across communities. (Partly done, Jonas: links into other communities.)
+- Which nodes go first under degree attack, and what detaches. (Done, Jonas.)
 - Why the backbone is disassortative: who do low-degree nodes attach to (k_nn(k) plot)?
 - Core (degree >= 50) vs full backbone, each against the configuration model.
 
@@ -367,8 +388,8 @@ the pescatarian ones; country shares depend on their websites.
 - Recipe size by country and diet; minimal ingredient sets covering most of a cuisine.
 
 **Practical angles**
-- Allergen removal as an attack (reuse the robustness code): which allergen is most embedded?
-- Diet transition cost: remove meat or all animal products; how many recipes lose a core ingredient, who becomes a hub?
+- Allergen removal as an attack (reuse the robustness code): which allergen is most embedded? (Done, Jonas: none.)
+- Diet transition cost: remove meat or all animal products; how many recipes lose a core ingredient, who becomes a hub? (Done, Jonas: diets.ipynb and breakdown.ipynb.)
 - Missing ingredients: pairs with high neighbourhood overlap that never co-occur (untried combinations).
 
 **Checks on the whole analysis**
