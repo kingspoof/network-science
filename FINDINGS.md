@@ -44,6 +44,47 @@ Networks: full (8,612 nodes, 1,748,421 links, mean degree 406) and backbone (6,5
 Caveats: recipe cliques inflate clustering (need a bipartite null model); backbone loses ~25% of ingredients, mostly rare;
 only 3 null samples; no goodness-of-fit test for the power law.
 
+## Communities (owner: Roger, `analysis/communities.ipynb`)
+
+Network: unweighted backbone (6,516 nodes, 84,089 links). It gave the highest modularity and the most recognisable
+communities. The full network is near-clique and only gives popularity groups. Null model: configuration model.
+
+| | Q | NMI across seeds | NMI with origin region | NMI with diet |
+|---|---|---|---|---|
+| Louvain (50 seeds) | 0.520 ± 0.003 | 0.81 | 0.32-0.39 | 0.08-0.12 |
+| Leiden (50 seeds) | 0.523 ± 0.001 | 0.89 | 0.32-0.39 | 0.08-0.12 |
+| Label Propagation (50 seeds) | 0.35 ± 0.16 | 0.56 (min 0.08: some runs collapse into one community) | 0.32-0.39 | 0.08-0.12 |
+| Consensus of the 50 Louvain runs | 0.523 | NMI 0.90 with Louvain / Leiden | | |
+| Configuration model (degree-preserving) | 0.139 ± 0.001 | | | |
+| Chance level (shuffled labels) | | | < 0.09 | < 0.09 |
+
+- **About 7 large communities.** Two are functional and used everywhere: savoury Western basics (salt, garlic, onion,
+  olive oil) and baking (sugar, egg, butter, flour). Five are regional: East Asia (soy sauce, sesame oil, sake),
+  Southeast Asia (ginger, shallot, coconut milk), South Asia (cumin, coriander, turmeric), the Americas (avocado,
+  jalapeño, tortilla) and West Africa (palm oil, crayfish, scotch bonnet).
+- **Ingredients group by where they are cooked, not by diet.** NMI is highest with origin region (0.32-0.39), then
+  macro-region (0.27-0.32), food group (0.15-0.22) and diet (0.08-0.12), for every algorithm.
+- **Not explained by the degrees.** Under the configuration model Q drops from 0.52 to 0.14.
+- **Algorithms agree.** Louvain and Leiden: NMI 0.93. Girvan-Newman on a strict backbone (level 1e-175, ~770 nodes):
+  Q = 0.583 against 0.607 for Louvain, NMI 0.70-0.83 with the others. The exact Girvan-Newman on the full backbone
+  (`girvan_newman_full.py`, 10 h, results in `analysis/results/`) peaks at Q = 0.421: the same 7 large communities,
+  but ~3,300 ingredients end up alone, because edge betweenness cuts off the periphery first.
+- **Robust to how the backbone is built.** Backbones from 7.7k to 220k links keep 5-8 large communities, with NMI
+  0.66-0.82 with the reference and 0.33-0.37 with origin region. Removing links at random lowers NMI with the reference
+  slowly (0.85 at 10% removed, 0.73 at 50%, 0.61 at 80%), while NMI with origin region barely moves (0.35 to 0.31).
+- **Firmness.** 79% of ingredients have a consensus membership score >= 0.9. The least firm popular ingredients are
+  the ones shared between cuisines: white vinegar, tomato purée, ketchup, garlic, shrimp, carrot, oyster sauce, cumin,
+  lime juice, ginger. These are candidate bridges, and could explain the early breakdown under degree attack (for Jonas).
+
+Caveats:
+- "Origin region" is derived from the same recipes (where an ingredient is over-represented), so it is not fully
+  independent of the network.
+- Diet is compared per ingredient. A per-recipe comparison can now use `library.recipe_diets`.
+- There is no dish category in `recipes.pkl`, so the planned comparison with dish category cannot be done.
+- Rare ingredients (~25%) are not in the backbone, so they have no community.
+- Domain bias (one website shaping a community) is not yet tested.
+- The consensus partition is not yet saved to `analysis/results/` for others to reuse.
+
 ## Anti-network / taboos (owner: Lucien)
 _Not started._ Use `significant_links(..., tail="under")`; restrict to ingredients above a recipe-count threshold.
 
