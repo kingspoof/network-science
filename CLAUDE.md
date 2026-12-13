@@ -29,6 +29,9 @@ Ingredient co-occurrence network analysis. Read `FINDINGS.md` for results so far
   (degree-preserving link swaps) is still defined inside `analysis/global_structure.ipynb`.
 - For subsets (country, diet) use `Cooccurrence(info, recipe_subset=...)` and compare against a size-matched random
   subsample of all recipes, otherwise differences may just be sample size.
+- Recipe diet: `recipe_diets(info)` labels every recipe vegan / vegetarian / pescatarian / omnivore by its most permissive
+  ingredient; `diet_subset(info, "vegetarian")` gives the recipe ids (vegan included by default). Recipes with an
+  ingredient of unknown diet (broth, bouillon, ...) are left out of the strict diets unless they already contain meat.
 - Known pitfalls: every recipe is a clique, which inflates clustering by construction; rare ingredients have expected
   counts below 1, so tests on them are meaningless (apply a minimum recipe count).
 
