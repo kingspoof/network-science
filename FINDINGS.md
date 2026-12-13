@@ -93,6 +93,9 @@ Caveats:
 - There is no dish category in `recipes.pkl`, so the planned comparison with dish category cannot be done.
 - Rare ingredients (~25%) are not in the backbone, so they have no community.
 - The West Africa and Americas communities rest on one or two websites. Report them as tentative.
+- About half of the backbone links only reflect that two ingredients belong to the same cuisines (see Universal vs
+  local links). Without them South and Southeast Asia merge and the North American community dissolves, so the
+  regional communities mean "used in the same cuisines" more than "combined in the same recipes".
 - The consensus partition is not yet saved to `analysis/results/` for others to reuse.
 
 ## Anti-network / taboos (owner: Lucien)
@@ -184,6 +187,64 @@ Results for reuse: `analysis/results/signature_ingredients.csv`, `signature_tria
 `cuisine_similarity_500.csv` (countries x countries, 500 recipes, 10 seeds), `analysis/results/country_agreement_1000.csv` (country x country agreement, 1,000 recipes, mean of
 3 seeds), `analysis/results/country_info.csv` (language, region, websites, recipes per country).
 
+## Universal vs local links, fusion recipes (owner: Roger, `analysis/links_fusion.ipynb`)
+
+**Universal vs local links.** Each of the 84,102 global backbone pairs tested in each of the 50 countries with
+>= 2,000 recipes (all its recipes, Poisson, Bonferroni over the backbone links). Null: country labels shuffled among
+these recipes (sizes kept, 3 seeds), so every "country" is a sample of one mixed cuisine.
+
+| significant in | countries | null |
+|---|---|---|
+| >= 40 of 50 countries (universal) | 54 | 255 |
+| exactly 1 country | 27,699 | 11,056 |
+| no country | 43,480 (52%) | 56,739 |
+
+- Universal links are few and basic: baking (egg, flour, butter, milk, sugar, baking powder), aromatic bases
+  (garlic-onion, carrot-celery, onion-tomato), olive oil with garlic/oregano/basil, ginger and sesame oil with soy
+  sauce, cinnamon-clove, apple-cinnamon, coriander-cumin.
+- Link counts are comparable between links, not between countries (the US confirms 9.7k links, Latvia 144). Per
+  country, at an equal 2,000 recipes (5 samples, majority): 984 of 1,447 links belong to one country's backbone only,
+  67% confirmed on two websites. They are mostly dish-level pairings (green chutney + sev in India, corn husk + lard in
+  Mexico, okra + sinigang mix in the Philippines) and sometimes a website's taste for foreign food.
+
+**Half of the backbone comes from mixing cuisines.** Backbone of the recipes with a country, once with the usual
+expected count `n_a n_b / R` (pooled) and once summed within groups, `sum_c n_a,c n_b,c / R_c` (stratified).
+- Stratified by country, 49% of the pooled links are no longer significant; by region 37%; by random groups of the
+  same sizes 0.3% (3 seeds).
+- The lost links have lift ~1.0 inside the countries (garlic-water, pepper-soy sauce, sugar-yogurt): the two
+  ingredients belong to the same cuisines but are not combined more than by chance in any of them (Simpson's paradox).
+- Communities partly rest on these links. Leiden on the country-stratified backbone: Q 0.48 (pooled 0.52), NMI 0.53
+  with the pooled partition. Baking, savoury and East Asia stay; South and Southeast Asia merge; the North American
+  community (mayonnaise, ketchup, sour cream) dissolves.
+
+**Fusion recipes.** 268 region markers: lift >= 5 vs the other regions, >= 1% of the region's recipes, significant,
+over-represented on >= 2 of the region's websites, marker of one region only. A recipe uses a region if it has >= 2 of
+its markers; fusion = uses >= 2 regions.
+- 1.1% of recipes are fusion; 20.7% use only their own region, 4.3% exactly one foreign region (borrowed dish), 73.9%
+  no region. Fusion share by origin: Southeast Asia 6.6%, Oceania 3.6%, South Asia 2.8%; Europe 0.6%, Middle East
+  0.5%, Latin America 0.3%.
+- Region pairs, against independence and within the recipe's origin region (Bonferroni over 36 pairs): most pairs are
+  combined less than expected; Europe, Latin America and the Middle East with East Asia almost never (<= 1/16x).
+  Above chance within origin: South + Southeast Asia (2,684 recipes, 1.7x), Oceania with Southeast Asia (3.8x), East
+  Asia (2.3x) and South Asia (2.2x), Sub-Saharan Africa + South Asia (1.6x).
+- The largest pair is old fusion: turmeric, clove, coconut with shallot, coconut milk, lemongrass, galangal (the spice
+  pastes of Indonesian, Malay, Thai cooking). Thailand, Vietnam, Indonesia and Malaysia have the most fusion (6-14% of
+  recipes) but only 1.1-1.3x their own ingredients shuffled among their recipes.
+- Deliberate fusion is Western and English-language: Australia (4.6x its shuffle, mostly Southeast Asian markers),
+  Ireland 2.9x, South Africa 2.3x, Taiwan 2.3x, the US 2.2x, Sweden 2.2x.
+
+Caveats:
+- Markers are names. North America + South Asia (garlic powder, onion powder, black bean with cilantro, chili powder) is
+  Tex-Mex seasoning, not Indian food. Oceania and Sub-Saharan Africa markers are partly regional English words
+  ("thickened cream", "cake flour"); a name filter for this also removed real markers, so it was not used.
+- Shared tropical ingredients are assigned to one region (coconut milk to Southeast Asia, turmeric to South Asia), so
+  the South / Southeast Asia boundary is fuzzy (Kerala recipes count as fusion).
+- At 2,000 recipes a country backbone has a median of 71 links, so "only in this country" often means "not detected
+  elsewhere".
+
+Results for reuse: `analysis/results/own_links.csv`, `region_markers.csv`, `fusion_region_pairs.csv`,
+`fusion_by_country.csv`.
+
 ## Dietary profiles (owner: Jonas)
 _Not started._ Derive recipe diet from ingredient `diet`; compare against size-matched random subsamples.
 
@@ -203,9 +264,9 @@ _Not started._ Derive recipe diet from ingredient `diet`; compare against size-m
 
 **Across cuisines**
 - Cuisine similarity map: one backbone or over-representation profile per country, cluster them. Geography, history, or surprises?
-- Universal vs local links: in how many countries is each backbone link significant?
+- Universal vs local links: in how many countries is each backbone link significant? (Done, Roger.)
 - Cuisine diversity: entropy of ingredient use, share of recipes covered by the top 20 ingredients.
-- Fusion recipes: recipes mixing signature ingredients of two or more regions; which regions combine most.
+- Fusion recipes: recipes mixing signature ingredients of two or more regions; which regions combine most. (Done, Roger.)
 
 **Ingredient roles**
 - Mixing by `food_group`: observed vs expected links between groups (assortativity by group).
@@ -229,3 +290,6 @@ _Not started._ Derive recipe diet from ingredient `diet`; compare against size-m
 ## Open questions
 - (Answered: no single website drives the community structure, except the small West Africa and Americas
   communities; see Communities.)
+- Half of the backbone links (49%) disappear when the expected count is computed within countries (see Universal vs
+  local links). Do the global-structure results (clustering, assortativity, robustness) hold on the
+  country-stratified backbone? Jonas, worth a check; the stratified expected count is in `links_fusion.ipynb`.
