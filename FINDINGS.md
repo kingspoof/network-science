@@ -70,7 +70,34 @@ k = 84,102 = the real backbone).
   (global_structure section 4).
 
 Caveats: the shuffled backbone spans all 8,612 ingredients (real: 6,516), so degrees differ; the configuration model
-is the comparison at equal degrees. Mixed cuisines (Roger's stratified backbone) not yet tested.
+is the comparison at equal degrees.
+
+**Mixed cuisines: the country-stratified backbone.** Recipes with a country (871k). Expected count within countries
+(`Cooccurrence.stratified_expected`, moved from `links_fusion.ipynb` into `library/`). Each network against its own
+configuration model (1 seed).
+
+| backbone | links | clustering (real / config.) | assortativity (real / config.) | degree attack (real / config.) |
+|---|---|---|---|---|
+| pooled | 78,733 | 0.52 / 0.13 | -0.23 / -0.13 | 0.15 / 0.20 |
+| stratified by country | 42,940 | 0.46 / 0.13 | -0.22 / -0.14 | 0.13 / 0.16 |
+| stratified by region | 52,994 | 0.47 / 0.12 | -0.20 / -0.13 | 0.14 / 0.17 |
+| control: random groups | 78,623 | 0.53 / 0.12 | -0.23 / -0.13 | 0.15 / 0.20 |
+| control: pooled cut to 42,970 strongest | 42,932 | 0.52 / 0.12 | -0.22 / -0.12 | 0.13 / 0.18 |
+
+- **The global structure survives without the mixed-cuisine links.** Clustering stays 3.5x the configuration model,
+  the backbone stays more disassortative than its degrees predict, and it still breaks down earlier under attack
+  (the gap shrinks from 0.05 to 0.03). Random groups change nothing, so the effect is real stratification.
+- Stratifying lowers clustering a little beyond the size effect (0.46 vs 0.52 at equal size): part of the triangles
+  are "same cuisine" triangles.
+- **National ingredients get their links from their cuisine, universal ones from cooking.** The hubs that lose most
+  links are cuisine markers or national names: sesame salt and perilla oil (Korea), MSG, sweet soy sauce and kecap
+  manis (Indonesia), rice wine, double cream (UK), crème fraîche (France), sea salt, cooking oil (keep 10-23%).
+  Hubs that keep almost all their links are combined on purpose everywhere: bell pepper (100%), ketchup, egg,
+  eggplant, chicken breast, ground meat, sugar, banana, breadcrumb (92-98%).
+- Biggest hubs, pooled: garlic, onion, scallion, olive oil, ginger, soy sauce, pepper, black pepper, bay leaf,
+  shallot, sesame oil, tomato. Stratified by country: garlic, onion, olive oil, black pepper, tomato, carrot, bay
+  leaf, pepper, sugar, salt, scallion, ginger. Soy sauce and sesame oil drop out: much of their degree is "used in East
+  Asian cooking", not "combined with many things".
 
 ## Communities (owner: Roger, `analysis/communities.ipynb`)
 
@@ -276,8 +303,40 @@ Caveats:
 Results for reuse: `analysis/results/own_links.csv`, `region_markers.csv`, `fusion_region_pairs.csv`,
 `fusion_by_country.csv`.
 
-## Dietary profiles (owner: Jonas)
-_Not started._ Derive recipe diet from ingredient `diet`; compare against size-matched random subsamples.
+## Dietary profiles (owner: Jonas, `analysis/diets.ipynb`)
+
+Recipe diets from `library.diet` (each recipe exactly one diet; 16k recipes with broth/sauce of unknown origin left
+out). Backbones on 100,000 random recipes per diet (3 seeds), each against its configuration model.
+
+**Same structure, different dishes.** Every diet's backbone looks alike: clustering 0.43-0.46 (configuration
+0.09-0.13), path length 3.4-3.5, breakdown under degree attack 0.16 (configuration 0.18-0.19). Leaving out meat does
+not change how cooking is organised; what changes is which dishes and cuisines the recipes are (dish type = Roger's
+consensus community holding most of a recipe's ingredients):
+
+| recipes | savoury Western | baking | East Asia | South Asia | largest sources |
+|---|---|---|---|---|---|
+| vegan | 49% | 26% | 13% | 8% | JP 12%, TR 10%, IN 10% |
+| vegetarian (not vegan) | 30% | **65%** | 2% | 2% | TR 15%, BR 12%, US 8% |
+| pescatarian | 51% | 2% | **37%** | 1% | **JP 33%**, KR 8% |
+| omnivore | 66% | 6% | 18% | 1% | JP 19%, BR 7%, US 7% |
+
+- **Vegetarian mostly means baking** here: two thirds of vegetarian-only recipes are baking-type.
+- **What takes the place of meat** (mean degree, omnivore -> vegan): nutritional yeast (0 -> 48), tamari (0 -> 42),
+  plant and almond milk, oat, chia seed, date, red lentil, gram flour. Vegetarian: paneer (0 -> 62), gram flour,
+  cauliflower, green pea, chaat masala, asafetida. Ice, vodka and gin also rise: cocktails count as vegan.
+- **Meat companions**: plant ingredients that lose 60-80% of their links without meat: lemongrass, kaffir lime leaf,
+  galangal, candlenut, shallot (Southeast Asian curry pastes), red and white wine, sake, rice wine, kecap manis, miso,
+  saffron, potato starch.
+- **Vegan pairings never in omnivore cooking** (3-10x stronger): Turkish/Middle Eastern salads (bulgur, pomegranate
+  molasses, scallion, parsley, dill) and Indian vegetables (garam masala + potato, curry leaf + peanut, cauliflower +
+  turmeric).
+- **Who cooks without meat** (vegan + vegetarian, countries >= 2,000 recipes): India 89% (43% vegan), Turkey, Algeria,
+  Lebanon 74-75%, Finland, Israel 70-71%. Least: Vietnam 25%, Japan 27%, Indonesia 28%, Philippines 32%. Korea 33% and
+  Japan 28% pescatarian.
+
+Caveats: diets differ in cuisine mix, so meat companions partly reflect which cuisines cook with meat (a
+within-country comparison would separate this); dish type is a proxy; Japan supplies 15% of all recipes and a third of
+the pescatarian ones; country shares depend on their websites.
 
 ## Idea backlog (not started; claim one by putting your name next to it)
 
@@ -323,4 +382,5 @@ _Not started._ Derive recipe diet from ingredient `diet`; compare against size-m
   communities; see Communities.)
 - Half of the backbone links (49%) disappear when the expected count is computed within countries (see Universal vs
   local links). Do the global-structure results (clustering, assortativity, robustness) hold on the
-  country-stratified backbone? Jonas, worth a check; the stratified expected count is in `links_fusion.ipynb`.
+  country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
+  `Cooccurrence.stratified_expected` in `library/`.)

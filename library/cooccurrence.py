@@ -65,6 +65,7 @@ class Cooccurrence:
             self.pairs = self.pairs[self.pairs["recipe_ids"].isin(set(recipe_subset))]
         ingredient = pd.Categorical(self.pairs["name"], categories=ingredient_info["name"]).codes
         recipe, recipe_ids = pd.factorize(self.pairs["recipe_ids"])
+        self.recipe_ids = np.asarray(recipe_ids)  # recipe id of every row of B
         self.B = sp.csr_matrix(
             (np.ones(len(self.pairs), np.int32), (recipe, ingredient)),
             shape=(len(recipe_ids), len(self.names)),
@@ -75,7 +76,7 @@ class Cooccurrence:
     def from_incidence(cls, B: sp.spmatrix, names: np.ndarray) -> "Cooccurrence":
         """Build from a recipe x ingredient 0/1 matrix directly (e.g. a shuffled one); pairs is then None."""
         co = cls.__new__(cls)
-        co.names, co.pairs = np.asarray(names), None
+        co.names, co.pairs, co.recipe_ids = np.asarray(names), None, None
         co._set_incidence(sp.csr_matrix(B))
         return co
 
@@ -92,23 +93,41 @@ class Cooccurrence:
         """
         return factor * self.n[self.W.row] * self.n[self.W.col] / self.R
 
-    def significant_links(self, level: float = 0.01, factor: float = 1.0, tail: str = "over") -> np.ndarray:
-        """Boolean mask over the pairs in W: True if the pair belongs to the backbone at this level
-        (tail="over"), or to the anti-network of pairs that avoid each other (tail="under")."""
-        return significant_links(self.W.data, self.expected(factor), self.N, level, tail)
+    def stratified_expected(self, labels: np.ndarray) -> np.ndarray:
+        """Expected shared recipes of every pair in W if ingredients were placed independently WITHIN each group:
+        sum over groups g of n_i,g * n_j,g / R_g. labels: one group (e.g. country) per row of B.
 
-    def log_pvalues(self, factor: float = 1.0) -> np.ndarray:
+        Pairs that are only frequent together because both belong to the same groups (e.g. cuisines) are then no
+        longer more frequent than expected."""
+        labels = np.asarray(labels)
+        expected = np.zeros(len(self.W.data))
+        for g in np.unique(labels):
+            Bg = self.B[labels == g]
+            ng = np.asarray(Bg.sum(axis=0)).ravel().astype(float)
+            expected += ng[self.W.row] * ng[self.W.col] / Bg.shape[0]
+        return expected
+
+    def significant_links(self, level: float = 0.01, factor: float = 1.0, tail: str = "over",
+                          expected: np.ndarray | None = None) -> np.ndarray:
+        """Boolean mask over the pairs in W: True if the pair belongs to the backbone at this level
+        (tail="over"), or to the anti-network of pairs that avoid each other (tail="under").
+        expected: optional expected counts per pair in W (e.g. stratified_expected), instead of expected(factor)."""
+        expected = self.expected(factor) if expected is None else expected
+        return significant_links(self.W.data, expected, self.N, level, tail)
+
+    def log_pvalues(self, factor: float = 1.0, expected: np.ndarray | None = None) -> np.ndarray:
         """Log p-value of every pair in W for sharing at least as many recipes as observed (small = strong link).
         Logs keep the order of pairs whose p-values would underflow to 0."""
-        return poisson.logsf(self.W.data - 1, self.expected(factor))
+        expected = self.expected(factor) if expected is None else expected
+        return poisson.logsf(self.W.data - 1, expected)
 
-    def top_links(self, k: int, factor: float = 1.0) -> np.ndarray:
+    def top_links(self, k: int, factor: float = 1.0, expected: np.ndarray | None = None) -> np.ndarray:
         """Boolean mask over the pairs in W: the k pairs with the smallest p-values.
 
         With k = significant_links().sum() this is the backbone. Choosing the same k in a null model compares
         networks of equal size, whatever the significance level (in a null model almost nothing is significant)."""
         keep = np.zeros(len(self.W.data), dtype=bool)
-        keep[np.argsort(self.log_pvalues(factor), kind="stable")[:k]] = True
+        keep[np.argsort(self.log_pvalues(factor, expected), kind="stable")[:k]] = True
         return keep
 
     def adjacency(self, keep: np.ndarray) -> tuple[sp.csr_matrix, np.ndarray]:
