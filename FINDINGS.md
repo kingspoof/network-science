@@ -76,6 +76,15 @@ communities. The full network is near-clique and only gives popularity groups. N
 - **Firmness.** 79% of ingredients have a consensus membership score >= 0.9. The least firm popular ingredients are
   the ones shared between cuisines: white vinegar, tomato purée, ketchup, garlic, shrimp, carrot, oyster sauce, cumin,
   lime juice, ginger. These are candidate bridges, and could explain the early breakdown under degree attack (for Jonas).
+- **No single website drives the structure** (section 9). Each community draws on many websites (the equivalent of
+  20-55 equally large ones; the largest gives at most 19% of a community's ingredient uses). Removing any one of the 13
+  largest or most concentrated websites and rebuilding the backbone leaves NMI with the consensus at 0.84-0.88
+  (0.87 with nothing removed, 5 Leiden runs each). The worst drops are only ~0.02 below removing the same number of
+  random recipes. Two small regional communities are the exception. **West Africa** (42 ingredients) disappears
+  without afrifoodnetwork.com (612 recipes; best match 0.04 vs 0.90 after random removal) or without cookpad.com
+  (0.06 vs 0.94). **Americas** gets weaker without recetasnestle.com.mx (0.10 vs 0.38), but Leiden recovers it only
+  weakly anyway (0.26 on the intact backbone). Southeast Asia gets weaker without cookpad.com (0.70 vs 0.88) but
+  survives.
 
 Caveats:
 - "Origin region" is derived from the same recipes (where an ingredient is over-represented), so it is not fully
@@ -83,7 +92,7 @@ Caveats:
 - Diet is compared per ingredient. A per-recipe comparison can now use `library.recipe_diets`.
 - There is no dish category in `recipes.pkl`, so the planned comparison with dish category cannot be done.
 - Rare ingredients (~25%) are not in the backbone, so they have no community.
-- Domain bias (one website shaping a community) is not yet tested.
+- The West Africa and Americas communities rest on one or two websites. Report them as tentative.
 - The consensus partition is not yet saved to `analysis/results/` for others to reuse.
 
 ## Anti-network / taboos (owner: Lucien)
@@ -93,9 +102,8 @@ _Not started._ Use `significant_links(..., tail="under")`; restrict to ingredien
 _Not started._ Idea: high neighbourhood overlap in the full network but low direct co-occurrence; check against `food_group`.
 
 ## Signature ingredients (owner: Roger, `analysis/signatures.ipynb`)
-Signatures themselves: _not started._ Idea: per-country over-representation, plus per-region backbones to look for
-onion/carrot/celery-type triangles. Done so far: the groundwork, i.e. which groups have enough recipes and whether
-websites or language distort them.
+Part 1: which groups have enough recipes, and whether websites or language distort them. Part 2: signature
+ingredients, signature triangles and the cuisine similarity map (below).
 
 **Minimum recipe count (decided).** Method: draw two separate random samples of `R` recipes from the same country, and
 one sample from each of two different countries. Then find the `R` at which same-country samples agree clearly more
@@ -132,7 +140,48 @@ English-language websites from Asia (GB-PH, IE-PH, CN-ZA). So language is used o
 Caveats: 47% of recipes have no detected language; a country's language is the most common language of its recipes,
 which for IN, PH, CN means the website's language, not the cuisine's.
 
-Results for reuse: `analysis/results/country_agreement_1000.csv` (country x country agreement, 1,000 recipes, mean of
+**Signature ingredients.** 68 countries with >= 500 recipes. An ingredient qualifies if it is significantly
+over-represented against all other recipes (Poisson, Bonferroni over countries x ingredients), has lift >= 2 and is used
+in >= 2% of the country's recipes. Ranking is by `p_in * log(p_in / p_out)` (contribution to the KL divergence), which
+favours ingredients that are both common and distinctive. 2,492 country-ingredient pairs qualify. In the 39 countries
+with several websites, 82% of the top-5 signatures are over-represented on at least 2 of them. Examples: India
+asafetida, curry leaf, urad dal; China Shaoxing wine, light and dark soy sauce; Nigeria crayfish, habanero, palm oil;
+Peru aji amarillo, aji panca; Germany vegetable broth, Schmand; Italy extra virgin olive oil, Parmigiano Reggiano.
+
+**Signature triangles.** 50 countries with >= 2,000 recipes; triangles of the country's backbone among ingredients in
+>= 2% of its recipes (58,098). We rank by the cohesion ratio: how much more often the three are combined in the
+country than their own popularity there and the combining habits elsewhere predict. The ratio is tested with Poisson,
+Bonferroni. 1,129 triangles are significant. Examples: Philippine adobo (bay leaf, soy sauce, vinegar, x15.9), Korean
+chili powder, mirin, onion (x13.8), Spanish olive oil, garlic, vinegar (x7.7), Algerian coriander, onion, pepper
+(x7.6), Hungarian bell pepper, paprika, tomato (x4.4), Belgian milk, nutmeg, potato, South Indian coconut, mustard
+seed, oil. **Mirepoix** (carrot, celery, onion): strongest in Italy (x5.5, 2.9% of recipes, the soffritto). France
+also combines the three more than elsewhere (x2.4), but only 0.8% of its recipes use all three (celery in 1.4%).
+
+**Cuisine similarity map.** Each country's signature profile from 500 recipes, correlation averaged over 10 seeds,
+average-linkage tree.
+- The best cut by silhouette is Asia vs the rest (silhouette 0.26, stability ARI 0.96).
+- The best finer cut (>= 4 clusters) is 10 clusters (silhouette 0.17, stability 0.96):
+  - Iberia with Latin America
+  - Germanic and Nordic Europe
+  - Central and Eastern Europe
+  - Mediterranean (IT, FR, GR, DZ, AL, IL)
+  - Southeast Asia with China
+  - Japan, Taiwan, Korea
+  - Turkey with Saudi Arabia
+  - India alone
+  - two English-language groups that cross regions: US, CA, LB, CM, EG, NG, IR and ZA, GB, AU
+- NMI of the 10 clusters with region is 0.70 (chance 0.23), with language 0.65 (chance 0.47).
+- Silhouettes are low at every cut, so beyond Asia vs the rest the cuisines form a continuum.
+
+Caveats of part 2:
+- Ingredient names depend on the website's language ("kosher salt", "superfine sugar", "pepper" vs "black pepper").
+  Part of the English-language clusters may be vocabulary rather than cooking.
+- A few top signatures are one website's artifacts and are flagged in the notebook (e.g. "di" in Italy).
+- Triangles only cover ingredients in >= 2% of a country's recipes. Generic ingredients (salt, water, oil) still
+  appear in many of them.
+
+Results for reuse: `analysis/results/signature_ingredients.csv`, `signature_triangles.csv`,
+`cuisine_similarity_500.csv` (countries x countries, 500 recipes, 10 seeds), `analysis/results/country_agreement_1000.csv` (country x country agreement, 1,000 recipes, mean of
 3 seeds), `analysis/results/country_info.csv` (language, region, websites, recipes per country).
 
 ## Dietary profiles (owner: Jonas)
@@ -178,5 +227,5 @@ _Not started._ Derive recipe diet from ingredient `diet`; compare against size-m
 - Domain bias: does a single source website drive structure or communities?
 
 ## Open questions
-- Does any single `domain` (source website) drive the community structure? (At country level the website effect is
-  small, see Signature ingredients. Not yet tested for the communities.)
+- (Answered: no single website drives the community structure, except the small West Africa and Americas
+  communities; see Communities.)
