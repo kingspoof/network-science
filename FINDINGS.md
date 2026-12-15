@@ -408,19 +408,29 @@ the pescatarian ones; country shares depend on their websites.
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
 - Jonas's parts, to discuss:
-  - Meat companions (diets) partly reflect which cuisines cook with meat (vegan recipes have half as many Southeast
-    Asian ones). Plan: redo with country-matched vegan and omnivore samples (same number per country).
-  - Meat replacements: the "risers" table is not about replacement. Plan: for each meat, its neighbours in the
-    omnivore backbone vs each plant ingredient's neighbours in the vegan backbone (Jaccard); do they find tofu,
-    tempeh, seitan, lentils, chickpeas, jackfruit? Use the country-matched samples. (Jonas's part.)
-  - Cocktails count as vegan and baking dominates vegetarian recipes. Decided (Jonas): keep the current analysis
-    ("vegetarian means baking" is a finding), and add a savoury-only version for the meat questions: drop
-    baking-type recipes (dish type from Roger's communities) and drinks (mostly beverage / alcohol ingredients),
-    country-matched, ~90k recipes per diet. Run meat companions and meat replacements on it.
-    How to filter (decided, Jonas): there is no dish metadata in recipes.pkl, so classify by ingredients. Baking =
-    the recipe's dish type from Roger's consensus communities is "baking" (the community holding most of its
-    ingredients), with ties excluded rather than given to the larger community. Drinks = most ingredients are
-    food_group beverage / alcohol. Optional cross-check: flour + sugar + raising agent.
+  - To do (Jonas): meat companions and meat replacements, done properly. The current diet results compare whole
+    diets, so they mix the effect of meat with differences in dishes (vegetarian is two thirds baking, cocktails count
+    as vegan) and in cuisines (country decides both whether a recipe has meat and how its ingredients are combined:
+    a confounder). The current analysis stays as the overview ("vegetarian means baking" is a finding); the meat
+    questions get a new notebook:
+    1. Savoury-only sample (no dish metadata in recipes.pkl, so classify by ingredients). Baking = Roger's consensus
+       community holding most of the recipe's ingredients is "baking"; ties excluded. Drinks: the food-group rule
+       (most ingredients beverage / alcohol) removes only 0.2% and misses cocktails; a better rule is still needed.
+    2. Main comparison: meat-free (vegan + vegetarian) vs omnivore, matched by country (each country gives the same
+       number of recipes to both groups), so differences cannot come from cuisine. ~158k recipes per group.
+       Pescatarian left out (fish is neither side).
+    3. Meat companions: redo the degree comparison on this sample. (The old result: lemongrass, galangal, kaffir lime
+       leaf, candlenut, cooking wines, saffron lose 60-80% of their links without meat.)
+    4. Meat replacements: for each meat, its neighbours in the omnivore backbone vs each plant ingredient's
+       neighbours in the meat-free backbone (Jaccard). Do they find tofu, tempeh, seitan, lentils, chickpeas,
+       jackfruit? (The old "risers" table is not about replacement.)
+    5. Split: vegan vs vegetarian vs omnivore, country-matched (~63k each). Do vegans and vegetarians replace meat
+       differently (tofu, legumes vs cheese, egg, paneer)?
+    6. Per-country check: the same comparisons within each of the 22 countries with >= 2,000 savoury recipes per
+       group. Report per country (or average only where the ingredient is used); Indonesia tests galangal,
+       candlenut and kecap manis where they are cooked.
+    Limits to state: matching only controls country (dish types within a country can still differ; country is a
+    proxy for cuisine), and the result describes the matched mix of countries, not all recipes.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - To do (Jonas): sensitivity check without Japanese recipes: rebuild the backbone and recompute clustering,
     assortativity, breakdown and top hubs (new section in `backbone_checks.ipynb`). Japan is 140k recipes from
