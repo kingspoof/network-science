@@ -202,6 +202,23 @@ _Not started._ Use `significant_links(..., tail="under")`; restrict to ingredien
 ## Substitutes (owner: Lucien)
 _Not started._ Idea: high neighbourhood overlap in the full network but low direct co-occurrence; check against `food_group`.
 
+Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case it is useful:
+- **Neighbourhood overlap finds dish context.** My first replacement method was close to your idea (overlap of
+  neighbours, backbone or recipe level). It "replaced" chicken with lime, clove and curry powder: they are cooked with
+  the same meats, so they share the meat's context. Subtracting the candidate's own context in the group where the
+  original is present removed them (`library.replacement_scores`).
+- **Test against a popularity baseline.** Against what users actually substituted (Recipe1MSubs, see the data source
+  note under Open questions) the number of recipes of the candidate alone scored 0.71 (0.5 = chance); our best context
+  method scored 0.53. `library.replacements.matched_percentile` compares the true substitute only with equally popular
+  candidates.
+- **Candidates**: ingredients allowed in the target diet with at least 200 recipes in each of the two groups compared
+  (below that the context is empty), thinned to equal recipe counts in both groups; PPMI with stratified expected
+  counts, minimum expected 5.
+- **Helpers** in `library.replacements`: `percentile_of_substitutes`, `matched_percentile`, `cluster_bootstrap_mean`
+  (bootstrap over unique pairs, since many comments repeat one pair), `bootstrap_mean`.
+- Many Recipe1MSubs comments are fat or seasoning swaps, not same-food-group replacements (only 355 of the 775
+  meat -> meat-free comments could be scored), so a substitute list built on `food_group` will be judged on a mixture.
+
 ## Signature ingredients (owner: Roger, `analysis/signatures.ipynb`)
 Part 1: which groups have enough recipes, and whether websites or language distort them. Part 2: signature
 ingredients, signature triangles and the cuisine similarity map (below).
@@ -491,6 +508,12 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   local links). Do the global-structure results (clustering, assortativity, robustness) hold on the
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
+- **New data source (Jonas): Recipe1MSubs**, ingredient substitutions that users reported in recipe comments (Fatemi et
+  al. 2023, CC BY-NC 4.0, mostly US recipes). `python download_data.py` now also fetches it into
+  `data.nosynch/recipe1msubs/` (SHA-256 checked); do not commit the raw pairs, only aggregated counts.
+  `library.recipe1msubs_pairs(info)` maps its names onto ours and records how each name was matched (exact, synonym,
+  dropped words, manual correction in `library.substitutes.MANUAL_MATCHES`); 775 of its swaps replace a meat by a
+  vegan or vegetarian ingredient. It is external ground truth for anything about substitutes, not only meat.
 - Jonas's parts, to discuss:
   - Done (Jonas): meat companions (`meat_companions.ipynb`), now with Mantel-Haenszel odds ratios within country x recipe length
     instead of backbone degrees, and meat replacements (`meat_replacements.ipynb`), tested against Recipe1MSubs (see
