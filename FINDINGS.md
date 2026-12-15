@@ -434,10 +434,9 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   differs only by the meat.
 - Choices made before the evaluation, not tuned on Recipe1MSubs: candidates are thinned to equal recipe counts in both
   groups, minimum expected count 5. The clustered intervals and the food-group split were added after the first look.
-- Caveats: Recipe1MSubs is mostly US home cooking; on our US-only (39,000 recipes) or English-language recipes the
-  check has too little power to say anything (10-11 meats, 121-126 comments, intervals around 0.5). 420 comments
-  cannot be scored because the substitute is too rare in our data ("vegetarian ground meat", 46 comments, and tempeh).
-  Many comments are fat or seasoning swaps, not protein replacements.
+- Caveats: Recipe1MSubs is mostly US home cooking, our recipes are not (Japan supplies the most). 420 comments cannot
+  be scored because the substitute is too rare in our data ("vegetarian ground meat", 46 comments, and tempeh). Many
+  comments are fat or seasoning swaps, not protein replacements.
 
 Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions; without drink-like
 recipes 20/20; length bins 17-20 of 20; the pairing change is stable across thresholds.
