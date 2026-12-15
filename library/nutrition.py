@@ -6,8 +6,10 @@ chosen before any score was compared with Recipe1MSubs.
 """
 import re
 import zipfile
+from functools import lru_cache
 from pathlib import Path
 
+import inflect
 import numpy as np
 import pandas as pd
 
@@ -167,7 +169,7 @@ USDA_MANUAL.update({
     "salad": (None, 'ambiguous: the rules took potato salad'),
     "edamame": ('Edamame, frozen, prepared', 'soybeans'),
     "green bean": ('Beans, snap, green, raw', 'USDA files it under vegetables'),
-    "soy milk": ('Soymilk, chocolate, unfortified', 'the rules took a non-soy imitation milk'),
+    "soy milk": ('Soymilk, original and vanilla, unfortified', 'the rules took a non-soy imitation milk'),
     "miso": ('Miso', 'soybean paste'),
     "tahini": ('Seeds, sesame butter, tahini, from raw and stone ground kernels', 'sesame paste'),
     "peanut butter": ("Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)", 'peanut butter'),
@@ -228,6 +230,17 @@ USDA_MANUAL.update({name: (description, "plain food, other wording") for descrip
     'Alcoholic beverage, rice (sake)': ['rice wine'],
     'Sugars, granulated': ['superfine sugar', 'rock sugar'],
 }.items() for name in names})
+# Rule matches that broke the principles above (still before any evaluation)
+USDA_MANUAL.update({
+    'red lentil': ('Lentils, mature seeds, cooked, boiled, without salt',
+        'legumes are taken cooked; red lentils exist only raw'),
+    'pork leg': ('Pork, fresh, leg (ham), whole, separable lean and fat, raw',
+        'meats are lean and fat, not lean only'),
+    'pork shoulder': ('Pork, fresh, shoulder, whole, separable lean and fat, raw',
+        'meats are lean and fat, not lean only'),
+    'greek yogurt': ('Yogurt, Greek, plain, whole milk',
+        'whole milk like the other yogurts'),
+})
 
 
 def load_usda(path=USDA_ZIP) -> pd.DataFrame:
@@ -248,21 +261,33 @@ def load_usda(path=USDA_ZIP) -> pd.DataFrame:
     return usda.drop(columns="food_category_id")
 
 
+_INFLECT = inflect.engine()
+
+
+@lru_cache(maxsize=None)
+def _singular(word: str) -> str:
+    """Singular of a plural word ("potatoes" -> "potato"). Applied to our names and to USDA's descriptions alike."""
+    return (_INFLECT.singular_noun(word) or word) if len(word) > 3 else word
+
+
 def _tokens(text: str) -> frozenset:
-    """Lower-case words with a crude singular form ("lentils" -> "lentil")."""
-    words = re.findall(r"[a-z]+", text.lower())
-    return frozenset(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words)
+    """Lower-case words in the singular."""
+    return frozenset(_singular(w) for w in re.findall(r"[a-z]+", text.lower()))
 
 
 def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: dict | None = None) -> pd.DataFrame:
-    """Map our ingredient names onto USDA foods. One row per name: fdc_id, description, how, and the nutrient columns.
+    """Map our ingredient names onto USDA foods. One row per name: fdc_id, description, how, the nutrient columns,
+    n_usda (number of USDA foods behind the row) and usda_foods (their descriptions).
 
     how: "manual" (USDA_MANUAL), "tokens" (every word of the name occurs in the USDA description), "dropped words"
     (the same after dropping leading words one at a time, never a CLASS_WORD, as in substitutes.match_name) or
-    "unmatched". Among several foods the first of these wins: the name is the head of the description ("Tofu, raw,
-    ..."), the category fits the food group of the name (COMPATIBLE; groups: name -> food_group), the name is inside the
-    first part of it, the preferred state (cooked for legumes and grains, raw otherwise),
-    no variant word (canned, imitation, ...), fewest extra words, shortest description. Excluded categories never match."""
+    "unmatched". Among several foods these decide, in this order: the category fits the food group of the name
+    (COMPATIBLE; groups: name -> food_group), the name is the head of the description ("Tofu, raw, ..."), the name is
+    inside the first part of it, the preferred state (cooked for legumes and grains, raw otherwise) and no variant word
+    (canned, imitation, ...). All foods that are equal on these (varieties such as white, morel and shiitake mushroom)
+    are used together: protein, fat, energy and the two energy shares are their medians; fdc_id and description name the
+    one with the fewest extra words and the shortest description. If the name is not in the first part of any
+    description, only that one food is used. Manual entries are a single food. Excluded categories never match."""
     manual = USDA_MANUAL if manual is None else manual
     groups = groups or {}
     pool = usda[~usda["category"].isin(EXCLUDED_CATEGORIES) & ~usda["description"].str.contains(_BRAND)].reset_index(drop=True)
@@ -281,8 +306,13 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
             return (pool.at[i, "category"] not in fits, head_tokens[i] != T, not T <= head_tokens[i],
                     want not in desc_tokens[i], bool(VARIANTS & desc_tokens[i]), len(desc_tokens[i] - T),
                     len(pool.at[i, "description"]))
-        return min(ok, key=key)
+        keys = {i: key(i) for i in ok}
+        first = min(ok, key=keys.get)
+        if keys[first][2]:   # the name is not in the first part: the foods are unrelated, take one
+            return [first]
+        return [first] + [i for i in ok if i != first and keys[i][:5] == keys[first][:5]]
 
+    values = ["protein", "fat", "kcal", "protein_share", "fat_share"]
     rows = []
     for name in names:
         idx, how = None, "unmatched"
@@ -304,12 +334,15 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
                 if idx is not None:
                     how = "tokens" if k == 0 else "dropped words"
                     break
-        row = {"name": name, "how": how, "fdc_id": np.nan, "description": None, "category": None}
-        columns = ["fdc_id", "description", "category", "protein", "fat", "kcal", "protein_share", "fat_share"]
-        if how == "manual" and name in manual and manual[name][0]:
-            row.update(row_manual[columns].to_dict())
+        row = {"name": name, "how": how, "fdc_id": np.nan, "description": None, "category": None,
+               **dict.fromkeys(values, np.nan), "n_usda": 0, "usda_foods": ""}
+        columns = ["fdc_id", "description", "category", *values]
+        if how == "manual":
+            row.update(row_manual[columns].to_dict(), n_usda=1, usda_foods=row_manual["description"])
         elif idx is not None:
-            row.update(pool.loc[idx, columns].to_dict())
+            row.update(pool.loc[idx[0], columns].to_dict())
+            row.update(pool.loc[idx, values].median().to_dict())
+            row.update(n_usda=len(idx), usda_foods=" | ".join(sorted(pool.loc[idx, "description"])))
         rows.append(row)
     out = pd.DataFrame(rows).set_index("name")
     # confident: matched by hand, or by all words of the name in a category that fits its food group (if known);

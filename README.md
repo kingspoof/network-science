@@ -74,7 +74,8 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
     was matched, its diet, food group and meat family); manual corrections in `MANUAL_MATCHES`, words that are
     never dropped when matching in `CLASS_WORDS` and `GENERIC_HEADS`
   - `nutrition.py`: USDA FoodData Central (SR Legacy) per 100 g for our ingredients: `load_usda`, `match_usda` (maps our
-    names onto USDA foods by fixed rules, the food group of the ingredient picks between foods with the same words, plus
+    names onto USDA foods by fixed rules, the food group of the ingredient picks between foods with the same words,
+    varieties that the rules cannot tell apart are combined by their median, plural words are made singular with `inflect`, plus
     manual corrections in `USDA_MANUAL`; every row says how it matched and whether it is scored) and `nutrition_similarity`
     (meats x candidates, minus the distance in protein share, fat share and log protein per 100 g).
   - `replacements.py`: meat replacements from context vectors (see `analysis/meat_replacements.ipynb`): `meat_setup`
