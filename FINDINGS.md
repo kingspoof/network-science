@@ -69,6 +69,10 @@ k = 84,102 = the real backbone).
   recipes. With the recipe-length correction ~12 remain; that backbone (78,785 pairs) gives the same results
   (global_structure section 4).
 
+- **Japan does not drive the results** (15% of recipes): without it clustering 0.53, assortativity -0.22, breakdown
+  0.15, the same as removing 140k random recipes; 85% of links stay (87% random); only Japanese ingredients (yuzu,
+  shiso, myoga, mentsuyu, natto) lose their links.
+
 Caveats: the shuffled backbone spans all 8,612 ingredients (real: 6,516), so degrees differ; the configuration model
 is the comparison at equal degrees.
 
@@ -445,9 +449,10 @@ the pescatarian ones; country shares depend on their websites.
     Limits to state: matching only controls country (dish types within a country can still differ; country is a
     proxy for cuisine), and the result describes the matched mix of countries, not all recipes.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
-  - To do (Jonas): sensitivity check without Japanese recipes: rebuild the backbone and recompute clustering,
-    assortativity, breakdown and top hubs (new section in `backbone_checks.ipynb`). Japan is 140k recipes from
-    several large websites (Rakuten, Delish Kitchen, Kyou no Ryouri, Kurashiru, Ajinomoto), so not filtered by default.
+  - Done (Jonas): sensitivity check without Japanese recipes (`backbone_checks.ipynb` section 4). The global results
+    do not depend on Japan: clustering 0.53, assortativity -0.22, breakdown 0.15 without it, the same as after
+    removing 140k random recipes; 85% of the links stay (87% random), top hubs unchanged. Only Japanese ingredients
+    (yuzu, shiso, myoga, mentsuyu, natto, ponzu) lose their links.
   - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
   - Clustering check (Lucien and Jonas): done. Both use the unweighted average local clustering; full network 0.732,
     edge swap 0.655, recipe shuffle 0.81 in both notebooks. Lucien also reports transitivity (0.220) and weighted
