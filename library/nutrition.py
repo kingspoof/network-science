@@ -41,7 +41,7 @@ COMPATIBLE = {
 # Foods used in condiment amounts: their per-100-g nutrients say nothing about what a spoonful adds to a dish
 NO_SCORE_CATEGORIES = {"Spices and Herbs", "Fats and Oils"}
 # a word in capitals or a brand in the first part marks a branded product ("POST Bran Flakes", "Pillsbury Golden Layer ...")
-_BRAND = re.compile(r"\b(?!USDA\b)[A-Z]{3,}\b|^(Pillsbury|Kraft|Campbell|Keebler|Nabisco|Kellogg|Heinz)", re.ASCII)
+_BRAND = re.compile(r"\b(?!USDA\b)[A-Z]{3,}\b|^(?:Pillsbury|Kraft|Campbell|Keebler|Nabisco|Kellogg|Heinz)", re.ASCII)
 # words that mark a variant of a food, not the food itself; entries with them rank behind plain ones
 VARIANTS = {"canned", "frozen", "dehydrated", "imitation", "substitute", "flavored", "reduced", "low", "babyfood",
             "restaurant", "mixture", "dessert", "sweetened", "fortified", "instant", "powder", "dried", "glazed", "topping",
@@ -127,6 +127,107 @@ USDA_MANUAL = {
                                           "chicken seasoning", "chicken stock powder", "chicken bouillon cube",
                                           "chicken bouillon powder", "beef bouillon cube", "sucuk"]},
 }
+# Second correction pass (before any score was compared with Recipe1MSubs): the whole list of rule matches was read.
+USDA_MANUAL.update({
+    "mushroom": ('Mushrooms, white, raw', 'the rules took morel'),
+    "chicken liver": ('Chicken, liver, all classes, raw', 'the rules took a canned pate'),
+    "potato": ('Potatoes, flesh and skin, raw', 'the rules took sweet potato leaves'),
+    "green pepper": ('Peppers, sweet, green, raw', 'the rules took canned corn with peppers'),
+    "red pepper": ('Peppers, sweet, red, raw', 'the rules took canned corn with peppers'),
+    "radish": ('Radishes, raw', 'the rules took radish sprouts'),
+    "sugar": ('Sugars, granulated', 'the rules took brown sugar'),
+    "whole milk": ('Milk, whole, 3.25% milkfat, with added vitamin D', 'the rules took yogurt'),
+    "yogurt": ('Yogurt, plain, whole milk', 'the rules took skim milk yogurt'),
+    "plain yogurt": ('Yogurt, plain, whole milk', 'the rules took skim milk yogurt'),
+    "sour cream": ('Cream, sour, cultured', 'the rules took light sour cream'),
+    "cream": ('Cream, fluid, light (coffee cream or table cream)', 'the rules took sour cream'),
+    "whipped cream": ('Cream, whipped, cream topping, pressurized', 'the rules took a dietetic substitute'),
+    "evaporated milk": ('Milk, canned, evaporated, with added vitamin D and without added vitamin A', 'whole, not 2% fat'),
+    "goat cheese": ('Cheese, goat, soft type', 'the usual goat cheese is soft'),
+    "cranberry": ('Cranberries, raw', 'the rules took juice'),
+    "pea": ('Peas, green, raw', 'the rules took dry split peas'),
+    "rice": ('Rice, white, long-grain, regular, enriched, cooked', 'the rules took glutinous or wild rice'),
+    "white rice": ('Rice, white, long-grain, regular, enriched, cooked', 'the rules took glutinous or wild rice'),
+    "cooked rice": ('Rice, white, long-grain, regular, enriched, cooked', 'the rules took glutinous or wild rice'),
+    "pasta": ('Pasta, cooked, enriched, without added salt', 'plain pasta, not vegetable or spinach'),
+    "macaroni": ('Pasta, cooked, enriched, without added salt', 'plain pasta, not vegetable or spinach'),
+    "spaghetti": ('Pasta, cooked, enriched, without added salt', 'plain pasta, not vegetable or spinach'),
+    "mashed potato": ('Potatoes, mashed, home-prepared, whole milk and butter added', 'the rules took canned sweet potato'),
+    "yellow onion": ('Onions, raw', 'the rules took sauteed onions'),
+    "french bread": ('Bread, french or vienna (includes sourdough)', 'white, not whole wheat'),
+    "pita bread": ('Bread, pita, white, enriched', 'white, not whole wheat'),
+    "canned tomato": ('Tomatoes, red, ripe, canned, packed in tomato juice', 'the rules took sauce'),
+    "orange juice": ("Orange juice, raw (Includes foods for USDA's Food Distribution Program)", 'juice, not an orange drink'),
+    "tomato juice": ('Tomato juice, canned, without salt added', 'the rules took clam and tomato juice'),
+    "beer": ('Alcoholic beverage, beer, regular, all', 'regular, not light'),
+    "chicken bouillon": (None, 'ambiguous: cube, powder or broth'),
+    "beef bouillon": (None, 'ambiguous: cube, powder or broth'),
+    "potato starch": (None, 'the rules took gluten-free bread or rolls'),
+    "starch": (None, 'the rules took gluten-free bread or rolls'),
+    "salad": (None, 'ambiguous: the rules took potato salad'),
+    "edamame": ('Edamame, frozen, prepared', 'soybeans'),
+    "green bean": ('Beans, snap, green, raw', 'USDA files it under vegetables'),
+    "soy milk": ('Soymilk, chocolate, unfortified', 'the rules took a non-soy imitation milk'),
+    "miso": ('Miso', 'soybean paste'),
+    "tahini": ('Seeds, sesame butter, tahini, from raw and stone ground kernels', 'sesame paste'),
+    "peanut butter": ("Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)", 'peanut butter'),
+    "coconut": ('Nuts, coconut meat, raw', 'USDA files it under nuts'),
+    "coconut milk": ('Nuts, coconut milk, canned (liquid expressed from grated meat and water)', 'canned, as used in cooking'),
+    "coconut cream": ('Nuts, coconut cream, raw (liquid expressed from grated meat)', 'coconut cream'),
+    "chickpea flour": ('Chickpea flour (besan)', 'USDA files it under legumes'),
+    "olive": ('Olives, ripe, canned (small-extra large)', 'olives'),
+    "green olive": ('Olives, pickled, canned or bottled, green', 'green olives'),
+})
+# Plain foods the rules missed because of their wording (same pass, before any evaluation)
+USDA_MANUAL.update({name: (description, "plain food, other wording") for description, names in {
+    'Peppers, sweet, green, raw': ['bell pepper', 'green bell pepper'],
+    'Peppers, sweet, red, raw': ['red bell pepper'],
+    'Peppers, sweet, yellow, raw': ['yellow bell pepper'],
+    'Peppers, hot chili, red, raw': ["bird's eye chili"],
+    'Onions, raw': ['red onion', 'white onion'],
+    'Tomatoes, red, ripe, raw, year round average': ['cherry tomato', 'plum tomato', 'roma tomato'],
+    'Tomatoes, red, ripe, canned, packed in tomato juice': ['chopped tomato', 'crushed tomato', 'diced tomato', 'peeled tomato'],
+    'Tomato products, canned, puree, with salt added': ['passata', 'tomato passata'],
+    'Tomatoes, sun-dried': ['sun-dried tomato'],
+    'Spinach, raw': ['baby spinach'],
+    'Artichokes, (globe or french), raw': ['artichoke heart'],
+    'Mung beans, mature seeds, sprouted, raw': ['bean sprout'],
+    'Beets, raw': ['beetroot'],
+    'Cabbage, chinese (pak-choi), raw': ['bok choy'],
+    'Cabbage, raw': ['white cabbage'],
+    'Celeriac, raw': ['celery root'],
+    'Celery, raw': ['celery stalk'],
+    'Radishes, oriental, raw': ['daikon', 'daikon radish'],
+    'Grape leaves, raw': ['grape leaf'],
+    'Asparagus, raw': ['green asparagus'],
+    'Garlic, raw': ['garlic clove'],
+    'Peas, edible-podded, raw': ['snow pea', 'sugar snap pea'],
+    'Lemon grass (citronella), raw': ['lemongrass'],
+    'Seaweed, laver, raw': ['nori'],
+    'Pickles, cucumber, dill or kosher dill': ['pickled cucumber', 'gherkin'],
+    'Olives, ripe, canned (small-extra large)': ['black olive', 'kalamata olive'],
+    'Broadbeans (fava beans), mature seeds, cooked, boiled, with salt': ['broad bean'],
+    'Butter, without salt': ['unsalted butter'],
+    'Cheese, swiss': ['emmental cheese'],
+    'Cheese, blue': ['gorgonzola'],
+    'Cheese, parmesan, hard': ['grana padano', 'parmigiano reggiano'],
+    'Cheese, romano': ['pecorino'],
+    'Cheese, monterey': ['monterey jack cheese'],
+    'Cheese, mozzarella, whole milk': ['pizza cheese'],
+    'Cream, sour, cultured': ['creme fraiche'],
+    'Cream, fluid, light (coffee cream or table cream)': ['cooking cream'],
+    'Yogurt, plain, whole milk': ['natural yogurt'],
+    'Yogurt, Greek, plain, whole milk': ['strained yogurt'],
+    'Bread, french or vienna (includes sourdough)': ['baguette', 'ciabatta'],
+    'Bread, crumbs, dry, grated, plain': ['breadcrumb', 'panko'],
+    'Pasta, cooked, enriched, without added salt': ['penne', 'tagliatelle', 'orzo', 'lasagna sheet'],
+    'Rice, white, long-grain, regular, enriched, cooked': ['basmati rice'],
+    'Rice, white, short-grain, enriched, cooked': ['arborio rice', 'risotto rice'],
+    'Soy sauce made from soy and wheat (shoyu)': ['light soy sauce'],
+    'Catsup': ['ketchup'],
+    'Alcoholic beverage, rice (sake)': ['rice wine'],
+    'Sugars, granulated': ['superfine sugar', 'rock sugar'],
+}.items() for name in names})
 
 
 def load_usda(path=USDA_ZIP) -> pd.DataFrame:
@@ -211,10 +312,10 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
             row.update(pool.loc[idx, columns].to_dict())
         rows.append(row)
     out = pd.DataFrame(rows).set_index("name")
-    # confident: matched by all words of the name (or by hand) in a category that fits its food group (if known);
+    # confident: matched by hand, or by all words of the name in a category that fits its food group (if known);
     # scored: confident, has energy, and is not a condiment-weight food
     fits_group = [(n not in groups) or out.at[n, "category"] in COMPATIBLE.get(groups[n], set()) for n in out.index]
-    out["confident"] = out["how"].isin(["manual", "tokens"]) & np.array(fits_group)
+    out["confident"] = (out["how"] == "manual") | ((out["how"] == "tokens") & np.array(fits_group))
     out["scored"] = out["confident"] & out["protein_share"].notna() & ~out["category"].isin(NO_SCORE_CATEGORIES)
     return out
 
