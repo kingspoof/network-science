@@ -350,10 +350,10 @@ consensus community holding most of a recipe's ingredients):
   (0 -> 48), tamari (0 -> 42), plant and almond milk, oat, chia seed, date, red lentil, gram flour; also ice, vodka and
   gin (cocktails count as vegan). Vegetarian: paneer (0 -> 62), gram flour, cauliflower, green pea, chaat masala,
   asafetida. These are NOT meat replacements: they barely occur in omnivore recipes, and the list mixes drinks, vegan
-  products and Indian cooking (cuisine mix). A real meat-replacement analysis is still open (see Open questions).
-- **Meat companions**: plant ingredients that lose 60-80% of their links without meat: lemongrass, kaffir lime leaf,
-  galangal, candlenut, shallot (Southeast Asian curry pastes), red and white wine, sake, rice wine, kecap manis, miso,
-  saffron, potato starch.
+  products and Indian cooking (cuisine mix). The meat replacements are in the next section.
+- **Meat companions (unmatched)**: lemongrass, kaffir lime leaf, galangal, candlenut, shallot, cooking wines, kecap
+  manis, miso, saffron and potato starch lose 60-80% of their links without meat. Most of this is cuisine mix: matched
+  by country, only red wine, ketchup and a few others remain (see Meat companions and replacements).
 - **Vegan pairings never in omnivore cooking** (3-10x stronger): Turkish/Middle Eastern salads (bulgur, pomegranate
   molasses, scallion, parsley, dill) and Indian vegetables (garam masala + potato, curry leaf + peanut, cauliflower +
   turmeric).
@@ -361,9 +361,41 @@ consensus community holding most of a recipe's ingredients):
   Lebanon 74-75%, Finland, Israel 70-71%. Least: Vietnam 25%, Japan 27%, Indonesia 28%, Philippines 32%. Korea 33% and
   Japan 28% pescatarian.
 
-Caveats: diets differ in cuisine mix, so meat companions partly reflect which cuisines cook with meat (a
-within-country comparison would separate this); dish type is a proxy; Japan supplies 15% of all recipes and a third of
-the pescatarian ones; country shares depend on their websites.
+Caveats: diets differ in cuisine mix, so the unmatched meat companions mostly reflect which cuisines cook with meat
+(the country-matched comparison is in the next section); dish type is a proxy; Japan supplies 15% of all recipes
+and a third of the pescatarian ones; country shares depend on their websites.
+
+## Meat companions and replacements (owner: Jonas, `analysis/meat.ipynb`)
+
+Like with like: savoury recipes only (recipes whose main consensus community is the sweet one, which also holds the
+drinks, are removed via `library.dish_types`), meat-free (vegan + vegetarian) against omnivore, **matched by country**
+(each country gives both groups the same number of recipes): 157,914 recipes per group from 86 countries, 5 samples.
+Companion = plant ingredient whose backbone degree drops more than the typical ingredient's without meat (ratio
+relative to the median). Replacement = ingredient whose meat-free neighbours overlap the meat's omnivore neighbours
+much more than its own omnivore neighbours do (gain in Jaccard similarity).
+
+- **The Southeast Asian "meat companions" were a cuisine effect.** Within Southeast Asia, lemongrass (0.93 of the
+  typical ratio), kaffir lime leaf (1.03), galangal (1.14) and shallot (1.88) keep their partners without meat. Sake
+  (1.14 within East Asia), star anise (1.54) and saffron (not confirmed in any country) also drop out.
+- **Robust meat companions: red wine and ketchup.** Red wine (0.26) loses its partners without meat in all 5 countries
+  where it can be tested (DE, GB, IT, JP, US) and in every region (0.07-0.31); ketchup (0.42) in all 6 (BR, JP, KR,
+  SA, TR, US) and every region. Also napa cabbage (JP, KR), juniper berry (DE).
+- **Gain without meat**: basil, spinach, pomegranate molasses, tahini, grape leaf, zucchini, tempeh and chickpea have
+  about twice the typical number of partners in meat-free cooking.
+- **Meat replacements are cuisine-specific swaps:** vegetarian oyster sauce and tamari for pork, pork belly, ground
+  pork and beef (East Asian stir-fries); paneer for mutton, lamb and chicken (Indian curries, with green pea and moong
+  dal); red lentil for ground beef, ground meat and lamb; lor cheese, feta and spinach for ground meat (Turkish
+  fillings, confirmed within Turkey); vegetable stock for chicken stock (sanity check). All stable in 5/5 samples.
+- **Vegans and vegetarians replace meat differently**: vegans with legumes, tamari and peanut butter, vegetarians with
+  paneer, feta, strained yogurt and egg.
+- Not replacements: bacon -> butter, cream; ham -> butter, potato. The dish changes (gratin, quiche), not the meat.
+
+Caveats: matching controls country, not cuisine within a country. A null with labels shuffled within countries only
+rules out sampling noise and is loose (half the plant ingredients beat it); the per-country and per-region checks are
+the stronger test, and most replacement pairs (82 of 108) have too few recipes to be tested in any single country.
+Meat-free recipes are shorter (8.9 vs 11.3 ingredients), so their backbone has fewer links; degrees are compared
+relative to the median. 328 drink-like recipes remain; without them the results barely change (19/20 companions,
+46/54 replacements).
 
 ## Idea backlog (not started; claim one by putting your name next to it)
 
@@ -412,42 +444,10 @@ the pescatarian ones; country shares depend on their websites.
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
 - Jonas's parts, to discuss:
-  - To do (Jonas): meat companions and meat replacements, done properly. The current diet results compare whole
-    diets, so they mix the effect of meat with differences in dishes (vegetarian is two thirds baking, cocktails count
-    as vegan) and in cuisines (country decides both whether a recipe has meat and how its ingredients are combined:
-    a confounder). The current analysis stays as the overview ("vegetarian means baking" is a finding); the meat
-    questions get a new notebook:
-    1. Savoury-only sample (no dish metadata in recipes.pkl, so classify by ingredients). Remove a recipe if Roger's
-       consensus community holding most of its ingredients is "baking"; ties excluded. This community is really
-       "sweet": it also removes 96% of cocktails (spirit + ice) and 88% (+9% ties) of recipes made only of drink-like
-       ingredients, so no separate drinks rule (a hand-made list of drink ingredients would be arbitrary). The
-       hand-made list is used only as a check: report how many drink-like recipes remain (~3%) and rerun without them
-       (sensitivity). Report as "sweet dishes and drinks removed".
-    2. Main comparison: meat-free (vegan + vegetarian) vs omnivore, matched by country (each country gives the same
-       number of recipes to both groups), so differences cannot come from cuisine. ~158k recipes per group.
-       Pescatarian left out (fish is neither side).
-    3. Meat companions: redo the degree comparison on this sample. (The old result: lemongrass, galangal, kaffir lime
-       leaf, candlenut, cooking wines, saffron lose 60-80% of their links without meat.)
-    4. Meat replacements: for each meat, its neighbours in the omnivore backbone vs each plant ingredient's
-       neighbours in the meat-free backbone (Jaccard). Do they find tofu, tempeh, seitan, lentils, chickpeas,
-       jackfruit? (The old "risers" table is not about replacement.)
-    5. Split: vegan vs vegetarian vs omnivore, country-matched (~63k each). Do vegans and vegetarians replace meat
-       differently (tofu, legumes vs cheese, egg, paneer)?
-    6. Per-country check: the same comparisons within each of the 22 countries with >= 2,000 savoury recipes per
-       group. Report per country (or average only where the ingredient is used); Indonesia tests galangal,
-       candlenut and kecap manis where they are cooked.
-    Sampling: matching draws a random subset of the larger group per country, so use 5 matched samples (different
-    seeds; the smaller group is used whole each time). A link counts if significant in >= 3 of 5 (majority, as in
-    Roger's country backbones); degrees are averaged with their spread; a meat companion / replacement counts only
-    if it is in the list in most samples (report "stable in x of 5"). Same for the per-country check.
-    Small countries: in the pooled comparison every country contributes (min of its two groups, e.g. Thailand ~96
-    each); no per-country minimum is needed there, but matching drops most of a small country's larger group, so its
-    typical ingredients are rare in the sample. Apply a minimum recipe count per ingredient in each group before
-    interpreting it, and report "not testable" otherwise. The per-country check only uses the 22 countries with
-    >= 2,000 per group; add a per-region check that pools small countries of one region (e.g. TH, VN, MY, PH, ID),
-    still matched by country, so Southeast Asia can be tested beyond Indonesia.
-    Limits to state: matching only controls country (dish types within a country can still differ; country is a
-    proxy for cuisine), and the result describes the matched mix of countries, not all recipes.
+  - Done (Jonas): meat companions and replacements, savoury recipes matched by country (`meat.ipynb`, see Meat
+    companions and replacements). The plan as agreed: sweet community removed (drinks only as a sensitivity check),
+    meat-free vs omnivore matched by country, 5 samples (stable in >= 3 of 5), vegan / vegetarian split, per-country
+    check (22 countries with >= 2,000 recipes per group) and per-region check (small countries pooled).
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - Done (Jonas): sensitivity check without Japanese recipes (`backbone_checks.ipynb` section 4). The global results
     do not depend on Japan: clustering 0.53, assortativity -0.22, breakdown 0.15 without it, the same as after

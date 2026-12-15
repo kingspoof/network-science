@@ -58,5 +58,7 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
   - `randomisation.py`: `randomise_ingredient_graphs`, the recipe-shuffle null model
   - `diet.py`: `recipe_diets` (diet of every recipe, derived from its ingredients) and `diet_subset`
     (recipe ids of one diet, for `Cooccurrence(info, recipe_subset=...)`)
+  - `dishes.py`: `dish_types` (dish type of every recipe: the consensus community from `communities.ipynb` that holds
+    most of its ingredients, e.g. "sweet" for baking and drinks; "tie" if two communities tie)
 
 If a function is copied into a second notebook, move it into `library/` instead.

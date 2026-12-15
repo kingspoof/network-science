@@ -1,0 +1,156 @@
+,meat-free,omnivore,relative,spread,stable,food group,below null
+juniper berry,8.8,70.6,0.18,0.01,5,fruit,True
+salad oil,9.0,55.8,0.23,0.01,5,fat_oil,True
+red wine,26.4,138.2,0.26,0.01,5,alcohol,True
+shimeji mushroom,13.0,55.8,0.33,0.02,5,vegetable,True
+napa cabbage,15.0,61.8,0.34,0.02,5,vegetable,True
+potato starch,25.8,84.2,0.42,0.02,5,grain,True
+cabbage,22.4,73.4,0.42,0.02,5,vegetable,True
+garlic chive,18.0,59.2,0.42,0.03,5,vegetable,True
+ketchup,26.6,85.8,0.42,0.02,5,sauce_condiment,True
+saffron,27.0,85.0,0.43,0.02,5,herb_spice,True
+enoki mushroom,17.0,52.4,0.45,0.02,5,vegetable,True
+shaoxing wine,20.0,58.0,0.47,0.01,5,alcohol,True
+star anise,42.0,116.8,0.49,0.03,5,herb_spice,True
+diced tomato,22.0,58.8,0.51,0.04,5,vegetable,True
+bok choy,23.4,60.0,0.53,0.04,4,vegetable,True
+marjoram,21.4,55.0,0.53,0.03,4,herb_spice,True
+sake,63.0,158.4,0.53,0.03,3,alcohol,True
+peanut oil,26.8,67.4,0.54,0.02,4,fat_oil,True
+rice wine,43.6,108.2,0.54,0.03,4,alcohol,True
+superfine sugar,22.0,54.6,0.55,0.01,5,sweetener,True
+doenjang,23.0,56.2,0.56,0.02,2,sauce_condiment,True
+chili oil,26.0,62.4,0.57,0.03,2,fat_oil,True
+rosemary,41.0,97.4,0.57,0.03,1,herb_spice,True
+doubanjiang,24.0,56.8,0.58,0.02,0,sauce_condiment,True
+daikon,21.6,50.4,0.59,0.07,1,vegetable,True
+bamboo shoot,26.0,58.4,0.61,0.04,0,vegetable,True
+cinnamon stick,46.0,100.2,0.62,0.03,0,herb_spice,True
+scallion,108.8,232.0,0.63,0.01,0,vegetable,True
+perilla leaf,27.0,58.4,0.63,0.04,0,vegetable,True
+celery,52.6,112.2,0.63,0.03,0,vegetable,True
+brown sugar,45.2,96.6,0.63,0.03,0,sweetener,True
+tomato sauce,28.4,59.8,0.64,0.03,0,sauce_condiment,True
+lemongrass,56.4,115.4,0.66,0.03,0,vegetable,True
+bay leaf,106.8,210.6,0.68,0.01,0,herb_spice,True
+mirin,72.0,141.2,0.68,0.03,0,alcohol,True
+shallot,100.4,193.4,0.69,0.03,0,vegetable,True
+miso,33.0,63.8,0.7,0.05,0,sauce_condiment,True
+cardamom,60.0,114.2,0.71,0.05,0,herb_spice,True
+thyme,74.0,140.6,0.71,0.04,0,herb_spice,True
+kecap manis,28.0,53.0,0.72,0.09,0,sauce_condiment,True
+bean sprout,49.4,90.6,0.73,0.04,0,vegetable,True
+white wine,55.4,101.2,0.73,0.04,0,alcohol,True
+tortilla,28.4,52.2,0.74,0.03,0,grain,True
+chili pepper,52.0,95.0,0.74,0.04,0,vegetable,True
+coconut oil,29.8,54.8,0.74,0.1,0,fat_oil,True
+nori,28.8,53.4,0.74,0.09,0,vegetable,True
+rapeseed oil,32.4,59.4,0.74,0.06,0,fat_oil,True
+cornstarch,39.6,72.0,0.74,0.06,0,grain,True
+candlenut,48.2,87.2,0.74,0.05,0,nut_seed,True
+black peppercorn,54.2,97.2,0.75,0.03,0,herb_spice,True
+kaffir lime leaf,50.8,90.8,0.75,0.04,0,herb_spice,True
+kashmiri chili powder,45.8,81.4,0.76,0.08,0,herb_spice,True
+olive,31.6,56.4,0.76,0.04,0,vegetable,True
+clove,82.2,143.2,0.77,0.03,0,herb_spice,True
+salt,44.2,76.0,0.78,0.03,0,herb_spice,True
+celeriac,30.0,51.8,0.78,0.04,0,vegetable,True
+shiitake mushroom,57.4,98.2,0.78,0.03,0,vegetable,True
+gochujang,51.0,85.6,0.8,0.02,0,sauce_condiment,True
+cinnamon,90.4,151.2,0.8,0.04,0,herb_spice,True
+galangal,58.0,96.8,0.8,0.02,0,herb_spice,True
+light soy sauce,34.8,58.0,0.81,0.06,0,sauce_condiment,True
+paprika,53.0,87.6,0.81,0.03,0,herb_spice,True
+mint leaf,37.8,62.6,0.81,0.04,0,herb_spice,True
+basmati rice,52.8,84.2,0.84,0.03,0,grain,True
+allspice,36.6,57.8,0.85,0.05,0,herb_spice,True
+sea salt,92.6,144.8,0.85,0.01,0,herb_spice,True
+tomato,87.2,135.6,0.86,0.04,0,vegetable,True
+bird's eye chili,50.0,77.0,0.87,0.03,0,vegetable,True
+lime juice,69.0,106.0,0.87,0.04,0,fruit,True
+chili paste,39.8,60.0,0.89,0.05,0,sauce_condiment,True
+yeast,38.6,58.0,0.89,0.02,0,other,True
+breadcrumb,36.2,54.4,0.89,0.05,0,grain,True
+sesame oil,154.8,230.0,0.9,0.02,0,fat_oil,True
+fennel seed,55.8,81.8,0.91,0.07,0,herb_spice,False
+apple,41.2,60.4,0.91,0.03,0,fruit,False
+tomato paste,82.6,120.4,0.92,0.02,0,sauce_condiment,False
+coriander powder,55.6,81.2,0.92,0.07,0,herb_spice,False
+cumin powder,34.2,50.0,0.92,0.1,0,herb_spice,False
+chili,37.0,54.2,0.92,0.07,0,vegetable,False
+oregano,75.4,109.0,0.92,0.03,0,herb_spice,False
+mushroom,44.6,64.6,0.92,0.03,0,vegetable,False
+chili powder,127.2,183.2,0.93,0.02,0,herb_spice,False
+garlic ginger paste,55.6,80.2,0.93,0.06,0,sauce_condiment,False
+coriander seed,69.8,100.4,0.93,0.06,0,herb_spice,False
+lime,81.0,114.8,0.94,0.05,0,fruit,False
+red chili,58.4,82.6,0.95,0.03,0,vegetable,False
+carrot,102.8,144.4,0.95,0.03,0,vegetable,False
+garam masala,91.2,127.4,0.96,0.05,0,herb_spice,False
+lemon juice,74.6,104.0,0.96,0.03,0,fruit,False
+onion powder,40.4,56.4,0.96,0.05,0,herb_spice,False
+corn,56.2,76.0,0.99,0.04,0,vegetable,False
+soy sauce,182.8,245.6,0.99,0.04,0,sauce_condiment,False
+turmeric powder,57.8,77.6,0.99,0.04,0,herb_spice,False
+ginger,183.8,242.0,1.01,0.03,0,herb_spice,False
+dried red chili,39.6,51.8,1.02,0.06,0,herb_spice,False
+yellow onion,42.6,55.4,1.03,0.02,0,vegetable,False
+kosher salt,53.0,68.6,1.03,0.01,0,herb_spice,False
+garlic powder,63.2,81.4,1.04,0.06,0,herb_spice,False
+leek,47.8,61.0,1.05,0.04,0,vegetable,False
+rice,59.4,75.8,1.05,0.06,0,grain,False
+fenugreek leaf,40.0,51.2,1.05,0.16,0,herb_spice,False
+lemon,68.2,86.4,1.05,0.03,0,fruit,False
+cashew,45.0,57.0,1.06,0.08,0,nut_seed,False
+nutmeg,81.0,101.8,1.06,0.03,0,herb_spice,False
+turmeric,136.8,171.6,1.06,0.02,0,herb_spice,False
+sugar,142.4,177.2,1.07,0.02,0,sweetener,False
+dijon mustard,56.8,70.8,1.07,0.05,0,sauce_condiment,False
+potato,60.6,74.6,1.08,0.06,0,vegetable,False
+olive oil,149.2,183.0,1.09,0.03,0,fat_oil,False
+mustard,41.6,51.2,1.09,0.05,0,sauce_condiment,False
+eggplant,43.6,53.2,1.1,0.07,0,vegetable,False
+vegetable oil,78.0,94.6,1.1,0.02,0,fat_oil,False
+cooking oil,76.4,92.6,1.1,0.04,0,fat_oil,False
+garlic,130.2,155.8,1.11,0.02,0,vegetable,False
+white wine vinegar,47.4,56.6,1.12,0.05,0,sauce_condiment,False
+cilantro,140.8,167.0,1.12,0.03,0,herb_spice,False
+parsley,89.6,106.2,1.12,0.04,0,herb_spice,False
+cayenne pepper,61.6,72.4,1.13,0.02,0,herb_spice,False
+apple cider vinegar,49.0,57.2,1.14,0.05,0,sauce_condiment,False
+lettuce,44.0,51.4,1.15,0.11,0,vegetable,False
+cumin,141.6,163.6,1.15,0.02,0,herb_spice,False
+pine nut,48.0,55.4,1.16,0.05,0,nut_seed,False
+coriander,163.0,186.6,1.16,0.02,0,herb_spice,False
+mint,88.8,101.6,1.16,0.05,0,herb_spice,False
+green chili,100.6,115.0,1.16,0.04,0,vegetable,False
+cucumber,85.0,97.2,1.17,0.06,0,vegetable,False
+sumac,47.6,54.4,1.17,0.05,0,herb_spice,False
+bell pepper,52.2,59.6,1.17,0.04,0,vegetable,False
+rice vinegar,52.6,59.8,1.17,0.06,0,sauce_condiment,False
+water,131.2,146.8,1.19,0.03,0,other,False
+avocado,73.6,80.6,1.22,0.04,0,fruit,False
+sesame seed,105.4,114.0,1.23,0.03,0,nut_seed,False
+palm sugar,63.8,69.0,1.23,0.05,0,sweetener,False
+curry leaf,77.8,84.0,1.23,0.07,0,herb_spice,False
+red onion,108.4,115.0,1.26,0.06,0,vegetable,False
+black pepper,94.4,100.0,1.26,0.06,0,herb_spice,False
+flour,92.8,98.2,1.26,0.05,0,grain,False
+extra virgin olive oil,126.6,128.4,1.31,0.04,0,fat_oil,False
+onion,136.4,138.2,1.31,0.05,0,vegetable,False
+arugula,61.0,61.4,1.32,0.04,0,vegetable,False
+tofu,90.6,90.0,1.34,0.06,0,legume,False
+cumin seed,114.2,108.6,1.4,0.04,0,herb_spice,False
+peanut,73.2,69.2,1.41,0.11,0,nut_seed,False
+smoked paprika,60.4,57.0,1.41,0.02,0,herb_spice,False
+coconut,83.2,73.4,1.51,0.05,0,fruit,False
+coconut milk,138.4,121.8,1.51,0.07,0,other,False
+pepper,97.2,83.8,1.54,0.05,0,herb_spice,False
+oil,105.2,90.8,1.54,0.09,0,fat_oil,False
+basil,87.4,73.8,1.57,0.04,0,herb_spice,False
+black bean,65.0,53.0,1.63,0.11,0,legume,False
+vinegar,66.0,51.0,1.72,0.11,0,sauce_condiment,False
+chickpea,75.8,56.2,1.79,0.05,0,legume,False
+mustard seed,72.0,52.8,1.8,0.07,0,herb_spice,False
+dill,82.8,59.8,1.83,0.06,0,herb_spice,False
+vegetable broth,91.6,63.0,1.93,0.1,0,sauce_condiment,False

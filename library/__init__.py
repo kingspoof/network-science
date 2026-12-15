@@ -8,6 +8,7 @@ From a notebook in analysis/ or preprocessing/:
 """
 from library.cooccurrence import Cooccurrence, cooccurrence_graph, drop_low_degree, shared_recipes, significant_links
 from library.diet import DIETS, diet_subset, recipe_diets
+from library.dishes import DISH_TYPES, dish_types
 from library.data import DATA_DIR, ROOT, load_graph, load_ingredient_info, load_ingredients, load_recipes
 from library.measures import knn_curve, measures
 from library.randomisation import configuration_model, erdos_renyi, randomise_ingredient_graphs, shuffled_cooccurrences
