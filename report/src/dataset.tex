@@ -1,0 +1,52 @@
+\section{Dataset and its origin}
+- presentation of dataset
+- method of collection
+- limitation on dataset imposed by collection mechanism
+-
+
+
+
+\subsection{Origin \& Processing}
+- webscraped
+- using the google recipies format 
+- originally almost 1 million recipies
+- considering 10 million non distrinct ingredients
+- problematic was the processig for it to be uniform
+- multi-step processing
+- each recipe gives a list of its ingredients, in the language corresponding to its origin
+- in a first step, the ingredients are translated into english and are cleaned of any unnecessary identifiers and regions as well as and specification of amounts
+- this is done using gemini 3.5 flash, with periodic human quality controll
+- there are two different languages available for the model, one which the recipie claims it is written in and one which uses that one python pacakge to find out about the real language
+- these match almost perfectly, with some few exceptions where the recipie claimed it was published in the language of origin of the website but was written in a different one
+
+\subsection{additional properties}
+- beyond the already reported ingredients, additionaly using the ingredient, its diet, its food group as well as its allergens are loaded. this is done using the open 
+- here lie again about how this is done to not say -> hey we are using an llm again :)
+- these informations can then be used to investiage the communities detected within the graph
+
+\subsection{origin and individualism}
+- the origin of a recipie as well as ingredients is generally a topic up for debate
+- with many cultures claiming certain ingredients and recipies
+- e.g. the example of the döner, which has origins deep into turkish and ottoman history. But its form which is sold today in all across switzerland and germany was "invented" in the 1970s in berlin.
+- this would mean that in our dataset, we would classify the recipie as german with a european origin. this is a known limitation as historical influences do not shape the origin of a recipe.
+- there is not real point in considering the origin of an ingredient but more of a most used cusine, this is done by defining an ingredients most used region as that region which holds it in the most recipies across all of its mentions. The effect to which this approach is valid will be discussed in a further section 
+
+\subsubsection{origin and usage of ingredients}
+- a simple ingredient such as flour is used to some extent all around the globe
+- and yet many ingredients have a fixed cuisine associated with them
+- a prominent example here may be an ingredient like bok choi, which is not often found in western recipies as it has been cultivated as a form of chinese cabbage. Therefore for this report, we consider not an origin of a single ingredient but a dominant cuisine.
+- for the ingredients listed in this analysis, the dominant cuisine is established using the region in which is can be found in the highest percentage of recipies, this also reduces a limiting factor of the uneven number of scraped recipies.
+- the dominant cuisine is established using the appearance ratio. the appearance ratio of each region is calculated by the number of recipes in which the ingredient appears divided by the total number of recipies within this region
+- for an ingredient to be classified to a dominant cusine, the appearance in the highest ranking cuisine must be at least XX\% higher than the appearance of the second highest ranking cuisine. if the gap lies lower, than the ingredient is classified into an unknown category
+- this unknown category exists for things like salt / pepper / flour and so on, which are used all around the globe
+
+
+TODO: This needs to be discussed somewhere, to show that this approach is valid. E.g. what we want to show here would be that that each ingredient can be classified specifically to a single region, where this region hold lets say more than 50% of mentions, with the second highest region count not going beyond something like 35
+
+\subsection{hand ordered communities}
+- there are a couple of communities we can consider by simply looking at the data
+- we have for example the following possibilities
+- diet
+- allergen restrictions
+- regions
+- language of origin
