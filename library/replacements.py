@@ -316,3 +316,56 @@ def bootstrap_mean(values, n_boot=2000, seed=0):
     rng = np.random.default_rng(seed)
     means = [values[rng.integers(0, len(values), len(values))].mean() for _ in range(n_boot)]
     return values.mean(), *np.percentile(means, [2.5, 97.5])
+
+
+def matched_percentile(score, meat_names, candidate_names, pairs, strata_of_candidates):
+    """Like percentile_of_substitutes, but the true substitute is only compared with the candidates in its own stratum
+    (strata_of_candidates: one label per candidate, e.g. the decile of its recipe count). Removes what a ranking owes to
+    popularity alone: 0.5 = no better than an equally popular candidate."""
+    row = {m: i for i, m in enumerate(meat_names)}
+    col = {c: j for j, c in enumerate(candidate_names)}
+    strata_of_candidates = np.asarray(strata_of_candidates)
+    use = pairs[pairs["original_ours"].isin(row) & pairs["substitute_ours"].isin(col)].copy()
+    out = []
+    for m, c in zip(use["original_ours"], use["substitute_ours"]):
+        s, j = score[row[m]], col[c]
+        same = np.flatnonzero((strata_of_candidates == strata_of_candidates[j]) & (np.arange(len(s)) != j))
+        out.append(np.nan if np.isnan(s).any() or not len(same) else
+                   ((s[same] < s[j]).sum() + 0.5 * (s[same] == s[j]).sum()) / len(same))
+    use["percentile"] = out
+    return use.dropna(subset=["percentile"])
+
+
+def minimal_pairs(d, min_core=4):
+    """Minimal pairs: an omnivore recipe and a meat-free recipe of the same country that differ only by the meat (and by
+    at most one extra ingredient in the meat-free recipe). Returns (omnivore recipes with >= min_core non-meat
+    ingredients and a meat, of those with an identical meat-free recipe, of those with one that adds exactly one
+    ingredient, Series of how often each (meat, added ingredient) occurs)."""
+    from collections import defaultdict
+    indptr, ind = d.B.indptr, d.B.indices
+    items = lambda r: ind[indptr[r]:indptr[r + 1]]
+    exact, minus_one = set(), defaultdict(list)
+    for r in np.flatnonzero(d.usable & (d.group == "meat-free")):
+        it = items(r)
+        if len(it) >= min_core:
+            s, c = frozenset(it.tolist()), d.country[r]
+            exact.add((c, s))
+            for x in it:
+                minus_one[(c, s - {x})].append(r)
+    candidates = n_exact = n_one = 0
+    added = defaultdict(int)
+    for r in np.flatnonzero(d.usable & (d.group == "omnivore")):
+        it = items(r)
+        meats, rest = [x for x in it if d.meat[x]], [x for x in it if not d.meat[x]]
+        if not meats or len(rest) < min_core:
+            continue
+        candidates += 1
+        key = (d.country[r], frozenset(rest))
+        n_exact += key in exact
+        if key in minus_one:
+            n_one += 1
+            for f in minus_one[key][:3]:
+                for x in set(items(f).tolist()) - set(rest):
+                    for m in meats:
+                        added[(d.names[m], d.names[x])] += 1
+    return candidates, n_exact, n_one, pd.Series(added, dtype=float).sort_values(ascending=False)
