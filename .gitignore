@@ -10,3 +10,6 @@ data.nosynch/
 *__pycache__/
 # macOS
 .DS_Store
+
+# course solution notebooks, local reference only (not ours to publish)
+solutionAssigment/
