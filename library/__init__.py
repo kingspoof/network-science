@@ -14,3 +14,5 @@ from library.measures import knn_curve, measures
 from library.randomisation import configuration_model, erdos_renyi, randomise_ingredient_graphs, shuffled_cooccurrences
 from library.substitutes import MANUAL_MATCHES, MEAT_FAMILIES, load_recipe1msubs, meat_family, recipe1msubs_pairs
 from library.robustness import FRACTIONS, attack, betweenness_order, breakdown_point, degree_order, random_failure
+from library.replacements import (matched_percentile, meat_setup, minimal_pairs, paired_neighbours, percentile_of_substitutes,
+                                  replacement_scores, run_replacements)
