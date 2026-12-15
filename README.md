@@ -32,6 +32,7 @@ Hosted in the Hugging Face bucket [thasprinkly/recipies](https://huggingface.co/
 | `ingredients.pkl` | Recipe → ingredient mapping |
 | `ingredient_info.pkl` | Diet, food group, allergens per ingredient |
 | `recipes.db` | Raw scraped SQLite database (only with `--all`) |
+| `recipe1msubs/` | External: Recipe1MSubs ingredient substitution pairs from user comments (Fatemi et al. 2023, CC BY-NC 4.0), downloaded from Meta's server and checked by SHA-256; ground truth for the meat replacements |
 
 Load them from a notebook in `analysis/` or `preprocessing/` with the loaders in `library/`:
 
@@ -68,5 +69,7 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
     (recipe ids of one diet, for `Cooccurrence(info, recipe_subset=...)`)
   - `dishes.py`: `dish_types` (dish type of every recipe: the consensus community from `communities.ipynb` that holds
     most of its ingredients, e.g. "sweet" for baking and drinks; "tie" if two communities tie)
+  - `substitutes.py`: `recipe1msubs_pairs` (Recipe1MSubs pairs mapped onto our ingredient names, with how each name
+    was matched, its diet, food group and meat family); manual corrections in `MANUAL_MATCHES`
 
 If a function is copied into a second notebook, move it into `library/` instead.

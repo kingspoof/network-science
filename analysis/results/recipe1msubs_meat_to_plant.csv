@@ -1,0 +1,456 @@
+meat_family,substitute_ours,pairs
+beef,potato,3
+beef,spice,3
+beef,tofu,3
+beef,vegetable bouillon,2
+beef,batter,1
+beef,black bean,1
+beef,broccoli,1
+beef,canned mushroom,1
+beef,canola oil,1
+beef,carrot,1
+beef,chile,1
+beef,crushed tomato,1
+beef,dried parsley,1
+beef,firm tofu,1
+beef,french bread,1
+beef,french onion soup,1
+beef,garlic,1
+beef,garlic clove,1
+beef,garlic powder,1
+beef,granulated garlic,1
+beef,juice,1
+beef,mushroom,1
+beef,noodle,1
+beef,onion,1
+beef,onion powder,1
+beef,portabella mushroom,1
+beef,red onion,1
+beef,ripe olive,1
+beef,seed,1
+beef,vegetable broth,1
+beef,vidalia onion,1
+beef,wild rice,1
+chicken / turkey,tofu,49
+chicken / turkey,mushroom,10
+chicken / turkey,spice,10
+chicken / turkey,black bean,9
+chicken / turkey,cream,6
+chicken / turkey,onion,5
+chicken / turkey,pasta,5
+chicken / turkey,broccoli,4
+chicken / turkey,cheddar cheese,4
+chicken / turkey,firm tofu,4
+chicken / turkey,garlic,4
+chicken / turkey,liquid,4
+chicken / turkey,noodle,4
+chicken / turkey,oil,4
+chicken / turkey,beer,3
+chicken / turkey,butter,3
+chicken / turkey,chickpea,3
+chicken / turkey,corn,3
+chicken / turkey,cream of mushroom soup,3
+chicken / turkey,extra firm tofu,3
+chicken / turkey,fried tofu,3
+chicken / turkey,glaze,3
+chicken / turkey,lemon pepper,3
+chicken / turkey,olive oil,3
+chicken / turkey,potato,3
+chicken / turkey,rice,3
+chicken / turkey,salsa,3
+chicken / turkey,vegetable broth,3
+chicken / turkey,vegetable stock,3
+chicken / turkey,water,3
+chicken / turkey,wrap,3
+chicken / turkey,bean,2
+chicken / turkey,bread,2
+chicken / turkey,breadcrumb,2
+chicken / turkey,brown rice,2
+chicken / turkey,cauliflower,2
+chicken / turkey,cooking spray,2
+chicken / turkey,cracker crumb,2
+chicken / turkey,green bean,2
+chicken / turkey,juice,2
+chicken / turkey,mozzarella cheese,2
+chicken / turkey,pinto bean,2
+chicken / turkey,popcorn,2
+chicken / turkey,red pepper,2
+chicken / turkey,seitan,2
+chicken / turkey,sesame oil,2
+chicken / turkey,sweet potato,2
+chicken / turkey,white bean,2
+chicken / turkey,white wine,2
+chicken / turkey,adobo seasoning,1
+chicken / turkey,apricot,1
+chicken / turkey,artichoke bottom,1
+chicken / turkey,baked bean,1
+chicken / turkey,basmati rice,1
+chicken / turkey,biscuit,1
+chicken / turkey,blue cheese dressing,1
+chicken / turkey,bourbon,1
+chicken / turkey,brown sugar,1
+chicken / turkey,bun,1
+chicken / turkey,cabbage,1
+chicken / turkey,cajun seasoning,1
+chicken / turkey,champignon mushroom,1
+chicken / turkey,cheddar,1
+chicken / turkey,cherry pepper,1
+chicken / turkey,chili,1
+chicken / turkey,chili powder,1
+chicken / turkey,cooked rice,1
+chicken / turkey,cookie,1
+chicken / turkey,crouton,1
+chicken / turkey,crushed tomato,1
+chicken / turkey,cumin,1
+chicken / turkey,curry,1
+chicken / turkey,diced tomato,1
+chicken / turkey,dijon mustard,1
+chicken / turkey,double cream,1
+chicken / turkey,dried parsley,1
+chicken / turkey,edamame,1
+chicken / turkey,egg noodle,1
+chicken / turkey,eggplant,1
+chicken / turkey,feta,1
+chicken / turkey,feta cheese,1
+chicken / turkey,flour tortilla,1
+chicken / turkey,french baguette,1
+chicken / turkey,french bread,1
+chicken / turkey,fresh thyme,1
+chicken / turkey,fried onion,1
+chicken / turkey,garbanzo bean,1
+chicken / turkey,garlic salt,1
+chicken / turkey,garlic sauce,1
+chicken / turkey,ginger,1
+chicken / turkey,grain,1
+chicken / turkey,grape jelly,1
+chicken / turkey,green bell pepper,1
+chicken / turkey,green cabbage,1
+chicken / turkey,green pepper,1
+chicken / turkey,ground clove,1
+chicken / turkey,guacamole,1
+chicken / turkey,honey,1
+chicken / turkey,jalapeno,1
+chicken / turkey,lemon juice,1
+chicken / turkey,light sour cream,1
+chicken / turkey,linguine,1
+chicken / turkey,lo mein noodle,1
+chicken / turkey,low sodium soy sauce,1
+chicken / turkey,margarine,1
+chicken / turkey,marsala,1
+chicken / turkey,masala,1
+chicken / turkey,mashed potato,1
+chicken / turkey,miracle whip,1
+chicken / turkey,naan bread,1
+chicken / turkey,navy bean,1
+chicken / turkey,onion powder,1
+chicken / turkey,orange,1
+chicken / turkey,paneer cheese,1
+chicken / turkey,parsnip,1
+chicken / turkey,pea,1
+chicken / turkey,peanut oil,1
+chicken / turkey,pesto sauce,1
+chicken / turkey,picante sauce,1
+chicken / turkey,pizza sauce,1
+chicken / turkey,ranch dressing,1
+chicken / turkey,red chili,1
+chicken / turkey,red potato,1
+chicken / turkey,red wine,1
+chicken / turkey,refried black bean,1
+chicken / turkey,rice noodle,1
+chicken / turkey,rosemary,1
+chicken / turkey,rotel,1
+chicken / turkey,salt,1
+chicken / turkey,saltine,1
+chicken / turkey,saltine cracker,1
+chicken / turkey,shallot,1
+chicken / turkey,smoked paprika,1
+chicken / turkey,snow pea,1
+chicken / turkey,spaghetti,1
+chicken / turkey,spinach,1
+chicken / turkey,squash,1
+chicken / turkey,sweet corn,1
+chicken / turkey,tapioca flour,1
+chicken / turkey,tempeh,1
+chicken / turkey,tempura batter,1
+chicken / turkey,toasted sesame oil,1
+chicken / turkey,tomato,1
+chicken / turkey,tomato paste,1
+chicken / turkey,tortilla,1
+chicken / turkey,uncooked rice,1
+chicken / turkey,vegetable,1
+chicken / turkey,vegetable bouillon,1
+chicken / turkey,vegetable stock cube,1
+chicken / turkey,vegetarian ground meat,1
+chicken / turkey,water chestnut,1
+chicken / turkey,wheat germ,1
+chicken / turkey,white rice,1
+chicken / turkey,yellow rice,1
+chicken / turkey,yogurt,1
+chicken / turkey,zucchini,1
+cured pork,mushroom,9
+cured pork,onion,6
+cured pork,broccoli,4
+cured pork,cheese,4
+cured pork,honey,4
+cured pork,tomato,4
+cured pork,cheddar cheese,3
+cured pork,green pepper,3
+cured pork,olive oil,3
+cured pork,pepper,3
+cured pork,spinach,3
+cured pork,chip,2
+cured pork,feta,2
+cured pork,miracle whip,2
+cured pork,pumpkin seed,2
+cured pork,red onion,2
+cured pork,red potato,2
+cured pork,smoked tofu,2
+cured pork,spice,2
+cured pork,vegetable,2
+cured pork,annatto oil,1
+cured pork,apple,1
+cured pork,artichoke heart,1
+cured pork,arugula,1
+cured pork,avocado,1
+cured pork,baby spinach,1
+cured pork,baked bean,1
+cured pork,balsamic vinegar,1
+cured pork,bean,1
+cured pork,bread dough,1
+cured pork,butter,1
+cured pork,carrot,1
+cured pork,cashew,1
+cured pork,cauliflower,1
+cured pork,cauliflower floret,1
+cured pork,cayenne pepper,1
+cured pork,cilantro,1
+cured pork,cookie,1
+cured pork,corn on the cob,1
+cured pork,cracker,1
+cured pork,cream,1
+cured pork,crouton,1
+cured pork,dehydrated onion,1
+cured pork,dried herb,1
+cured pork,dried onion,1
+cured pork,dried parsley,1
+cured pork,egg,1
+cured pork,feta cheese,1
+cured pork,flavoring,1
+cured pork,garlic flake,1
+cured pork,garlic salt,1
+cured pork,garlic sauce,1
+cured pork,ginger,1
+cured pork,green chili pepper,1
+cured pork,green olive,1
+cured pork,heavy whipping cream,1
+cured pork,italian breadcrumb,1
+cured pork,jalapeno pepper,1
+cured pork,jam,1
+cured pork,kalamata olive,1
+cured pork,ketchup,1
+cured pork,liquid smoke,1
+cured pork,maple syrup,1
+cured pork,mashed potato,1
+cured pork,milk,1
+cured pork,mozzarella cheese,1
+cured pork,mustard,1
+cured pork,nut,1
+cured pork,pea,1
+cured pork,rice,1
+cured pork,roasted red pepper,1
+cured pork,romaine lettuce,1
+cured pork,sage,1
+cured pork,salt and pepper,1
+cured pork,saltine,1
+cured pork,scallion,1
+cured pork,shallot,1
+cured pork,smoked paprika,1
+cured pork,sweet corn,1
+cured pork,sweet paprika,1
+cured pork,swiss cheese,1
+cured pork,toast,1
+cured pork,tomato bouillon,1
+cured pork,tomato puree,1
+cured pork,vegetable stock,1
+cured pork,vegetarian sausage,1
+cured pork,white button mushroom,1
+cured pork,wild mushroom,1
+cured pork,wrap,1
+lamb,mashed potato,1
+lamb,tofu,1
+minced meat,vegetarian ground meat,41
+minced meat,mushroom,9
+minced meat,tofu,6
+minced meat,black bean,5
+minced meat,kidney bean,4
+minced meat,vegetable broth,4
+minced meat,bean,3
+minced meat,corn,3
+minced meat,lentil,3
+minced meat,onion,3
+minced meat,pinto bean,3
+minced meat,refried bean,3
+minced meat,noodle,2
+minced meat,olive oil,2
+minced meat,rice,2
+minced meat,sour cream,2
+minced meat,spice,2
+minced meat,spinach,2
+minced meat,tempeh,2
+minced meat,tomato,2
+minced meat,vegetable bouillon,2
+minced meat,asadero cheese,1
+minced meat,baby bella mushroom,1
+minced meat,brown rice,1
+minced meat,browning sauce,1
+minced meat,cabbage,1
+minced meat,canned mushroom,1
+minced meat,cayenne pepper,1
+minced meat,celery,1
+minced meat,cheddar cheese,1
+minced meat,cheese sauce,1
+minced meat,cheese tortellini,1
+minced meat,chili,1
+minced meat,chili bean,1
+minced meat,creamed spinach,1
+minced meat,crushed tomato,1
+minced meat,eggplant,1
+minced meat,fennel,1
+minced meat,firm tofu,1
+minced meat,french onion soup,1
+minced meat,garbanzo bean,1
+minced meat,garlic,1
+minced meat,garlic powder,1
+minced meat,grapeseed oil,1
+minced meat,green enchilada sauce,1
+minced meat,green pepper,1
+minced meat,jalapeno pepper,1
+minced meat,manicotti,1
+minced meat,monterey jack cheese,1
+minced meat,nacho chip,1
+minced meat,navy bean,1
+minced meat,parmesan cheese,1
+minced meat,pasta,1
+minced meat,pepper,1
+minced meat,portabella mushroom,1
+minced meat,potato,1
+minced meat,red pepper,1
+minced meat,red pepper flake,1
+minced meat,red wine,1
+minced meat,roll,1
+minced meat,salsa,1
+minced meat,seitan,1
+minced meat,shell pasta,1
+minced meat,soybean,1
+minced meat,spaghetti,1
+minced meat,spaghetti sauce,1
+minced meat,sweet potato,1
+minced meat,tamari,1
+minced meat,textured vegetable protein,1
+minced meat,tomato sauce,1
+minced meat,vegetable,1
+minced meat,vegetable soup,1
+minced meat,vegetable stock,1
+minced meat,vegetarian sausage,1
+minced meat,veggie burger,1
+minced meat,water,1
+minced meat,white bean,1
+minced meat,whole tomato,1
+minced meat,zucchini,1
+other,butter,4
+other,vegetarian ground meat,4
+other,onion,2
+other,baked bean,1
+other,bean,1
+other,beer,1
+other,breadstick,1
+other,cheddar cheese soup,1
+other,cheese sauce,1
+other,frozen corn,1
+other,garlic paste,1
+other,green pepper,1
+other,hot dog bun,1
+other,margarine,1
+other,olive oil,1
+other,pinto bean,1
+other,sea salt,1
+other,shortening,1
+other,spaghetti,1
+other,spice,1
+other,steak sauce,1
+other,vegetable,1
+other,water,1
+other,wheat noodle,1
+pork,firm tofu,2
+pork,spice,2
+pork,tofu,2
+pork,almond,1
+pork,black pepper,1
+pork,bread cube,1
+pork,candy,1
+pork,cassava,1
+pork,charcoal,1
+pork,cornbread,1
+pork,dried herb,1
+pork,five spice powder,1
+pork,fresh oregano,1
+pork,frozen vegetable,1
+pork,garlic powder,1
+pork,green bell pepper,1
+pork,ground black pepper,1
+pork,herb,1
+pork,jalapeno,1
+pork,juice,1
+pork,olive oil,1
+pork,oyster mushroom,1
+pork,pasta,1
+pork,pepper,1
+pork,seasoned bread crumb,1
+pork,seitan,1
+pork,sweet chili sauce,1
+pork,tomatillo salsa,1
+pork,yellow mustard,1
+pork,yellow onion,1
+sausage,mushroom,8
+sausage,vegetarian sausage,4
+sausage,black bean,2
+sausage,crushed tomato,2
+sausage,poultry seasoning,2
+sausage,roll,2
+sausage,tofu,2
+sausage,baby bella mushroom,1
+sausage,banana pepper,1
+sausage,black olive,1
+sausage,charcoal,1
+sausage,cottage cheese,1
+sausage,diced tomato,1
+sausage,dried herb,1
+sausage,elbow macaroni,1
+sausage,french bread,1
+sausage,frozen spinach,1
+sausage,green bell pepper,1
+sausage,green olive,1
+sausage,habanero,1
+sausage,hot pepper,1
+sausage,jalapeno,1
+sausage,kalamata olive,1
+sausage,leek,1
+sausage,marsala,1
+sausage,milk,1
+sausage,mustard,1
+sausage,old bay seasoning,1
+sausage,onion,1
+sausage,pasta,1
+sausage,penne pasta,1
+sausage,pepper,1
+sausage,pinto bean,1
+sausage,pizza topping,1
+sausage,red onion,1
+sausage,red pepper,1
+sausage,red pepper flake,1
+sausage,romano cheese,1
+sausage,seitan,1
+sausage,smoked tofu,1
+sausage,spinach,1
+sausage,vegetable,1
+sausage,yellow onion,1

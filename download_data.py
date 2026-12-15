@@ -5,12 +5,18 @@ Usage (from the repo root):
     python download_data.py --all    # also the raw recipes.db (~9.6 GB)
     python download_data.py --force  # re-download everything
 
+External data (small, always downloaded, checked against fixed SHA-256 sums):
+    recipe1msubs/: Recipe1MSubs ingredient substitution pairs (Fatemi et al. 2023, arXiv:2302.07960),
+    from Meta's server as linked in github.com/facebookresearch/gismo; licence CC BY-NC 4.0.
+    Ground truth for the meat replacements (library/substitutes.py). Not redistributed: data.nosynch/ is git-ignored.
+
 Safe to run repeatedly: a file is only downloaded if it is missing or has
 changed in the bucket since the last download (tracked in .manifest.json).
 Uses only the standard library, so it works before any venv is set up.
 """
 
 import argparse
+import hashlib
 import json
 import shutil
 import sys
@@ -22,6 +28,17 @@ API_URL = f"https://huggingface.co/api/buckets/{BUCKET}/tree"
 FILE_URL = f"https://huggingface.co/buckets/{BUCKET}/resolve/{{path}}"
 
 RAW_FILES = {"recipes.db"}  # large raw data, only downloaded with --all
+
+# external files: local path -> (url, sha256)
+GISMO_URL = "https://dl.fbaipublicfiles.com/gismo/{}"
+EXTERNAL_FILES = {
+    "recipe1msubs/train_comments_subs.pkl": (GISMO_URL.format("train_comments_subs.pkl"),
+                                             "b4d58e6c6c6747671e531812393397acf75c02d2a9ce00c2edcc7794bf567c81"),
+    "recipe1msubs/val_comments_subs.pkl": (GISMO_URL.format("val_comments_subs.pkl"),
+                                           "4d7e96837c051fbec7464346638942cb66b7841cb998dd6abe1382e2f2ddb3dd"),
+    "recipe1msubs/test_comments_subs.pkl": (GISMO_URL.format("test_comments_subs.pkl"),
+                                            "0758382cae59697958dd2a5e509c15f8d0417ea1a9e079fd75792779f1ce6174"),
+}
 
 DATA_DIR = Path(__file__).resolve().parent / "data.nosynch"
 MANIFEST = DATA_DIR / ".manifest.json"
@@ -45,6 +62,31 @@ def download(path, size, dest):
     if tmp.stat().st_size != size:
         tmp.unlink()
         raise RuntimeError(f"{path}: size mismatch, download incomplete")
+    shutil.move(tmp, dest)
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def download_external(path, url, checksum, force):
+    """Download one external file and check it against its fixed SHA-256 sum."""
+    dest = DATA_DIR / path
+    if dest.exists() and not force and sha256(dest) == checksum:
+        print(f"ok      {path}")
+        return
+    print(f"get     {path}")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(dest.suffix + ".part")
+    with urllib.request.urlopen(url) as resp, open(tmp, "wb") as out:
+        shutil.copyfileobj(resp, out)
+    if sha256(tmp) != checksum:
+        tmp.unlink()
+        raise RuntimeError(f"{path}: checksum mismatch, the file at {url} has changed")
     shutil.move(tmp, dest)
 
 
@@ -78,6 +120,8 @@ def main():
         MANIFEST.write_text(json.dumps(manifest, indent=2))
 
     MANIFEST.write_text(json.dumps(manifest, indent=2))
+    for path, (url, checksum) in EXTERNAL_FILES.items():
+        download_external(path, url, checksum, args.force)
     print(f"\nData is in {DATA_DIR}")
 
 
