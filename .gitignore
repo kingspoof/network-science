@@ -10,3 +10,16 @@ data.nosynch/
 *__pycache__/
 # macOS
 .DS_Store
+
+# LaTeX build output (report/). Not *.pdf: report/figures and report/Resources hold PDFs we need.
+report/main.pdf
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/src/*.aux
