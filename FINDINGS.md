@@ -417,6 +417,10 @@ the pescatarian ones; country shares depend on their websites.
     ("vegetarian means baking" is a finding), and add a savoury-only version for the meat questions: drop
     baking-type recipes (dish type from Roger's communities) and drinks (mostly beverage / alcohol ingredients),
     country-matched, ~90k recipes per diet. Run meat companions and meat replacements on it.
+    How to filter: there is no dish metadata in recipes.pkl. Lucien: does the raw recipes.db have a title, URL or
+    category column? A URL path (/desserts/, /kuchen/) would be the best filter. If not: baking = flour + sugar +
+    raising agent (baking powder / soda / yeast), drinks = mostly beverage / alcohol ingredients, cross-checked
+    against the dish type from Roger's communities.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
   - Lucien and Jonas: compare the clustering coefficients on the full network (agreed in the work split, not done yet).
