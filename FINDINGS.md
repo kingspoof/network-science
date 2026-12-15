@@ -423,4 +423,6 @@ the pescatarian ones; country shares depend on their websites.
     food_group beverage / alcohol. Optional cross-check: flour + sugar + raising agent.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
-  - Lucien and Jonas: compare the clustering coefficients on the full network (agreed in the work split, not done yet).
+  - Clustering check (Lucien and Jonas): done. Both use the unweighted average local clustering; full network 0.732,
+    edge swap 0.655, recipe shuffle 0.81 in both notebooks. Lucien also reports transitivity (0.220) and weighted
+    clustering (0.878): name the measure in the report.
