@@ -505,3 +505,15 @@ vegetarian); seitan, TVP and jackfruit too rare to test; ORs describe co-use, no
   variants ("gelatin" is labelled meat, but "gelatin sheet" vegetarian, "unflavored gelatin" vegan, gelatin desserts
   vegetarian), sundae, fish tofu. Suggestion: a small correction table in `library/diet.py`. It would slightly change
   every diet result (under 1% of the recipes).
+- **Report: link claims to code.** Suggestion:
+  1. Every report figure is saved by its notebook directly into `report/figures/` (named after the notebook, no
+     manual exports).
+  2. A `REPRODUCE.md` in the repo root, with a table: figure / table / claim in the report -> notebook and section ->
+     output file (figure or CSV in `analysis/results/`), plus how to get the data (`python download_data.py`).
+  3. Figure captions name the notebook ("from `meat.ipynb`, §1.1").
+  4. Submission as a ZIP: built with `git archive` from the final commit (only committed files, no data, venv or build
+     files), with a git tag (e.g. `v1.0`) on that commit and the commit named in the report. Check whether the course
+     wants the data in the ZIP or whether `download_data.py` is enough.
+
+  Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
+  number. Agree before anyone writes, so all three parts follow the same scheme.
