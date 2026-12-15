@@ -558,6 +558,17 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   the report change slightly); (b) leave the labels and report the error rate in the report. Not an option: correcting
   only in `recipe_diets()`, because notebooks that read `diet` directly would then disagree. To be decided before the
   report numbers are final. The team decides first; if it chooses (a), Jonas implements.
+- **(Owner: open, decision: team) Remove duplicate recipes?** Preprocessing removes repeated ingredients within a
+  recipe, but not repeated recipes. Of the recipes with at least 8 ingredients, 12,287 (2.0%) have exactly the same
+  ingredient set as an earlier one; with at least 12 ingredients, 2,842 (1.1%). 87% and 96% of these repeats are within
+  one website, so they are probably reposts. Caveats: only ingredient sets were compared, not titles or text, in a
+  one-off check that is not in a notebook. The effect on our results is untested. Options: (a) remove them in
+  preprocessing and re-run everything; (b) first test whether one or two key results change; (c) name it as a
+  limitation. Suggestion: (b).
+- **(Owner: open, decision: team) Record which data version the report uses.** `download_data.py` checks the external
+  files against fixed SHA-256 sums, but not our own files from the Hugging Face bucket. It downloads whatever is there
+  and notes the version only on your own machine (`data.nosynch/.manifest.json`, not in git). So the repo does not say
+  which data our numbers come from. Suggestion: commit the SHA-256 sums of the final data files.
 - **(Owner: Jonas proposed it, each person fills in their own notebooks; decision: team) Report: link claims to code.** Suggestion:
   1. Every report figure is saved by its notebook directly into `report/figures/` (named after the notebook, no
      manual exports).
