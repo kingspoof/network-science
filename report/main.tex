@@ -1,0 +1,49 @@
+\documentclass{Resources/netsci-project}
+
+
+% :::~ This is the configuration for the bibliography. DO NOT CHANGE
+\usepackage[authoryear]{natbib}
+\usepackage{tocbasic}
+
+\subjectarea{Network Science}
+
+\begin{document}
+\firstpage{1}
+
+\title{Project Report: Title}
+\author{Jonas Zürcher 18-717-264, Roger Feliu 26-720-656, Lucien D. Käser 23-746-985}
+\course{NetworksScience 22MI0019 26HS}
+\school{Faculty of Business, Economics and Informatics}
+\date{11.01.2027}
+
+\maketitle
+
+\begin{abstract}
+% do not write into this file, write in the files within the src
+\input{src/abstract}
+\end{abstract}
+
+
+%\tableofcontents
+%\newpage
+
+\input{src/introduction}
+\newpage
+
+\input{src/dataset}
+\newpage
+
+
+
+
+
+\section*{Author Contributions}
+\input{src/whodidwhat}
+\vspace*{20px}
+\input{src/declarationofai}
+
+
+\bibliographystyle{plainnat}  % or another style you like
+\bibliography{thesis}
+
+\end{document}
