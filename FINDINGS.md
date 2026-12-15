@@ -413,8 +413,10 @@ the pescatarian ones; country shares depend on their websites.
   - Meat replacements: the "risers" table is not about replacement. Plan: for each meat, its neighbours in the
     omnivore backbone vs each plant ingredient's neighbours in the vegan backbone (Jaccard); do they find tofu,
     tempeh, seitan, lentils, chickpeas, jackfruit? Use the country-matched samples. Related to Lucien's substitutes.
-  - Cocktails count as vegan and baking dominates vegetarian recipes. Filter drinks (and baking) out, or report it as
-    a finding about the data?
+  - Cocktails count as vegan and baking dominates vegetarian recipes. Decided (Jonas): keep the current analysis
+    ("vegetarian means baking" is a finding), and add a savoury-only version for the meat questions: drop
+    baking-type recipes (dish type from Roger's communities) and drinks (mostly beverage / alcohol ingredients),
+    country-matched, ~90k recipes per diet. Run meat companions and meat replacements on it.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
   - Lucien and Jonas: compare the clustering coefficients on the full network (agreed in the work split, not done yet).
