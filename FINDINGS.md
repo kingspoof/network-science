@@ -382,7 +382,7 @@ Caveats: diets differ in cuisine mix, so the unmatched meat companions mostly re
 (the country-matched comparison is in the next section); dish type is a proxy; Japan supplies 15% of all recipes
 and a third of the pescatarian ones; country shares depend on their websites.
 
-## Meat companions and replacements (owner: Jonas, `analysis/meat.ipynb`)
+## Meat companions and replacements (owner: Jonas, `analysis/meat.ipynb`, `analysis/meat_replacements.ipynb`)
 
 Savoury recipes only (`library.dish_types`: sweet community, ties and drinks removed), meat-free (vegan + vegetarian)
 against omnivore. Country drives both meat use and how ingredients are combined, so every comparison is within
@@ -406,26 +406,45 @@ ORs, and label shuffles within countries as null.
   ingredient is used in each group and only 13% by changed pairings. "Red wine loses its partners without meat" should
   read "red wine is rarely used without meat"; and red wine is confirmed in 27/29 countries, not 5.
 
-**Replacements**
-- **Recipe level: modest, cuisine-specific swaps.** The 5 most similar meat-free recipes from the same country add,
-  more than for other meats: minced meat -> green lentil 2.0x, black bean 1.8x, bulgur 1.6x; lamb -> red lentil,
-  chickpea; pork -> tofu pouch 1.6x, tofu; beef -> lentil 1.6x, tempeh; chicken -> chickpea, tofu. Control: stock ->
-  vegetable broth #1 of 134.
-- **Backbone neighbourhoods mostly find dish context, not replacements** (the meat is in the candidate's reciprocal
-  top 10 for 9 of 90 pairs). Exceptions: paneer for mutton, lentils for lamb, vegetable stock for chicken stock.
-  Correction: vegetarian oyster sauce takes the place of stir-fry vegetables (wood ear mushroom), not of pork.
-- **Classic substitutes are not generally preferred**: only for minced meat do legumes rank above other candidates
-  (Mann-Whitney p = 0.05); tofu is high for chicken and pork, low for lamb; mushrooms never.
-- **Vegans and vegetarians replace differently**: vegans with legumes (red lentil, black and kidney beans) and tofu
-  pouch; vegetarians with paneer and Greek yogurt (chicken), poached egg (beef), semolina (minced meat).
-- Not replacements: bacon and ham -> puff pastry, cheese, milk. The dish changes (quiche, gratin), not the meat.
+**Replacements (second version: `analysis/meat_replacements.ipynb`, code in `library/replacements.py`; replaces the first
+version, which was removed from `meat.ipynb`)**
 
-Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions, 30/35 replacements;
-without drink-like recipes 20/20 and 34/35; stable across length bins and thresholds.
+Savoury recipes with a country, meat-free (vegan + vegetarian) against omnivore, matched in size inside country x recipe
+length. Tested against Recipe1MSubs: ingredient substitutions that users reported in recipe comments (355 of its 775
+meat -> meat-free comments can be scored). Percentile: 0.5 is chance, 1 means the true substitute is ranked first;
+intervals are bootstrapped over unique (original, substitute) pairs.
+- **The first lists were dish context, not replacements.** Lime, clove and curry powder are cooked *with* the same
+  meats; once the candidate's own omnivore context is subtracted they rank 361, 441 and 325 of 465 for chicken. The
+  first backbone method found the meat in the candidate's reciprocal top 10 for only 9 of 90 pairs. Neither first method
+  had been tested against external data.
+- **Overall, popularity of the candidate beats the context methods.** Popularity alone 0.71 [0.68, 0.75]; context-vector
+  gain 0.53 [0.45, 0.62]; paired control 0.51 [0.43, 0.61]; shuffled labels 0.50. People replace meat with common
+  things.
+- **Post-hoc split by the food group of the substitute: tofu is recovered.** Legume substitutes (tofu, beans, meat
+  analogues; 84 comments, 28 unique pairs, 52 of the comments are tofu): paired control 0.87 [0.72, 0.94], context
+  vectors 0.77 [0.54, 0.91]; tofu alone 0.97 and 0.90; without tofu (14 pairs) the intervals include 0.5. Fat, seasoning,
+  dairy and grain swaps are below chance (0.38 and 0.43). Stocks -> vegetable stock / broth work (positive control).
+- **Reciprocal rank works for every kind of substitute**: the meat is the omnivore ingredient whose contexts the
+  candidate occupies. Against equally popular candidates 0.62 [0.57, 0.67] (popularity alone 0.47).
+- **Few confident replacements.** Context vectors pass the null-calibrated filter for 30 (meat, candidate) cells in 17 of
+  86 meats (chicken breast -> tofu; chicken breast fillet and beef steak -> silken tofu). The paired control returns what
+  meat-free cooking uses in general (olive oil, zucchini, eggplant, egg) for every meat. The two methods barely agree
+  (Spearman 0.09 per meat).
+- **Minimal pairs are not usable**: only 0.2% of omnivore recipes have a meat-free twin in the same country that
+  differs only by the meat.
+- Choices made before the evaluation, not tuned on Recipe1MSubs: candidates are thinned to equal recipe counts in both
+  groups, minimum expected count 5. The clustered intervals and the food-group split were added after the first look.
+- Caveats: Recipe1MSubs is mostly US home cooking; on our US-only (39,000 recipes) or English-language recipes the
+  check has too little power to say anything (10-11 meats, 121-126 comments, intervals around 0.5). 420 comments
+  cannot be scored because the substitute is too rare in our data ("vegetarian ground meat", 46 comments, and tempeh).
+  Many comments are fat or seasoning swaps, not protein replacements.
 
-Limitations: structural, not behavioural replacements (no recipe text); country is not cuisine (an Indian curry on a
-British site is GB); dish type is inferred; some diet labels are wrong (Korean "sundae", a blood sausage, is
-vegetarian); seitan, TVP and jackfruit too rare to test; ORs describe co-use, not causes.
+Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions; without drink-like
+recipes 20/20; length bins 17-20 of 20; the pairing change is stable across thresholds.
+
+Limitations: structural replacements, checked against what cooks reported (Recipe1MSubs, mostly US); country is not
+cuisine (an Indian curry on a British site is GB); dish type is inferred; some diet labels are wrong (Korean "sundae",
+a blood sausage, is vegetarian); ORs describe co-use, not causes.
 
 ## Idea backlog (not started; claim one by putting your name next to it)
 
@@ -474,9 +493,9 @@ vegetarian); seitan, TVP and jackfruit too rare to test; ORs describe co-use, no
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
 - Jonas's parts, to discuss:
-  - Done (Jonas): meat companions and replacements (`meat.ipynb`), now with Mantel-Haenszel odds ratios within
-    country x recipe length instead of backbone degrees (see Meat companions and replacements; the first version's
-    red wine and oyster sauce claims are corrected there).
+  - Done (Jonas): meat companions (`meat.ipynb`), now with Mantel-Haenszel odds ratios within country x recipe length
+    instead of backbone degrees, and meat replacements (`meat_replacements.ipynb`), tested against Recipe1MSubs (see
+    Meat companions and replacements; the first version's red wine and oyster sauce claims are corrected there).
   - Done (Jonas): the bipartite null with a fair restriction (expected count >= 1) changes one claim: recipe cliques
     and popularity explain about half of the backbone's extra clustering and its early breakdown, not its
     disassortativity (see Backbone checks). The full-network clustering check (0.81 shuffled) is unaffected.
