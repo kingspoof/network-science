@@ -78,19 +78,19 @@ is the comparison at equal degrees.
 
 **Mixed cuisines: the country-stratified backbone.** Recipes with a country (871k). Expected count within countries
 (`Cooccurrence.stratified_expected`, moved from `links_fusion.ipynb` into `library/`). Each network against its own
-configuration model (1 seed).
+configuration model (3 seeds: mean, breakdown range).
 
 | backbone | links | clustering (real / config.) | assortativity (real / config.) | degree attack (real / config.) |
 |---|---|---|---|---|
 | pooled | 78,733 | 0.52 / 0.13 | -0.23 / -0.13 | 0.15 / 0.20 |
-| stratified by country | 42,940 | 0.46 / 0.13 | -0.22 / -0.14 | 0.13 / 0.16 |
+| stratified by country | 42,940 | 0.46 / 0.13 | -0.22 / -0.14 | 0.13 / 0.16-0.17 |
 | stratified by region | 52,994 | 0.47 / 0.12 | -0.20 / -0.13 | 0.14 / 0.17 |
-| control: random groups | 78,623 | 0.53 / 0.12 | -0.23 / -0.13 | 0.15 / 0.20 |
+| control: random groups | 78,623 | 0.53 / 0.13 | -0.23 / -0.13 | 0.15 / 0.19-0.20 |
 | control: pooled cut to 42,970 strongest | 42,932 | 0.52 / 0.12 | -0.22 / -0.12 | 0.13 / 0.18 |
 
 - **The global structure survives without the mixed-cuisine links.** Clustering stays 3.5x the configuration model,
   the backbone stays more disassortative than its degrees predict, and it still breaks down earlier under attack
-  (the gap shrinks from 0.05 to 0.03). Random groups change nothing, so the effect is real stratification.
+  (the gap shrinks from 0.05 to 0.03-0.04). Random groups change nothing, so the effect is real stratification.
 - Stratifying lowers clustering a little beyond the size effect (0.46 vs 0.52 at equal size): part of the triangles
   are "same cuisine" triangles.
 - **National ingredients get their links from their cuisine, universal ones from cooking.** The hubs that lose most
