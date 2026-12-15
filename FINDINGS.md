@@ -429,6 +429,10 @@ the pescatarian ones; country shares depend on their websites.
     6. Per-country check: the same comparisons within each of the 22 countries with >= 2,000 savoury recipes per
        group. Report per country (or average only where the ingredient is used); Indonesia tests galangal,
        candlenut and kecap manis where they are cooked.
+    Sampling: matching draws a random subset of the larger group per country, so use 5 matched samples (different
+    seeds; the smaller group is used whole each time). A link counts if significant in >= 3 of 5 (majority, as in
+    Roger's country backbones); degrees are averaged with their spread; a meat companion / replacement counts only
+    if it is in the list in most samples (report "stable in x of 5"). Same for the per-country check.
     Limits to state: matching only controls country (dish types within a country can still differ; country is a
     proxy for cuisine), and the result describes the matched mix of countries, not all recipes.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
