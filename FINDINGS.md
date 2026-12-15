@@ -544,8 +544,14 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   vegetarian, wine as vegan). Claude did this check; a human check of the sample is still open
   (`analysis/results/label_sample.csv`). A targeted search found 9 wrong labels (about 1,450 recipe mentions): gelatin
   variants ("gelatin" is labelled meat, but "gelatin sheet" vegetarian, "unflavored gelatin" vegan, gelatin desserts
-  vegetarian), sundae, fish tofu. Suggestion: a small correction table in `library/diet.py`. It would slightly change
-  every diet result (under 1% of the recipes).
+  vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
+- **Decision (team): correct the nine known wrong diet labels?** The targeted search in `labels.ipynb` found 9 wrong
+  labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
+  (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,
+  `meat_companions`, `meat_replacements` and `breakdown` and check `communities` (about an hour of compute; the numbers in
+  the report change slightly); (b) leave the labels and report the error rate in the report. Not an option: correcting
+  only in `recipe_diets()`, because notebooks that read `diet` directly would then disagree. To be decided before the
+  report numbers are final. Jonas implements, the team decides.
 - **Report: link claims to code.** Suggestion:
   1. Every report figure is saved by its notebook directly into `report/figures/` (named after the notebook, no
      manual exports).
