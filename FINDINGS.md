@@ -441,8 +441,12 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   analogues; 84 comments, 28 unique pairs, 52 of the comments are tofu): paired control 0.87 [0.72, 0.94], context
   vectors 0.77 [0.54, 0.91]; tofu alone 0.97 and 0.90; without tofu (14 pairs) the intervals include 0.5. Fat, seasoning,
   dairy and grain swaps are below chance (0.37 and 0.43). Stocks -> vegetable stock / broth work (positive control).
-- **Reciprocal rank works for every kind of substitute**: the meat is the omnivore ingredient whose contexts the
-  candidate occupies. Against equally popular candidates 0.62 [0.57, 0.67] (popularity alone 0.47).
+- **Reciprocal rank carries a modest signal beyond popularity, but its lists are not usable.** The meat is the omnivore
+  ingredient whose contexts the candidate occupies; against equally popular candidates 0.62 [0.57, 0.67] (popularity
+  alone 0.47), for every kind of substitute. But its top five per meat are dish partners (chicken breast: cucumber, red
+  onion, lemon juice; beef: carrot, vinegar; lamb: mint, parsley), and over 9 named meats only 8 of 45 top-five slots
+  are substitutes reported in Recipe1MSubs, against 12 for the five most popular candidates (notebook section 4.3).
+  Tofu and stocks are the only clear recoveries.
 - **Few confident replacements.** Context vectors pass the null-calibrated filter for 30 (meat, candidate) cells in 17 of
   86 meats (chicken breast -> tofu; chicken breast fillet and beef steak -> silken tofu). The paired control returns what
   meat-free cooking uses in general (olive oil, zucchini, eggplant, egg) for every meat. The two methods barely agree
