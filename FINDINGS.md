@@ -413,9 +413,12 @@ the pescatarian ones; country shares depend on their websites.
     as vegan) and in cuisines (country decides both whether a recipe has meat and how its ingredients are combined:
     a confounder). The current analysis stays as the overview ("vegetarian means baking" is a finding); the meat
     questions get a new notebook:
-    1. Savoury-only sample (no dish metadata in recipes.pkl, so classify by ingredients). Baking = Roger's consensus
-       community holding most of the recipe's ingredients is "baking"; ties excluded. Drinks: the food-group rule
-       (most ingredients beverage / alcohol) removes only 0.2% and misses cocktails; a better rule is still needed.
+    1. Savoury-only sample (no dish metadata in recipes.pkl, so classify by ingredients). Remove a recipe if Roger's
+       consensus community holding most of its ingredients is "baking"; ties excluded. This community is really
+       "sweet": it also removes 96% of cocktails (spirit + ice) and 88% (+9% ties) of recipes made only of drink-like
+       ingredients, so no separate drinks rule (a hand-made list of drink ingredients would be arbitrary). The
+       hand-made list is used only as a check: report how many drink-like recipes remain (~3%) and rerun without them
+       (sensitivity). Report as "sweet dishes and drinks removed".
     2. Main comparison: meat-free (vegan + vegetarian) vs omnivore, matched by country (each country gives the same
        number of recipes to both groups), so differences cannot come from cuisine. ~158k recipes per group.
        Pescatarian left out (fish is neither side).
