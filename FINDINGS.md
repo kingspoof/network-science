@@ -216,7 +216,7 @@ Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case
   counts, minimum expected 5.
 - **Helpers** in `library.replacements`: `percentile_of_substitutes`, `matched_percentile`, `cluster_bootstrap_mean`
   (bootstrap over unique pairs, since many comments repeat one pair), `bootstrap_mean`.
-- Many Recipe1MSubs comments are fat or seasoning swaps, not same-food-group replacements (only 355 of the 775
+- Many Recipe1MSubs comments are fat or seasoning swaps, not same-food-group replacements (only 354 of the 771
   meat -> meat-free comments could be scored), so a substitute list built on `food_group` will be judged on a mixture.
 
 ## Signature ingredients (owner: Roger, `analysis/signatures.ipynb`)
@@ -427,7 +427,7 @@ ORs, and label shuffles within countries as null.
 version, which was removed from `meat_companions.ipynb`)**
 
 Savoury recipes with a country, meat-free (vegan + vegetarian) against omnivore, matched in size inside country x recipe
-length. Tested against Recipe1MSubs: ingredient substitutions that users reported in recipe comments (355 of its 775
+length. Tested against Recipe1MSubs: ingredient substitutions that users reported in recipe comments (354 of its 771
 meat -> meat-free comments can be scored). Percentile: 0.5 is chance, 1 means the true substitute is ranked first;
 intervals are bootstrapped over unique (original, substitute) pairs.
 - **The first lists were dish context, not replacements.** Lime, clove and curry powder are cooked *with* the same
@@ -435,12 +435,12 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   first backbone method found the meat in the candidate's reciprocal top 10 for only 9 of 90 pairs. Neither first method
   had been tested against external data.
 - **Overall, popularity of the candidate beats the context methods.** Popularity alone 0.71 [0.68, 0.75]; context-vector
-  gain 0.53 [0.45, 0.62]; paired control 0.51 [0.43, 0.61]; shuffled labels 0.50. People replace meat with common
+  gain 0.53 [0.45, 0.61]; paired control 0.51 [0.43, 0.60]; shuffled labels 0.50. People replace meat with common
   things.
 - **Post-hoc split by the food group of the substitute: tofu is recovered.** Legume substitutes (tofu, beans, meat
   analogues; 84 comments, 28 unique pairs, 52 of the comments are tofu): paired control 0.87 [0.72, 0.94], context
   vectors 0.77 [0.54, 0.91]; tofu alone 0.97 and 0.90; without tofu (14 pairs) the intervals include 0.5. Fat, seasoning,
-  dairy and grain swaps are below chance (0.38 and 0.43). Stocks -> vegetable stock / broth work (positive control).
+  dairy and grain swaps are below chance (0.37 and 0.43). Stocks -> vegetable stock / broth work (positive control).
 - **Reciprocal rank works for every kind of substitute**: the meat is the omnivore ingredient whose contexts the
   candidate occupies. Against equally popular candidates 0.62 [0.57, 0.67] (popularity alone 0.47).
 - **Few confident replacements.** Context vectors pass the null-calibrated filter for 30 (meat, candidate) cells in 17 of
@@ -451,7 +451,7 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   differs only by the meat.
 - Choices made before the evaluation, not tuned on Recipe1MSubs: candidates are thinned to equal recipe counts in both
   groups, minimum expected count 5. The clustered intervals and the food-group split were added after the first look.
-- Caveats: Recipe1MSubs is mostly US home cooking, our recipes are not (Japan supplies the most). 420 comments cannot
+- Caveats: Recipe1MSubs is mostly US home cooking, our recipes are not (Japan supplies the most). 417 comments cannot
   be scored because the substitute is too rare in our data ("vegetarian ground meat", 46 comments, and tempeh). Many
   comments are fat or seasoning swaps, not protein replacements.
 
@@ -512,7 +512,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   al. 2023, CC BY-NC 4.0, mostly US recipes). `python download_data.py` now also fetches it into
   `data.nosynch/recipe1msubs/` (SHA-256 checked); do not commit the raw pairs, only aggregated counts.
   `library.recipe1msubs_pairs(info)` maps its names onto ours and records how each name was matched (exact, synonym,
-  dropped words, manual correction in `library.substitutes.MANUAL_MATCHES`); 775 of its swaps replace a meat by a
+  dropped words, manual correction in `library.substitutes.MANUAL_MATCHES`); 771 of its swaps replace a meat by a
   vegan or vegetarian ingredient. It is external ground truth for anything about substitutes, not only meat.
 - Jonas's parts, to discuss:
   - Done (Jonas): meat companions (`meat_companions.ipynb`), now with Mantel-Haenszel odds ratios within country x recipe length

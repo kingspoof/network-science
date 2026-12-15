@@ -1,8 +1,8 @@
 method,comments,percentile,low,high,popularity-matched,matched low,matched high
-C gain,355,0.533,0.496,0.57,0.553,0.517,0.591
-C specificity,355,0.492,0.457,0.529,0.516,0.48,0.553
-C reciprocal rank,355,0.707,0.678,0.735,0.622,0.592,0.652
-E paired diff,355,0.514,0.471,0.557,0.502,0.461,0.541
-E specificity,355,0.445,0.408,0.483,0.452,0.419,0.485
-popularity (baseline),355,0.713,0.687,0.74,0.471,0.435,0.507
-negative control (shuffled labels),355,0.503,0.472,0.537,0.505,0.472,0.539
+C gain,354,0.532,0.494,0.569,0.553,0.515,0.589
+C specificity,354,0.491,0.454,0.53,0.516,0.478,0.554
+C reciprocal rank,354,0.708,0.68,0.736,0.623,0.592,0.653
+E paired diff,354,0.514,0.472,0.555,0.501,0.462,0.541
+E specificity,354,0.444,0.406,0.483,0.45,0.417,0.483
+popularity (baseline),354,0.714,0.688,0.74,0.47,0.433,0.505
+negative control (shuffled labels),354,0.503,0.473,0.537,0.505,0.473,0.54

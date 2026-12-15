@@ -21,7 +21,18 @@ MANUAL_MATCHES = {
     "soy_crumbles": ("vegetarian ground meat", "a ground-meat analogue; dropping 'soy' would match the dessert 'crumble'"),
     "veggie_crumbles": ("vegetarian ground meat", "a ground-meat analogue; dropping 'veggie' would match 'crumble'"),
     "pepperoni_slice": ("pepperoni", "dropping 'pepperoni' would match 'slice'"),
+    "soy_sausage": ("vegetarian sausage", "a meat-free sausage; dropping 'soy' would match the meat 'sausage'"),
+    "green_onion": ("scallion", "dropping 'green' would match the bulb onion"),
+    "spring_onion": ("scallion", "dropping 'spring' would match the bulb onion"),
+    "beef_mince": ("ground beef", "minced beef; dropping 'beef' would match 'mince'"),
 }
+
+# match_name never reduces a name to one of these bare nouns by dropping words: "halibut steak" is not beef, "turkey
+# cutlet" is not a cutlet of any meat, "chili powder" is not a powder.
+GENERIC_HEADS = {"powder", "slice", "roast", "mince", "cutlet", "tenderloin", "fillet", "steak", "bone", "seasoning",
+                 "meat", "drumstick", "suet"}
+# ... and never drops a word that changes what the ingredient is: "soy sausage" is not a sausage, "vegetable suet" no suet.
+CLASS_WORDS = {"soy", "veggie", "vegetable", "vegetarian", "vegan", "meatless", "imitation", "mock", "faux", "plant"}
 
 # Meat families of the originals, by whole word in our ingredient name ("ham" does not match "hamburger").
 # Checked in this order: "ground turkey" is minced meat, "chicken sausage" chicken.
@@ -73,7 +84,8 @@ def match_name(raw: str, ours: set, synonyms=()) -> tuple:
 
     how: "manual" (MANUAL_MATCHES), "exact" (after '_' -> ' ' and lower case, or a singular form), "synonym" (via a
     Recipe1M synonym of the original), or "dropped words" (leading words dropped one at a time, e.g.
-    "lean ground beef" -> "ground beef"; the head of an English noun phrase is at its end).
+    "lean ground beef" -> "ground beef"; the head of an English noun phrase is at its end). Words that change the
+    ingredient (CLASS_WORDS) are never dropped, and a name is never reduced to a bare generic noun (GENERIC_HEADS).
     """
     if raw in MANUAL_MATCHES:
         return MANUAL_MATCHES[raw][0], "manual"
@@ -85,8 +97,13 @@ def match_name(raw: str, ours: set, synonyms=()) -> tuple:
     for name in [raw, *synonyms]:
         words = name.replace("_", " ").strip().lower().split()
         for k in range(1, len(words)):
-            for form in _forms(" ".join(words[k:])):
-                if form in ours:
+            if CLASS_WORDS & set(words[:k]):
+                break
+            rest = " ".join(words[k:])
+            if rest in GENERIC_HEADS:
+                continue
+            for form in _forms(rest):
+                if form in ours and form not in GENERIC_HEADS:
                     return form, "dropped words"
     return None, "unmatched"
 

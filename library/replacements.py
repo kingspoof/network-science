@@ -194,7 +194,8 @@ def run_replacements(d, seeds=range(5), n_boot=40, n_null=20, min_meat=300, min_
     tick = progress or (lambda *a: None)
 
     def score(rows, seed, weights=False):
-        w = {g: np.random.default_rng(777 + seed).poisson(1.0, len(rows[g])) if weights else None for g in PAIR}
+        rng = np.random.default_rng(777 + seed)   # one generator for both groups: independent weights
+        w = {g: rng.poisson(1.0, len(rows[g])) if weights else None for g in PAIR}
         return replacement_scores(d.B, d.strata, rows["omnivore"], rows["meat-free"], omni_weights=w["omnivore"],
                                   free_weights=w["meat-free"], seed=seed, **kw)
 

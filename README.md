@@ -70,6 +70,13 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
   - `dishes.py`: `dish_types` (dish type of every recipe: the consensus community from `communities.ipynb` that holds
     most of its ingredients, e.g. "sweet" for baking and drinks; "tie" if two communities tie)
   - `substitutes.py`: `recipe1msubs_pairs` (Recipe1MSubs pairs mapped onto our ingredient names, with how each name
-    was matched, its diet, food group and meat family); manual corrections in `MANUAL_MATCHES`
+    was matched, its diet, food group and meat family); manual corrections in `MANUAL_MATCHES`, words that are
+    never dropped when matching in `CLASS_WORDS` and `GENERIC_HEADS`
+  - `replacements.py`: meat replacements from context vectors (see `analysis/meat_replacements.ipynb`): `meat_setup`
+    (groups, strata and masks per recipe and ingredient), `run_replacements` (PPMI context vectors, gain and reciprocal
+    rank over several matched samples, with a recipe bootstrap and a label-shuffled null), `replacement_scores` (one
+    matched sample), `paired_neighbours` (paired control), `minimal_pairs`, and the evaluation against Recipe1MSubs:
+    `percentile_of_substitutes`, `matched_percentile`. All of these are re-exported from `library`; `bootstrap_mean`,
+    `cluster_bootstrap_mean` and `matched_rows` are imported from `library.replacements`
 
 If a function is copied into a second notebook, move it into `library/` instead.

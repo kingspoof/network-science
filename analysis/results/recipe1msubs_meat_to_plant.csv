@@ -1,7 +1,7 @@
 meat_family,substitute_ours,pairs
 beef,potato,3
-beef,spice,3
 beef,tofu,3
+beef,spice,2
 beef,vegetable bouillon,2
 beef,batter,1
 beef,black bean,1
@@ -36,7 +36,6 @@ chicken / turkey,mushroom,10
 chicken / turkey,spice,10
 chicken / turkey,black bean,9
 chicken / turkey,cream,6
-chicken / turkey,onion,5
 chicken / turkey,pasta,5
 chicken / turkey,broccoli,4
 chicken / turkey,cheddar cheese,4
@@ -45,6 +44,7 @@ chicken / turkey,garlic,4
 chicken / turkey,liquid,4
 chicken / turkey,noodle,4
 chicken / turkey,oil,4
+chicken / turkey,onion,4
 chicken / turkey,beer,3
 chicken / turkey,butter,3
 chicken / turkey,chickpea,3
@@ -162,6 +162,7 @@ chicken / turkey,rotel,1
 chicken / turkey,salt,1
 chicken / turkey,saltine,1
 chicken / turkey,saltine cracker,1
+chicken / turkey,scallion,1
 chicken / turkey,shallot,1
 chicken / turkey,smoked paprika,1
 chicken / turkey,snow pea,1
@@ -188,16 +189,18 @@ chicken / turkey,yellow rice,1
 chicken / turkey,yogurt,1
 chicken / turkey,zucchini,1
 cured pork,mushroom,9
-cured pork,onion,6
 cured pork,broccoli,4
 cured pork,cheese,4
 cured pork,honey,4
+cured pork,onion,4
 cured pork,tomato,4
 cured pork,cheddar cheese,3
 cured pork,green pepper,3
 cured pork,olive oil,3
 cured pork,pepper,3
+cured pork,scallion,3
 cured pork,spinach,3
+cured pork,vegetarian sausage,3
 cured pork,chip,2
 cured pork,feta,2
 cured pork,miracle whip,2
@@ -262,7 +265,6 @@ cured pork,romaine lettuce,1
 cured pork,sage,1
 cured pork,salt and pepper,1
 cured pork,saltine,1
-cured pork,scallion,1
 cured pork,shallot,1
 cured pork,smoked paprika,1
 cured pork,sweet corn,1
@@ -272,7 +274,6 @@ cured pork,toast,1
 cured pork,tomato bouillon,1
 cured pork,tomato puree,1
 cured pork,vegetable stock,1
-cured pork,vegetarian sausage,1
 cured pork,white button mushroom,1
 cured pork,wild mushroom,1
 cured pork,wrap,1
@@ -357,28 +358,23 @@ minced meat,water,1
 minced meat,white bean,1
 minced meat,whole tomato,1
 minced meat,zucchini,1
-other,butter,4
 other,vegetarian ground meat,4
+other,butter,3
 other,onion,2
-other,baked bean,1
 other,bean,1
 other,beer,1
 other,breadstick,1
 other,cheddar cheese soup,1
 other,cheese sauce,1
-other,frozen corn,1
-other,garlic paste,1
 other,green pepper,1
 other,hot dog bun,1
 other,margarine,1
 other,olive oil,1
 other,pinto bean,1
 other,sea salt,1
-other,shortening,1
 other,spaghetti,1
 other,spice,1
 other,steak sauce,1
-other,vegetable,1
 other,water,1
 other,wheat noodle,1
 pork,firm tofu,2
@@ -412,7 +408,7 @@ pork,tomatillo salsa,1
 pork,yellow mustard,1
 pork,yellow onion,1
 sausage,mushroom,8
-sausage,vegetarian sausage,4
+sausage,vegetarian sausage,5
 sausage,black bean,2
 sausage,crushed tomato,2
 sausage,poultry seasoning,2
