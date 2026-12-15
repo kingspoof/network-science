@@ -24,9 +24,11 @@ Ingredient co-occurrence network analysis. Read `FINDINGS.md` for results so far
   Bonferroni over all pairs, level 0.01). `Cooccurrence.significant_links(tail="under")` gives the anti-network.
   `drop_low_degree(G, min_degree)` removes low-degree nodes.
 - Networks are unweighted and restricted to the largest connected component.
-- Always compare against a null model; use several seeds for numbers you report. `randomise_ingredient_graphs` shuffles
-  ingredients across recipes (keeps recipe sizes and ingredient counts, so recipe cliques stay); the configuration model
-  (degree-preserving link swaps) is still defined inside `analysis/global_structure.ipynb`.
+- Always compare against a null model; use several seeds for numbers you report. `randomise_ingredient_graphs` /
+  `shuffled_cooccurrences` shuffle ingredients across recipes (keep recipe sizes and ingredient counts, so recipe
+  cliques stay); on shuffled data compare backbones of equal size with `Cooccurrence.top_links(k)`. The configuration
+  model (degree-preserving link swaps) is `library.configuration_model`; `Cooccurrence.adjacency(keep)` gives the
+  sparse matrix that `library.measures` and `library.robustness` take.
 - For subsets (country, diet) use `Cooccurrence(info, recipe_subset=...)` and compare against a size-matched random
   subsample of all recipes, otherwise differences may just be sample size.
 - Recipe diet: `recipe_diets(info)` labels every recipe vegan / vegetarian / pescatarian / omnivore by its most permissive

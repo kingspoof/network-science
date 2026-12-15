@@ -1,0 +1,15 @@
+method,measure,per comment,clustered low,clustered high,mean over unique pairs,unique pairs
+C gain,percentile,0.532,0.451,0.614,0.494,231
+C gain,popularity-matched,0.553,0.476,0.631,0.51,231
+C specificity,percentile,0.491,0.41,0.577,0.463,231
+C specificity,popularity-matched,0.516,0.438,0.595,0.484,231
+C reciprocal rank,percentile,0.708,0.657,0.753,0.665,231
+C reciprocal rank,popularity-matched,0.623,0.572,0.668,0.612,231
+E paired diff,percentile,0.514,0.429,0.6,0.469,231
+E paired diff,popularity-matched,0.501,0.419,0.586,0.448,231
+E specificity,percentile,0.444,0.362,0.529,0.413,231
+E specificity,popularity-matched,0.45,0.39,0.508,0.424,231
+popularity (baseline),percentile,0.714,0.68,0.747,0.68,231
+popularity (baseline),popularity-matched,0.47,0.389,0.548,0.506,231
+negative control (shuffled labels),percentile,0.503,0.442,0.564,0.552,231
+negative control (shuffled labels),popularity-matched,0.505,0.446,0.565,0.554,231

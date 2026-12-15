@@ -11,6 +11,9 @@ data.nosynch/
 # macOS
 .DS_Store
 
+# course solution notebooks, local reference only (not ours to publish)
+solutionAssigment/
+
 # LaTeX build output (report/). Not *.pdf: report/figures and report/Resources hold PDFs we need.
 report/main.pdf
 report/*.aux
