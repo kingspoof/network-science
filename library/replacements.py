@@ -7,6 +7,10 @@ the test is meaningless, see CLAUDE.md). Context ingredients are only those allo
 omnivore and the meat-free vectors of a candidate have the same dimensions; x itself and the candidate are removed
 from every comparison.
 
+Only pairs with expected >= 5 count (CLAUDE.md asks for >= 1 as the minimum): split-half reliability of the gain across
+candidates (two disjoint halves of the recipes, mean Spearman over meats) is 0.32 at 1, 0.38 at 3, 0.42 at 5, 0.46 at 10;
+at 10 the stock control starts to fail (chopped tomato before vegetable broth). Chosen without looking at Recipe1MSubs.
+
 A candidate c takes the place of a meat m if c, cooked WITHOUT meat, appears in the contexts of m, more than c cooked
 in omnivore recipes does (omnivore cooking shows the contexts of the meat itself: lime and clove are cooked with
 the meats, whatever they replace):
@@ -128,7 +132,7 @@ def _cosines(A, Bm, drop_a=None, drop_b=None):
 
 
 def replacement_scores(B, strata, omni_rows, free_rows, meats, candidates, contexts, omni_weights=None,
-                       free_weights=None, min_expected=1.0, seed=0, equalise=True):
+                       free_weights=None, min_expected=5.0, seed=0, equalise=True):
     """gain and rr (both meats x candidates) for one pair of matched samples (see the module text).
 
     equalise: a candidate's recipes in the larger of the two groups are thinned to the number in the smaller group
@@ -170,7 +174,7 @@ def replacement_scores(B, strata, omni_rows, free_rows, meats, candidates, conte
 
 
 def run_replacements(d, seeds=range(5), n_boot=40, n_null=20, min_meat=300, min_candidate=200, min_context=50,
-                     min_expected=1.0, progress=None):
+                     min_expected=5.0, progress=None):
     """Context-vector replacement scores with seeds, a recipe bootstrap and the label-shuffled null (d = meat_setup).
 
     Meats: diet "meat" with >= min_meat omnivore recipes in the matched sample of the first seed; candidates: allowed in
@@ -211,3 +215,104 @@ def run_replacements(d, seeds=range(5), n_boot=40, n_null=20, min_meat=300, min_
         seed_gain=np.array([p[0] for p in point]),
         boot_gain=np.array([b[0] for b in boot]), boot_rr=np.array([b[1] for b in boot]), null_gain=np.array(null),
         n_free=count["meat-free"][candidates], n_omni=count["omnivore"][candidates])
+
+
+def _nearest_added(context, pool, k, exclude=None, chunk=500):
+    """For every row of context (recipe x ingredient, 0/1), the share of its k most similar rows of pool (Jaccard on
+    the context's ingredients) that contain each ingredient the recipe does not have. exclude[i]: pool position of
+    context row i itself (never its own neighbour), or -1."""
+    context, pool = sp.csr_matrix(context), sp.csr_matrix(pool)
+    psize = np.asarray(pool.sum(axis=1)).ravel()
+    out = []
+    for s in range(0, context.shape[0], chunk):
+        C = context[s:s + chunk]
+        inter = (C @ pool.T).toarray()
+        sim = inter / np.maximum(np.asarray(C.sum(axis=1)).ravel()[:, None] + psize[None, :] - inter, 1)
+        if exclude is not None:
+            ex = exclude[s:s + chunk]
+            sim[np.flatnonzero(ex >= 0), ex[ex >= 0]] = -1
+        nb = np.argpartition(-sim, k, axis=1)[:, :k]
+        pick = sp.csr_matrix((np.ones(nb.size), (np.repeat(np.arange(C.shape[0]), k), nb.ravel())),
+                             shape=(C.shape[0], pool.shape[0]))
+        added = (pick @ pool).tocsr()
+        out.append((added - added.multiply(C > 0)) / k)
+    return sp.vstack(out).tocsr()
+
+
+def paired_neighbours(d, meats, candidates, k=5, min_pool=300, cap_recipes=800, cap_pool=3000, min_recipes=20,
+                      n_boot=200, seed=0):
+    """Paired control for the replacements: the SAME omnivore recipes (containing the meat, in one country), looked at
+    without their meat, are matched to their k most similar meat-free recipes and to their k most similar OTHER
+    omnivore recipes containing the same meat (both pools of the same size, from the same country, similarity on
+    the meat-free-allowed ingredients). An ingredient added in the meat-free neighbours more than in the
+    omnivore neighbours is a replacement; one added equally (lime with chicken) belongs to the dish.
+
+    Returns, per meat (index into d.names): a DataFrame over the candidates with columns diff (mean over recipes of
+    share added by meat-free neighbours minus share added by omnivore neighbours), low, high (95% bootstrap over recipes),
+    free, omni, and the number of recipes. Countries need min_pool meat-free usable recipes; at most cap_recipes
+    recipes per meat and country and cap_pool pool recipes."""
+    rng = np.random.default_rng(seed)
+    B, ok = d.B, sp.diags(d.meat_free_ok.astype(float))
+    Bc = (B @ ok).tocsr()                       # only ingredients allowed in meat-free cooking
+    cols = np.asarray(candidates)
+    omni_usable = d.usable & (d.group == "omnivore")
+    free_usable = d.usable & (d.group == "meat-free")
+    has = {m: np.asarray(B[:, m].todense()).ravel() > 0 for m in meats}
+    diffs = {m: [] for m in meats}
+    free_rates = {m: [] for m in meats}
+    omni_rates = {m: [] for m in meats}
+    for c in pd.Series(d.country[free_usable]).value_counts().loc[lambda s: s >= min_pool].index:
+        free_rows = np.flatnonzero(free_usable & (d.country == c))
+        for m in meats:
+            rows = np.flatnonzero(omni_usable & (d.country == c) & has[m])
+            if len(rows) < min_recipes + 1:
+                continue
+            pool_omni = rng.permutation(rows)[:cap_pool]
+            n = min(len(pool_omni), len(free_rows), cap_pool)
+            pool_omni, pool_free = pool_omni[:n], rng.permutation(free_rows)[:n]
+            focus = rng.permutation(rows)[:cap_recipes]
+            where = {r: j for j, r in enumerate(pool_omni)}
+            exclude = np.array([where.get(r, -1) for r in focus])
+            context = Bc[focus]
+            f = _nearest_added(context, Bc[pool_free], k)[:, cols]
+            o = _nearest_added(context, Bc[pool_omni], k, exclude)[:, cols]
+            diffs[m].append(f - o), free_rates[m].append(f), omni_rates[m].append(o)
+    out = {}
+    for m in meats:
+        if not diffs[m]:
+            continue
+        D, F, O = sp.vstack(diffs[m]).tocsr(), sp.vstack(free_rates[m]).tocsr(), sp.vstack(omni_rates[m]).tocsr()
+        n_r = D.shape[0]
+        boot = np.array([np.asarray(D[rng.integers(0, n_r, n_r)].mean(axis=0)).ravel() for _ in range(n_boot)])
+        out[m] = pd.DataFrame({"diff": np.asarray(D.mean(axis=0)).ravel(), "low": np.percentile(boot, 2.5, axis=0),
+                               "high": np.percentile(boot, 97.5, axis=0), "free": np.asarray(F.mean(axis=0)).ravel(),
+                               "omni": np.asarray(O.mean(axis=0)).ravel(), "recipes": n_r}, index=d.names[cols])
+    return out
+
+
+def percentile_of_substitutes(score, meat_names, candidate_names, pairs):
+    """For every Recipe1MSubs pair (one user comment) whose original is a row and whose substitute is a column of
+    score (meats x candidates; NaN rows are skipped): the share of the other candidates that the true substitute beats
+    (ties count half). 0.5 = a random candidate, 1 = always first. pairs: output of recipe1msubs_pairs, already
+    restricted to meat -> meat-free swaps. Returns the pairs with columns 'percentile' and 'meat' (our name)."""
+    row = {m: i for i, m in enumerate(meat_names)}
+    col = {c: j for j, c in enumerate(candidate_names)}
+    use = pairs[pairs["original_ours"].isin(row) & pairs["substitute_ours"].isin(col)].copy()
+    out = []
+    for m, c in zip(use["original_ours"], use["substitute_ours"]):
+        s = score[row[m]]
+        if np.isnan(s).any():
+            out.append(np.nan)
+            continue
+        j = col[c]
+        out.append(((s < s[j]).sum() + 0.5 * ((s == s[j]).sum() - 1)) / (len(s) - 1))
+    use["percentile"] = out
+    return use.dropna(subset=["percentile"])
+
+
+def bootstrap_mean(values, n_boot=2000, seed=0):
+    """Mean and 95% bootstrap interval of a sample."""
+    values = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    means = [values[rng.integers(0, len(values), len(values))].mean() for _ in range(n_boot)]
+    return values.mean(), *np.percentile(means, [2.5, 97.5])
