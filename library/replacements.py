@@ -369,3 +369,19 @@ def minimal_pairs(d, min_core=4):
                     for m in meats:
                         added[(d.names[m], d.names[x])] += 1
     return candidates, n_exact, n_one, pd.Series(added, dtype=float).sort_values(ascending=False)
+
+
+def cluster_bootstrap_mean(evaluated, n_boot=2000, seed=0):
+    """Mean percentile per comment and 95% interval from a bootstrap over unique (original, substitute) pairs: the
+    comments of one pair (110 users replacing chicken breast with tofu) are one score cell, not 110 independent
+    observations. Also returns the unweighted mean over the unique pairs.
+    evaluated: output of percentile_of_substitutes / matched_percentile. Returns (mean per comment, low, high,
+    mean per unique pair, number of unique pairs)."""
+    g = evaluated.groupby(["original_ours", "substitute_ours"])["percentile"].agg(["sum", "count"]).to_numpy()
+    rng = np.random.default_rng(seed)
+    boots = []
+    for _ in range(n_boot):
+        pick = g[rng.integers(0, len(g), len(g))]
+        boots.append(pick[:, 0].sum() / pick[:, 1].sum())
+    low, high = np.percentile(boots, [2.5, 97.5])
+    return g[:, 0].sum() / g[:, 1].sum(), low, high, (g[:, 0] / g[:, 1]).mean(), len(g)
