@@ -73,6 +73,10 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
   - `substitutes.py`: `recipe1msubs_pairs` (Recipe1MSubs pairs mapped onto our ingredient names, with how each name
     was matched, its diet, food group and meat family); manual corrections in `MANUAL_MATCHES`, words that are
     never dropped when matching in `CLASS_WORDS` and `GENERIC_HEADS`
+  - `nutrition.py`: USDA FoodData Central (SR Legacy) per 100 g for our ingredients: `load_usda`, `match_usda` (maps our
+    names onto USDA foods by fixed rules, the food group of the ingredient picks between foods with the same words, plus
+    manual corrections in `USDA_MANUAL`; every row says how it matched and whether it is scored) and `nutrition_similarity`
+    (meats x candidates, minus the distance in protein share, fat share and log protein per 100 g).
   - `replacements.py`: meat replacements from context vectors (see `analysis/meat_replacements.ipynb`): `meat_setup`
     (groups, strata and masks per recipe and ingredient), `run_replacements` (PPMI context vectors, gain and reciprocal
     rank over several matched samples, with a recipe bootstrap and a label-shuffled null), `replacement_scores` (one
