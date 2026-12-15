@@ -43,25 +43,33 @@ Networks: full (8,612 nodes, 1,748,421 links, mean degree 406) and backbone (6,5
   Clustering 0.49, path length 2.01, assortativity -0.10 (null comparison not yet reported).
 
 Caveats: backbone loses ~25% of ingredients, mostly rare; only 3 null samples; no goodness-of-fit test for the power
-law. Recipe cliques are ruled out as the cause (see Backbone checks).
+law. Recipe cliques and popularity explain about half of the extra clustering and the early breakdown, but not the
+disassortativity (see Backbone checks).
 
 ## Backbone checks (owner: Jonas, `analysis/backbone_checks.ipynb`)
 
 Is the backbone's structure real, or an artifact? Bipartite null model: ingredients shuffled across recipes (recipe
 sizes and ingredient counts kept, so recipe cliques stay; `library.shuffled_cooccurrences`, 5 seeds). On shuffled data
-almost nothing is significant, so we compare the same number of strongest links (`Cooccurrence.top_links(k)`,
-k = 84,102 = the real backbone).
+almost nothing is significant, so we compare the same number of strongest links (`Cooccurrence.top_links`). Fair
+comparison: both sides only use pairs with an expected count >= 1 (62,083 of the 84,102 backbone pairs; below that
+the test means nothing), and each network is compared with its own configuration model (3 seeds).
 
-| | clustering | path length | assortativity | breakdown, degree attack |
-|---|---|---|---|---|
-| backbone, real | 0.53 | 3.15 | -0.23 | 0.15 |
-| backbone, configuration model | 0.13 | 2.96 | -0.13 | 0.20 |
-| backbone size, shuffled recipes | 0.02 | 3.33 | +0.24 | 0.54-0.55 |
-| full, real | 0.73 | 1.95 | -0.36 | |
-| full, shuffled recipes | 0.81 | 1.93 | -0.46 | |
+| expected count >= 1 | clustering (real / config.) | assortativity (real / config.) | breakdown, degree attack (real / config.) |
+|---|---|---|---|
+| backbone, real | 0.61 / 0.22 (2.8x) | -0.37 / -0.19 | 0.04 / 0.18 |
+| shuffled recipes (5 seeds) | 0.41-0.43 / 0.24-0.25 (1.7x) | -0.25 / -0.25 | 0.02 / 0.10 |
 
-- **Recipe cliques do not explain the backbone.** Shuffled recipes give almost no triangles (0.02 vs 0.53), an
-  assortative network and no early breakdown (0.54 vs 0.15). The structure comes from which ingredients are combined.
+- **Recipe cliques and popularity explain about half of the backbone's clustering beyond degrees** (shuffled 1.7x
+  its configuration model, real 2.8x). The other half comes from which ingredients are combined.
+- **The disassortativity comes from how ingredients are combined.** Shuffled recipes are exactly as disassortative as
+  their degrees predict (-0.25 vs -0.25); the real backbone far more (-0.37 vs -0.19).
+- **Early breakdown is not evidence of structure.** Shuffled recipes break down even earlier (0.02 vs 0.04), also
+  relative to their own configuration model. Popular hubs with rare ingredients hanging on them are fragile whatever
+  the combinations. The breakdown point also depends on the periphery (0.15 for the full backbone, 0.04 with
+  expected >= 1), so compare it only at equal restriction.
+- **Correction:** an earlier version said "recipe cliques do not explain the backbone" (shuffled: clustering 0.02,
+  assortativity +0.24, breakdown 0.54). That comparison was unfair: without the restriction, the strongest shuffled
+  links are mostly chance meetings of rare ingredients (expected count far below 1).
 - **The full network's clustering is entirely cliques and popularity**: shuffled recipes are even more clustered (0.81)
   than real ones (0.73).
 - **The significance test has few, harmless false positives**: ~715 pairs per shuffle (0.85% of the backbone), all
@@ -73,8 +81,8 @@ k = 84,102 = the real backbone).
   0.15, the same as removing 140k random recipes; 85% of links stay (87% random); only Japanese ingredients (yuzu,
   shiso, myoga, mentsuyu, natto) lose their links.
 
-Caveats: the shuffled backbone spans all 8,612 ingredients (real: 6,516), so degrees differ; the configuration model
-is the comparison at equal degrees.
+Caveats: shuffled networks span more ingredients (6,400-6,500 vs 4,431), hence the comparison with each network's own
+configuration model.
 
 **Mixed cuisines: the country-stratified backbone.** Recipes with a country (871k). Expected count within countries
 (`Cooccurrence.stratified_expected`, moved from `links_fusion.ipynb` into `library/`). Each network against its own
@@ -105,7 +113,8 @@ configuration model (3 seeds: mean, breakdown range).
 
 ## What holds the backbone together? (owner: Jonas, `analysis/breakdown.ipynb`)
 
-Backbone (6,516 ingredients) with Roger's consensus communities.
+Backbone (6,516 ingredients) with Roger's consensus communities. Shuffled recipes break down even earlier (Backbone
+checks), so the fragility itself comes from popularity; the question here is how it breaks.
 
 - **It crumbles, it does not split into cuisines.** Under the degree attack every community leaves the largest
   component at the same pace. At 15% removed the largest component (2,665) still mixes all cuisines; the rest is
@@ -117,6 +126,12 @@ Backbone (6,516 ingredients) with Roger's consensus communities.
   (0.19) than removing the best-connected (0.16 static, 0.15 recalculated). Main cross-cuisine bridges: garlic, ginger,
   bay leaf, coriander, water, carrot, cumin; most cross-cuisine among well-connected ingredients: white vinegar,
   water, coriander, cumin, avocado, yogurt, carrot, lime juice, shrimp (65-76% of their links).
+- **Participation coefficient (Guimerà-Amaral roles).** The backbone is far more modular than its degrees imply:
+  median participation 0.14 (configuration model 0.67, 3 seeds). 127 connector hubs (garlic, onion, scallion, ginger,
+  soy sauce, pepper) and 79 provincial hubs that stay in their cuisine (olive oil, sesame oil, powdered sugar,
+  parsley, thyme); the configuration model has almost only kinless hubs. At equal degree, bridges matter less:
+  removing the more bridging ingredient of each equally connected pair leaves more of the backbone in one piece
+  (88.6% vs 84.8% at 5% removed, 75.2% vs 70.8% at 15%).
 - **No allergen or food group holds cooking together.** Removing all ingredients of one allergen leaves 98-100%
   connected, the same as degree-matched random removal, even milk (883 ingredients, 52% of recipes, 18% of links) and
   gluten (966, 57% of recipes). Without all animal products (2,221 ingredients, 41% of links) 96.5% stays connected
@@ -353,8 +368,9 @@ hold equally many):
   asafetida. These are NOT meat replacements: they barely occur in omnivore recipes, and the list mixes drinks, vegan
   products and Indian cooking (cuisine mix). The meat replacements are in the next section.
 - **Meat companions (unmatched)**: lemongrass, kaffir lime leaf, galangal, candlenut, shallot, cooking wines, kecap
-  manis, miso, saffron and potato starch lose 60-80% of their links without meat. Most of this is cuisine mix: matched
-  by country, only red wine, ketchup and a few others remain (see Meat companions and replacements).
+  manis, miso, saffron and potato starch lose 60-80% of their links without meat. This is mostly country mix: within
+  Southeast Asia galangal is used as often with as without meat (OR 1.02). The real companions are the braising kit
+  and grill sauces (see Meat companions and replacements).
 - **Vegan pairings never in omnivore cooking** (3-10x stronger): Turkish/Middle Eastern salads (bulgur, pomegranate
   molasses, scallion, parsley, dill) and Indian vegetables (garam masala + potato, curry leaf + peanut, cauliflower +
   turmeric).
@@ -368,35 +384,48 @@ and a third of the pescatarian ones; country shares depend on their websites.
 
 ## Meat companions and replacements (owner: Jonas, `analysis/meat.ipynb`)
 
-Like with like: savoury recipes only (recipes whose main consensus community is the sweet one, which also holds the
-drinks, are removed via `library.dish_types`), meat-free (vegan + vegetarian) against omnivore, **matched by country**
-(each country gives both groups the same number of recipes): 157,914 recipes per group from 86 countries, 5 samples.
-Companion = plant ingredient whose backbone degree drops more than the typical ingredient's without meat (ratio
-relative to the median). Replacement = ingredient whose meat-free neighbours overlap the meat's omnivore neighbours
-much more than its own omnivore neighbours do (gain in Jaccard similarity).
+Savoury recipes only (`library.dish_types`: sweet community, ties and drinks removed), meat-free (vegan + vegetarian)
+against omnivore. Country drives both meat use and how ingredients are combined, so every comparison is within
+countries: Mantel-Haenszel odds ratio (OR) over country x recipe length strata (95% CI, BH over all tests), per-country
+ORs, and label shuffles within countries as null.
 
-- **The Southeast Asian "meat companions" were a cuisine effect.** Within Southeast Asia, lemongrass (0.93 of the
-  typical ratio), kaffir lime leaf (1.03), galangal (1.14) and shallot (1.88) keep their partners without meat. Sake
-  (1.14 within East Asia), star anise (1.54) and saffron (not confirmed in any country) also drop out.
-- **Robust meat companions: red wine and ketchup.** Red wine (0.27) loses its partners without meat beyond the null
-  in all 5 countries where it can be tested (DE, GB, IT, JP, US); ketchup (0.41) in 4 of 6 (BR, KR, TR, US). Napa
-  cabbage (KR) and juniper berry are companions in the pooled sample only.
-- **Gain without meat**: basil, spinach, tahini, pomegranate molasses, grape leaf, zucchini, tempeh and chickpea have
-  about twice the typical number of partners in meat-free cooking.
-- **Meat replacements are cuisine-specific swaps:** vegetarian oyster sauce (and tamari) for pork, pork belly, ground
-  pork and beef (East Asian stir-fries); paneer for mutton, chicken and lamb (Indian curries, with green pea and moong
-  dal); red lentil for ground beef, ground meat and lamb; lor cheese, feta and spinach for ground meat (Turkish
-  fillings, confirmed within Turkey); vegetable stock for chicken stock (sanity check). All stable in 5/5 samples and
-  beyond the null.
-- **Vegans and vegetarians replace meat differently**: vegans with legumes and tamari, vegetarians with paneer,
-  strained yogurt and egg.
-- Not replacements: bacon -> butter, cream; ham -> butter, potato. The dish changes (gratin, quiche), not the meat.
+**Companions**
+- **The braising kit goes with meat**: red wine OR 5.0 (4.6-5.4), cognac 4.9, port 4.9, brandy 4.7, dark beer 4.7,
+  bouquet garni 5.2, juniper berry 3.9, prune 3.4. **Red wine is confirmed in 27 of the 29 countries where it can be
+  tested**, juniper in 6/6, brandy 7/8, port 5/5.
+- **Grill and fast food**: barbecue sauce 4.4 (10/10 countries), taco seasoning 3.7 (5/5), ketchup 2.4 (32/37), hot
+  dog and hamburger buns; Japanese yakiniku and tonkatsu sauce.
+- Cooked instead of meat (OR < 1): nutritional yeast 0.02, jackfruit 0.09, asafetida 0.11, dals, tofu 0.46,
+  chickpea 0.37.
+- **The Southeast Asian "companions" are confounding by country.** Crude OR 4.0-4.7, within countries 1.2-2.0,
+  within Southeast Asia galangal 1.02 (0.90-1.17), candlenut 1.21, kaffir lime leaf 1.22, lemongrass 1.55.
+- **Ingredients keep their pairings without meat**: median change of association strength (log lift) 0.10; the
+  companions' pairings even get slightly stronger (red wine +0.10, juniper +0.20). Looser without meat: coconut, mint
+  leaf, fenugreek seed.
+- **Correction of the first version** (degree ratio in the backbone): the ratio is explained 52% by how often an
+  ingredient is used in each group and only 13% by changed pairings. "Red wine loses its partners without meat" should
+  read "red wine is rarely used without meat"; and red wine is confirmed in 27/29 countries, not 5.
 
-Caveats: matching controls country, not cuisine within a country. Nulls shuffle the labels within countries; the
-global one is loose (half the plant ingredients go beyond it), the per-country and per-region ones are strict, and
-most replacement pairs (82 of 108) have too few recipes to be tested in any single country. Meat-free recipes are
-shorter (8.9 vs 11.3 ingredients), so their backbone has fewer links; degrees are compared relative to the median.
-328 drink-like recipes remain; without them the results barely change (18/20 companions, 45/54 replacements).
+**Replacements**
+- **Recipe level: modest, cuisine-specific swaps.** The 5 most similar meat-free recipes from the same country add,
+  more than for other meats: minced meat -> green lentil 2.0x, black bean 1.8x, bulgur 1.6x; lamb -> red lentil,
+  chickpea; pork -> tofu pouch 1.6x, tofu; beef -> lentil 1.6x, tempeh; chicken -> chickpea, tofu. Control: stock ->
+  vegetable broth #1 of 134.
+- **Backbone neighbourhoods mostly find dish context, not replacements** (the meat is in the candidate's reciprocal
+  top 10 for 9 of 90 pairs). Exceptions: paneer for mutton, lentils for lamb, vegetable stock for chicken stock.
+  Correction: vegetarian oyster sauce takes the place of stir-fry vegetables (wood ear mushroom), not of pork.
+- **Classic substitutes are not generally preferred**: only for minced meat do legumes rank above other candidates
+  (Mann-Whitney p = 0.05); tofu is high for chicken and pork, low for lamb; mushrooms never.
+- **Vegans and vegetarians replace differently**: vegans with legumes (red lentil, black and kidney beans) and tofu
+  pouch; vegetarians with paneer and Greek yogurt (chicken), poached egg (beef), semolina (minced meat).
+- Not replacements: bacon and ham -> puff pastry, cheese, milk. The dish changes (quiche, gratin), not the meat.
+
+Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions, 30/35 replacements;
+without drink-like recipes 20/20 and 34/35; stable across length bins and thresholds.
+
+Limitations: structural, not behavioural replacements (no recipe text); country is not cuisine (an Indian curry on a
+British site is GB); dish type is inferred; some diet labels are wrong (Korean "sundae", a blood sausage, is
+vegetarian); seitan, TVP and jackfruit too rare to test; ORs describe co-use, not causes.
 
 ## Idea backlog (not started; claim one by putting your name next to it)
 
@@ -445,10 +474,14 @@ shorter (8.9 vs 11.3 ingredients), so their backbone has fewer links; degrees ar
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
 - Jonas's parts, to discuss:
-  - Done (Jonas): meat companions and replacements, savoury recipes matched by country (`meat.ipynb`, see Meat
-    companions and replacements). The plan as agreed: sweet community removed (drinks only as a sensitivity check),
-    meat-free vs omnivore matched by country, 5 samples (stable in >= 3 of 5), vegan / vegetarian split, per-country
-    check (22 countries with >= 2,000 recipes per group) and per-region check (small countries pooled).
+  - Done (Jonas): meat companions and replacements (`meat.ipynb`), now with Mantel-Haenszel odds ratios within
+    country x recipe length instead of backbone degrees (see Meat companions and replacements; the first version's
+    red wine and oyster sauce claims are corrected there).
+  - Done (Jonas): the bipartite null with a fair restriction (expected count >= 1) changes one claim: recipe cliques
+    and popularity explain about half of the backbone's extra clustering and its early breakdown, not its
+    disassortativity (see Backbone checks). The full-network clustering check (0.81 shuffled) is unaffected.
+  - Report methods: our backbone is a "statistically validated network" (Tumminello et al. 2011, PLoS ONE), with a
+    Poisson instead of a hypergeometric test. Cite it?
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - Done (Jonas): sensitivity check without Japanese recipes (`backbone_checks.ipynb` section 4). The global results
     do not depend on Japan: clustering 0.53, assortativity -0.22, breakdown 0.15 without it, the same as after
