@@ -340,8 +340,9 @@ def matched_percentile(score, meat_names, candidate_names, pairs, strata_of_cand
 def minimal_pairs(d, min_core=4):
     """Minimal pairs: an omnivore recipe and a meat-free recipe of the same country that differ only by the meat (and by
     at most one extra ingredient in the meat-free recipe). Returns (omnivore recipes with >= min_core non-meat
-    ingredients and a meat, of those with an identical meat-free recipe, of those with one that adds exactly one
-    ingredient, Series of how often each (meat, added ingredient) occurs)."""
+    ingredients and a meat, how many of them have an identical meat-free recipe, how many have one that adds exactly
+    one ingredient (two separate counts out of the first, not nested: a recipe with both kinds of twin is in both),
+    Series of how often each (meat, added ingredient) occurs)."""
     from collections import defaultdict
     indptr, ind = d.B.indptr, d.B.indices
     items = lambda r: ind[indptr[r]:indptr[r + 1]]

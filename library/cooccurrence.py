@@ -1,5 +1,7 @@
 """Ingredient co-occurrence: how many recipes every pair of ingredients shares, and which pairs share
 significantly more than their popularity predicts (the backbone)."""
+import warnings
+
 import networkx as nx
 import numpy as np
 import pandas as pd
@@ -141,6 +143,9 @@ class Cooccurrence:
             order = np.argsort(logp, kind="stable")
         else:
             order = np.lexsort((np.random.default_rng(seed).random(len(logp)), logp))
+        if eligible.sum() < k:
+            warnings.warn(f"top_links: only {int(eligible.sum())} pairs have expected >= {min_expected}, fewer than k={k}; "
+                          "the backbone is smaller than asked for", stacklevel=2)
         keep = np.zeros(len(self.W.data), dtype=bool)
         keep[order[:k]] = True
         return keep & eligible

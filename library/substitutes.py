@@ -24,6 +24,8 @@ MANUAL_MATCHES = {
     "soy_sausage": ("vegetarian sausage", "a meat-free sausage; dropping 'soy' would match the meat 'sausage'"),
     "green_onion": ("scallion", "dropping 'green' would match the bulb onion"),
     "spring_onion": ("scallion", "dropping 'spring' would match the bulb onion"),
+    "half_and_half_cream": ("half and half", "dropping 'half' would match the unrelated 'half cream'"),
+    "half_and_half_milk": ("half and half", "dropping 'half and half' would match plain 'milk'"),
     "beef_mince": ("ground beef", "minced beef; dropping 'beef' would match 'mince'"),
 }
 
@@ -31,8 +33,10 @@ MANUAL_MATCHES = {
 # cutlet" is not a cutlet of any meat, "chili powder" is not a powder.
 GENERIC_HEADS = {"powder", "slice", "roast", "mince", "cutlet", "tenderloin", "fillet", "steak", "bone", "seasoning",
                  "meat", "drumstick", "suet"}
-# ... and never drops a word that changes what the ingredient is: "soy sausage" is not a sausage, "vegetable suet" no suet.
-CLASS_WORDS = {"soy", "veggie", "vegetable", "vegetarian", "vegan", "meatless", "imitation", "mock", "faux", "plant"}
+# ... and never drops a word that changes what the ingredient is: "soy sausage" is not a sausage, "vegetable suet" no suet,
+# "dairy free cheese" is not cheese, "almond flour" is not flour. State words (fresh, dried, low fat, ...) are dropped.
+CLASS_WORDS = {"soy", "veggie", "vegetable", "vegetarian", "vegan", "meatless", "imitation", "mock", "faux", "plant",
+               "gluten", "dairy", "lactose", "nut", "egg", "meat", "almond", "coconut", "cashew", "oat"}
 
 # Meat families of the originals, by whole word in our ingredient name ("ham" does not match "hamburger").
 # Checked in this order: "ground turkey" is minced meat, "chicken sausage" chicken.

@@ -30,7 +30,10 @@ def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | N
 def shuffled_cooccurrences(ingredients: pd.DataFrame, n: int, seed: int | None = None):
     """Yield n Cooccurrence objects built on shuffled recipes (same shuffle as randomise_ingredient_graphs):
     every recipe keeps its size and every ingredient its number of recipes, the combinations are random.
-    Use them like the real Cooccurrence, e.g. co.top_links(k) for a backbone of the same size as the real one."""
+    Use them like the real Cooccurrence, e.g. co.top_links(k) for a backbone of the same size as the real one.
+    Caution: the columns follow pd.factorize(ingredients['name']) (order of first appearance, only ingredients that occur
+    in a recipe), not ingredient_info['name'] as in Cooccurrence(info). Masks or indices built on the real object do not
+    fit, look names up via co.names, and N (hence the Bonferroni denominator) differs slightly."""
     names = np.asarray(pd.factorize(ingredients['name'])[1])
     for B in _shuffled_incidences(ingredients, n, seed):
         yield Cooccurrence.from_incidence(B, names)
