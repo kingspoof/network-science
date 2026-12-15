@@ -336,14 +336,15 @@ out). Backbones on 100,000 random recipes per diet (3 seeds), each against its c
 **Same structure, different dishes.** Every diet's backbone looks alike: clustering 0.43-0.46 (configuration
 0.09-0.13), path length 3.4-3.5, breakdown under degree attack 0.16 (configuration 0.18-0.19). Leaving out meat does
 not change how cooking is organised; what changes is which dishes and cuisines the recipes are (dish type = Roger's
-consensus community holding most of a recipe's ingredients):
+consensus community holding most of a recipe's ingredients, `library.dish_types`; tie = two communities
+hold equally many):
 
-| recipes | savoury Western | baking | East Asia | South Asia | largest sources |
-|---|---|---|---|---|---|
-| vegan | 49% | 26% | 13% | 8% | JP 12%, TR 10%, IN 10% |
-| vegetarian (not vegan) | 30% | **65%** | 2% | 2% | TR 15%, BR 12%, US 8% |
-| pescatarian | 51% | 2% | **37%** | 1% | **JP 33%**, KR 8% |
-| omnivore | 66% | 6% | 18% | 1% | JP 19%, BR 7%, US 7% |
+| recipes | savoury Western | sweet (baking, drinks) | East Asia | South Asia | tie | largest sources |
+|---|---|---|---|---|---|---|
+| vegan | 41% | 24% | 13% | 8% | 10% | JP 12%, TR 10%, IN 10% |
+| vegetarian (not vegan) | 27% | **65%** | 2% | 2% | 4% | TR 15%, BR 12%, US 8% |
+| pescatarian | 46% | 1% | **36%** | 1% | 7% | **JP 33%**, KR 8% |
+| omnivore | 61% | 6% | 18% | 1% | 6% | JP 19%, BR 7%, US 7% |
 
 - **Vegetarian mostly means baking** here: two thirds of vegetarian-only recipes are baking-type.
 - **Hubs of vegan cooking that are rare in omnivore cooking** (mean degree, omnivore -> vegan): nutritional yeast
@@ -377,25 +378,25 @@ much more than its own omnivore neighbours do (gain in Jaccard similarity).
 - **The Southeast Asian "meat companions" were a cuisine effect.** Within Southeast Asia, lemongrass (0.93 of the
   typical ratio), kaffir lime leaf (1.03), galangal (1.14) and shallot (1.88) keep their partners without meat. Sake
   (1.14 within East Asia), star anise (1.54) and saffron (not confirmed in any country) also drop out.
-- **Robust meat companions: red wine and ketchup.** Red wine (0.26) loses its partners without meat in all 5 countries
-  where it can be tested (DE, GB, IT, JP, US) and in every region (0.07-0.31); ketchup (0.42) in all 6 (BR, JP, KR,
-  SA, TR, US) and every region. Also napa cabbage (JP, KR), juniper berry (DE).
-- **Gain without meat**: basil, spinach, pomegranate molasses, tahini, grape leaf, zucchini, tempeh and chickpea have
+- **Robust meat companions: red wine and ketchup.** Red wine (0.27) loses its partners without meat beyond the null
+  in all 5 countries where it can be tested (DE, GB, IT, JP, US); ketchup (0.41) in 4 of 6 (BR, KR, TR, US). Napa
+  cabbage (KR) and juniper berry are companions in the pooled sample only.
+- **Gain without meat**: basil, spinach, tahini, pomegranate molasses, grape leaf, zucchini, tempeh and chickpea have
   about twice the typical number of partners in meat-free cooking.
-- **Meat replacements are cuisine-specific swaps:** vegetarian oyster sauce and tamari for pork, pork belly, ground
-  pork and beef (East Asian stir-fries); paneer for mutton, lamb and chicken (Indian curries, with green pea and moong
+- **Meat replacements are cuisine-specific swaps:** vegetarian oyster sauce (and tamari) for pork, pork belly, ground
+  pork and beef (East Asian stir-fries); paneer for mutton, chicken and lamb (Indian curries, with green pea and moong
   dal); red lentil for ground beef, ground meat and lamb; lor cheese, feta and spinach for ground meat (Turkish
-  fillings, confirmed within Turkey); vegetable stock for chicken stock (sanity check). All stable in 5/5 samples.
-- **Vegans and vegetarians replace meat differently**: vegans with legumes, tamari and peanut butter, vegetarians with
-  paneer, feta, strained yogurt and egg.
+  fillings, confirmed within Turkey); vegetable stock for chicken stock (sanity check). All stable in 5/5 samples and
+  beyond the null.
+- **Vegans and vegetarians replace meat differently**: vegans with legumes and tamari, vegetarians with paneer,
+  strained yogurt and egg.
 - Not replacements: bacon -> butter, cream; ham -> butter, potato. The dish changes (gratin, quiche), not the meat.
 
-Caveats: matching controls country, not cuisine within a country. A null with labels shuffled within countries only
-rules out sampling noise and is loose (half the plant ingredients beat it); the per-country and per-region checks are
-the stronger test, and most replacement pairs (82 of 108) have too few recipes to be tested in any single country.
-Meat-free recipes are shorter (8.9 vs 11.3 ingredients), so their backbone has fewer links; degrees are compared
-relative to the median. 328 drink-like recipes remain; without them the results barely change (19/20 companions,
-46/54 replacements).
+Caveats: matching controls country, not cuisine within a country. Nulls shuffle the labels within countries; the
+global one is loose (half the plant ingredients go beyond it), the per-country and per-region ones are strict, and
+most replacement pairs (82 of 108) have too few recipes to be tested in any single country. Meat-free recipes are
+shorter (8.9 vs 11.3 ingredients), so their backbone has fewer links; degrees are compared relative to the median.
+328 drink-like recipes remain; without them the results barely change (18/20 companions, 45/54 replacements).
 
 ## Idea backlog (not started; claim one by putting your name next to it)
 

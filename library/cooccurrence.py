@@ -100,6 +100,8 @@ class Cooccurrence:
         Pairs that are only frequent together because both belong to the same groups (e.g. cuisines) are then no
         longer more frequent than expected."""
         labels = np.asarray(labels)
+        if len(labels) != self.B.shape[0] or pd.isna(labels).any():
+            raise ValueError("labels needs one group per recipe (row of B) and no missing values; map them to e.g. ''")
         expected = np.zeros(len(self.W.data))
         for g in np.unique(labels):
             Bg = self.B[labels == g]

@@ -1,109 +1,109 @@
 meat,candidate,J meat-free,J omnivore,gain,stable,food group,null max gain,beyond null
-bacon,vegetable bouillon,0.093,0.003,0.09,5,sauce_condiment,0.022,True
-bacon,black pepper,0.111,0.038,0.073,5,herb_spice,0.022,True
-bacon,puff pastry,0.131,0.06,0.071,5,grain,0.022,True
-bacon,butter,0.176,0.114,0.062,5,dairy,0.022,True
-bacon,cream,0.17,0.108,0.062,5,dairy,0.022,True
-bacon,white pepper,0.07,0.014,0.055,5,herb_spice,0.022,True
-beef,vegetarian oyster sauce,0.095,0.0,0.095,5,sauce_condiment,0.018,True
-beef,tamari,0.061,0.0,0.061,5,sauce_condiment,0.018,True
-beef,vegetable bouillon,0.052,0.0,0.052,5,sauce_condiment,0.018,True
-beef,red lentil,0.068,0.016,0.051,5,legume,0.018,True
-beef,brown sugar,0.098,0.047,0.051,4,sweetener,0.018,True
-beef,gherkin,0.042,0.0,0.042,4,vegetable,0.018,True
-beef stock,vegetable bouillon,0.075,0.006,0.069,5,sauce_condiment,0.024,True
-beef stock,red lentil,0.075,0.014,0.06,5,legume,0.024,True
-beef stock,vegetable stock,0.211,0.155,0.057,5,sauce_condiment,0.024,True
-beef stock,tamari,0.041,0.0,0.041,3,sauce_condiment,0.024,True
-beef stock,goat cheese,0.061,0.021,0.041,4,dairy,0.024,True
-beef stock,paneer,0.038,0.0,0.038,4,dairy,0.024,True
-chicken,paneer,0.28,0.0,0.28,5,dairy,0.027,True
-chicken,green pea,0.202,0.022,0.18,5,vegetable,0.027,True
-chicken,mango powder,0.177,0.011,0.166,5,herb_spice,0.027,True
-chicken,cauliflower,0.097,0.01,0.087,4,vegetable,0.027,True
-chicken,moong dal,0.113,0.028,0.085,5,legume,0.027,True
-chicken,red lentil,0.119,0.037,0.081,5,legume,0.027,True
-chicken bouillon,vegetarian oyster sauce,0.114,0.0,0.114,5,sauce_condiment,0.031,True
-chicken bouillon,tamari,0.068,0.012,0.056,5,sauce_condiment,0.031,True
-chicken bouillon,chayote,0.12,0.07,0.05,5,vegetable,0.031,True
-chicken bouillon,vegetable bouillon,0.045,0.0,0.045,4,sauce_condiment,0.031,True
-chicken bouillon,carrot,0.117,0.076,0.042,4,vegetable,0.031,True
-chicken bouillon,brown sugar,0.095,0.054,0.041,4,sweetener,0.031,True
-chicken bouillon powder,vegetarian oyster sauce,0.108,0.0,0.108,5,sauce_condiment,0.024,True
-chicken bouillon powder,tamari,0.067,0.012,0.055,5,sauce_condiment,0.024,True
-chicken bouillon powder,bay leaf,0.104,0.053,0.05,5,herb_spice,0.024,True
-chicken bouillon powder,kaffir lime leaf,0.172,0.125,0.048,5,herb_spice,0.024,True
-chicken bouillon powder,monosodium glutamate,0.198,0.153,0.045,3,herb_spice,0.024,True
-chicken bouillon powder,chayote,0.099,0.058,0.04,5,vegetable,0.024,True
-chicken breast,cauliflower,0.112,0.012,0.1,5,vegetable,0.017,True
-chicken breast,zucchini,0.144,0.067,0.077,5,vegetable,0.017,True
-chicken breast,pomegranate molasses,0.104,0.036,0.068,5,sauce_condiment,0.017,True
-chicken breast,tamari,0.067,0.0,0.067,5,sauce_condiment,0.017,True
-chicken breast,maple syrup,0.067,0.0,0.067,5,sweetener,0.017,True
-chicken breast,lor cheese,0.064,0.0,0.064,5,dairy,0.017,True
-chicken broth,vegetable bouillon,0.138,0.013,0.125,5,sauce_condiment,0.022,True
-chicken broth,vegetable broth,0.231,0.117,0.114,5,sauce_condiment,0.022,True
-chicken broth,vegetable stock,0.221,0.124,0.097,5,sauce_condiment,0.022,True
-chicken broth,zucchini,0.144,0.057,0.087,5,vegetable,0.022,True
-chicken broth,ricotta,0.09,0.034,0.056,5,dairy,0.022,True
-chicken broth,cauliflower,0.097,0.045,0.053,5,vegetable,0.022,True
-chicken stock,vegetable stock,0.359,0.139,0.22,5,sauce_condiment,0.016,True
-chicken stock,vegetable broth,0.191,0.098,0.092,5,sauce_condiment,0.016,True
-chicken stock,tamari,0.09,0.007,0.083,5,sauce_condiment,0.016,True
-chicken stock,vegetable bouillon,0.088,0.009,0.079,5,sauce_condiment,0.016,True
-chicken stock,kale,0.091,0.022,0.069,5,vegetable,0.016,True
-chicken stock,red lentil,0.086,0.02,0.066,5,legume,0.016,True
-chicken thigh,cauliflower,0.109,0.0,0.109,5,vegetable,0.022,True
-chicken thigh,paneer,0.098,0.0,0.098,5,dairy,0.022,True
-chicken thigh,sake,0.257,0.162,0.095,5,alcohol,0.022,True
-chicken thigh,vegetarian oyster sauce,0.094,0.0,0.094,5,sauce_condiment,0.022,True
-chicken thigh,tamari,0.098,0.014,0.085,5,sauce_condiment,0.022,True
-chicken thigh,red lentil,0.139,0.058,0.081,4,legume,0.022,True
-ground beef,red lentil,0.124,0.017,0.108,5,legume,0.027,True
-ground beef,lentil,0.111,0.041,0.069,5,legume,0.027,True
-ground beef,zucchini,0.151,0.09,0.061,5,vegetable,0.027,True
-ground beef,ricotta,0.111,0.055,0.056,5,dairy,0.027,True
-ground beef,vegetable broth,0.1,0.048,0.052,5,sauce_condiment,0.027,True
-ground beef,cauliflower,0.064,0.017,0.048,5,vegetable,0.027,True
-ground meat,lor cheese,0.16,0.0,0.16,5,dairy,0.018,True
-ground meat,red lentil,0.145,0.023,0.122,5,legume,0.018,True
-ground meat,spinach,0.132,0.053,0.079,5,vegetable,0.018,True
-ground meat,feta cheese,0.095,0.018,0.076,5,dairy,0.018,True
-ground meat,mushroom,0.172,0.107,0.065,3,vegetable,0.018,True
-ground meat,leek,0.103,0.039,0.064,4,vegetable,0.018,True
-ground pork,vegetarian oyster sauce,0.135,0.0,0.135,5,sauce_condiment,0.021,True
-ground pork,peanut oil,0.128,0.086,0.043,5,fat_oil,0.021,True
-ground pork,tamari,0.058,0.015,0.042,5,sauce_condiment,0.021,True
-ground pork,maple syrup,0.034,0.0,0.034,5,sweetener,0.021,True
-ground pork,red lentil,0.033,0.0,0.033,5,legume,0.021,True
-ground pork,potato,0.042,0.013,0.03,4,vegetable,0.021,True
-ham,butter,0.19,0.102,0.088,5,dairy,0.016,True
-ham,potato,0.124,0.052,0.072,5,vegetable,0.016,True
-ham,flour,0.161,0.105,0.057,5,grain,0.016,True
-ham,black pepper,0.079,0.023,0.056,5,herb_spice,0.016,True
-ham,lor cheese,0.052,0.0,0.052,5,dairy,0.016,True
-ham,ricotta,0.106,0.054,0.052,5,dairy,0.016,True
-lamb,paneer,0.193,0.0,0.193,5,dairy,0.027,True
-lamb,red lentil,0.199,0.049,0.15,5,legume,0.027,True
-lamb,green pea,0.125,0.0,0.125,5,vegetable,0.027,True
-lamb,lentil,0.199,0.088,0.111,5,legume,0.027,True
-lamb,cauliflower,0.089,0.016,0.073,4,vegetable,0.027,True
-lamb,vegetable stock,0.152,0.083,0.069,5,sauce_condiment,0.027,True
-mutton,paneer,0.439,0.0,0.439,5,dairy,0.059,True
-mutton,green pea,0.308,0.0,0.308,5,vegetable,0.059,True
-mutton,mango powder,0.275,0.018,0.257,5,herb_spice,0.059,True
-mutton,moong dal,0.216,0.072,0.144,5,legume,0.059,True
-mutton,baking soda,0.156,0.043,0.114,5,other,0.059,True
-mutton,red lentil,0.14,0.034,0.106,5,legume,0.059,True
-pork,vegetarian oyster sauce,0.118,0.0,0.118,5,sauce_condiment,0.028,True
-pork,tamari,0.056,0.012,0.045,5,sauce_condiment,0.028,True
-pork,maple syrup,0.032,0.0,0.032,5,sweetener,0.028,True
-pork,urad dal,0.028,0.0,0.028,5,legume,0.028,True
-pork,celery seed,0.023,0.0,0.023,5,herb_spice,0.028,False
-pork,cucumber,0.108,0.085,0.023,3,vegetable,0.028,False
-pork belly,vegetarian oyster sauce,0.099,0.0,0.099,5,sauce_condiment,0.022,True
-pork belly,tamari,0.052,0.009,0.043,5,sauce_condiment,0.022,True
-pork belly,maple syrup,0.031,0.0,0.031,5,sweetener,0.022,True
-pork belly,jackfruit,0.026,0.0,0.026,5,fruit,0.022,True
-pork belly,corn syrup,0.158,0.133,0.025,4,sweetener,0.022,True
-pork belly,long bean,0.027,0.002,0.025,4,vegetable,0.022,True
+bacon,vegetable bouillon,0.094,0.003,0.091,5,sauce_condiment,0.015,True
+bacon,black pepper,0.105,0.034,0.071,5,herb_spice,0.015,True
+bacon,puff pastry,0.129,0.062,0.067,4,grain,0.015,True
+bacon,butter,0.174,0.109,0.065,5,dairy,0.015,True
+bacon,cream,0.167,0.109,0.058,5,dairy,0.015,True
+bacon,white pepper,0.065,0.014,0.051,5,herb_spice,0.015,True
+beef,vegetarian oyster sauce,0.103,0.0,0.103,5,sauce_condiment,0.018,True
+beef,tamari,0.063,0.0,0.063,5,sauce_condiment,0.018,True
+beef,vegetable bouillon,0.049,0.0,0.049,5,sauce_condiment,0.018,True
+beef,red lentil,0.063,0.016,0.047,5,legume,0.018,True
+beef,brown sugar,0.099,0.054,0.045,5,sweetener,0.018,True
+beef,lotus root,0.165,0.123,0.042,4,vegetable,0.018,True
+beef stock,vegetable bouillon,0.07,0.0,0.07,5,sauce_condiment,0.028,True
+beef stock,vegetable stock,0.21,0.147,0.063,5,sauce_condiment,0.028,True
+beef stock,red lentil,0.074,0.014,0.06,5,legume,0.028,True
+beef stock,tamari,0.046,0.0,0.046,5,sauce_condiment,0.028,True
+beef stock,lentil,0.101,0.062,0.039,5,legume,0.028,True
+beef stock,red bell pepper,0.084,0.045,0.039,4,vegetable,0.028,True
+chicken,paneer,0.296,0.0,0.296,5,dairy,0.027,True
+chicken,mango powder,0.194,0.011,0.184,5,herb_spice,0.027,True
+chicken,green pea,0.206,0.022,0.184,5,vegetable,0.027,True
+chicken,moong dal,0.121,0.028,0.093,5,legume,0.027,True
+chicken,cauliflower,0.092,0.01,0.082,5,vegetable,0.027,True
+chicken,sev,0.081,0.0,0.081,5,grain,0.027,True
+chicken bouillon,vegetarian oyster sauce,0.117,0.0,0.117,5,sauce_condiment,0.018,True
+chicken bouillon,tamari,0.069,0.015,0.053,5,sauce_condiment,0.018,True
+chicken bouillon,nutritional yeast,0.039,0.0,0.039,5,other,0.018,True
+chicken bouillon,vegetable bouillon,0.039,0.0,0.039,4,sauce_condiment,0.018,True
+chicken bouillon,celery seed,0.036,0.0,0.036,4,herb_spice,0.018,True
+chicken bouillon,potato,0.048,0.013,0.035,3,vegetable,0.018,True
+chicken bouillon powder,vegetarian oyster sauce,0.11,0.003,0.107,5,sauce_condiment,0.041,True
+chicken bouillon powder,bay leaf,0.1,0.051,0.049,5,herb_spice,0.041,True
+chicken bouillon powder,tamari,0.061,0.014,0.047,5,sauce_condiment,0.041,True
+chicken bouillon powder,kaffir lime leaf,0.168,0.121,0.046,5,herb_spice,0.041,True
+chicken bouillon powder,monosodium glutamate,0.198,0.16,0.038,3,herb_spice,0.041,False
+chicken bouillon powder,chayote,0.098,0.066,0.032,4,vegetable,0.041,False
+chicken breast,cauliflower,0.117,0.012,0.105,5,vegetable,0.02,True
+chicken breast,zucchini,0.154,0.076,0.078,5,vegetable,0.02,True
+chicken breast,tamari,0.07,0.0,0.07,5,sauce_condiment,0.02,True
+chicken breast,pomegranate molasses,0.105,0.035,0.07,5,sauce_condiment,0.02,True
+chicken breast,maple syrup,0.068,0.0,0.068,5,sweetener,0.02,True
+chicken breast,lor cheese,0.064,0.0,0.064,5,dairy,0.02,True
+chicken broth,vegetable broth,0.251,0.12,0.131,5,sauce_condiment,0.026,True
+chicken broth,vegetable bouillon,0.133,0.015,0.118,5,sauce_condiment,0.026,True
+chicken broth,vegetable stock,0.229,0.127,0.102,5,sauce_condiment,0.026,True
+chicken broth,zucchini,0.143,0.064,0.079,5,vegetable,0.026,True
+chicken broth,ricotta,0.085,0.033,0.052,5,dairy,0.026,True
+chicken broth,cauliflower,0.1,0.049,0.051,4,vegetable,0.026,True
+chicken stock,vegetable stock,0.361,0.138,0.223,5,sauce_condiment,0.022,True
+chicken stock,tamari,0.093,0.009,0.084,5,sauce_condiment,0.022,True
+chicken stock,vegetable broth,0.191,0.111,0.081,5,sauce_condiment,0.022,True
+chicken stock,vegetable bouillon,0.086,0.01,0.076,5,sauce_condiment,0.022,True
+chicken stock,maple syrup,0.091,0.024,0.067,5,sweetener,0.022,True
+chicken stock,kale,0.094,0.03,0.065,4,vegetable,0.022,True
+chicken thigh,cauliflower,0.108,0.0,0.108,5,vegetable,0.019,True
+chicken thigh,sake,0.267,0.171,0.095,5,alcohol,0.019,True
+chicken thigh,vegetarian oyster sauce,0.094,0.0,0.094,5,sauce_condiment,0.019,True
+chicken thigh,paneer,0.088,0.0,0.088,5,dairy,0.019,True
+chicken thigh,tamari,0.102,0.016,0.085,5,sauce_condiment,0.019,True
+chicken thigh,vegetable stock,0.105,0.026,0.079,5,sauce_condiment,0.019,True
+ground beef,red lentil,0.122,0.017,0.105,5,legume,0.02,True
+ground beef,lentil,0.113,0.039,0.074,5,legume,0.02,True
+ground beef,zucchini,0.157,0.094,0.063,5,vegetable,0.02,True
+ground beef,ricotta,0.108,0.052,0.056,5,dairy,0.02,True
+ground beef,vegetable broth,0.095,0.044,0.051,5,sauce_condiment,0.02,True
+ground beef,isot pepper,0.122,0.076,0.046,5,herb_spice,0.02,True
+ground meat,lor cheese,0.159,0.0,0.159,5,dairy,0.029,True
+ground meat,red lentil,0.147,0.023,0.124,5,legume,0.029,True
+ground meat,feta cheese,0.097,0.018,0.079,5,dairy,0.029,True
+ground meat,spinach,0.125,0.053,0.072,5,vegetable,0.029,True
+ground meat,mushroom,0.17,0.103,0.067,3,vegetable,0.029,True
+ground meat,lentil,0.125,0.062,0.063,5,legume,0.029,True
+ground pork,vegetarian oyster sauce,0.139,0.004,0.135,5,sauce_condiment,0.035,True
+ground pork,peanut oil,0.131,0.079,0.052,5,fat_oil,0.035,True
+ground pork,tamari,0.057,0.019,0.037,5,sauce_condiment,0.035,True
+ground pork,maple syrup,0.034,0.0,0.034,5,sweetener,0.035,False
+ground pork,red lentil,0.033,0.0,0.033,5,legume,0.035,False
+ground pork,celery seed,0.029,0.0,0.029,5,herb_spice,0.035,False
+ham,butter,0.189,0.104,0.085,5,dairy,0.018,True
+ham,potato,0.124,0.055,0.069,5,vegetable,0.018,True
+ham,black pepper,0.083,0.023,0.06,5,herb_spice,0.018,True
+ham,flour,0.162,0.107,0.056,5,grain,0.018,True
+ham,ricotta,0.109,0.055,0.055,5,dairy,0.018,True
+ham,lor cheese,0.053,0.0,0.053,5,dairy,0.018,True
+lamb,paneer,0.2,0.0,0.2,5,dairy,0.044,True
+lamb,red lentil,0.193,0.05,0.142,5,legume,0.044,True
+lamb,lentil,0.218,0.089,0.129,5,legume,0.044,True
+lamb,green pea,0.12,0.003,0.117,5,vegetable,0.044,True
+lamb,cauliflower,0.084,0.016,0.068,5,vegetable,0.044,True
+lamb,vegetable stock,0.147,0.08,0.067,5,sauce_condiment,0.044,True
+mutton,paneer,0.468,0.0,0.468,5,dairy,0.034,True
+mutton,green pea,0.315,0.003,0.312,5,vegetable,0.034,True
+mutton,mango powder,0.319,0.019,0.3,5,herb_spice,0.034,True
+mutton,moong dal,0.237,0.074,0.163,5,legume,0.034,True
+mutton,sev,0.116,0.0,0.116,5,grain,0.034,True
+mutton,red lentil,0.14,0.035,0.105,5,legume,0.034,True
+pork,vegetarian oyster sauce,0.117,0.003,0.115,5,sauce_condiment,0.024,True
+pork,tamari,0.055,0.014,0.041,5,sauce_condiment,0.024,True
+pork,maple syrup,0.031,0.0,0.031,5,sweetener,0.024,True
+pork,urad dal,0.026,0.0,0.026,5,legume,0.024,True
+pork,celery seed,0.023,0.0,0.023,5,herb_spice,0.024,False
+pork,cucumber,0.107,0.085,0.023,3,vegetable,0.024,False
+pork belly,vegetarian oyster sauce,0.1,0.002,0.098,5,sauce_condiment,0.035,True
+pork belly,tamari,0.049,0.011,0.038,5,sauce_condiment,0.035,True
+pork belly,corn syrup,0.17,0.135,0.035,5,sweetener,0.035,False
+pork belly,maple syrup,0.029,0.0,0.029,5,sweetener,0.035,False
+pork belly,jackfruit,0.026,0.0,0.026,5,fruit,0.035,False
+pork belly,long bean,0.026,0.002,0.024,4,vegetable,0.035,False

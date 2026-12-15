@@ -11,6 +11,9 @@ from library.data import ROOT
 DISH_TYPES = {0: "savoury Western", 1: "sweet", 2: "East Asia", 3: "Southeast Asia", 4: "South Asia", 5: "Americas",
               6: "West Africa"}
 PARTITION = ROOT / "analysis" / "results" / "consensus_partition.csv"
+# one typical ingredient per dish type: if communities.ipynb renumbers its communities, dish_types fails loudly
+MARKERS = {"savoury Western": "olive oil", "sweet": "sugar", "East Asia": "soy sauce", "Southeast Asia": "fish sauce",
+           "South Asia": "garam masala", "Americas": "tortilla", "West Africa": "palm oil"}
 
 
 def dish_types(co, partition: pd.DataFrame | None = None) -> np.ndarray:
@@ -21,8 +24,11 @@ def dish_types(co, partition: pd.DataFrame | None = None) -> np.ndarray:
     """
     if partition is None:
         partition = pd.read_csv(PARTITION)
-    community = (pd.Series(partition["community"].to_numpy(), index=partition["ingredient"])
-                 .reindex(co.names).fillna(-1).astype(int).to_numpy())
+    by_name = pd.Series(partition["community"].to_numpy(), index=partition["ingredient"])
+    wrong = {t: m for t, m in MARKERS.items() if DISH_TYPES.get(by_name.get(m)) != t}
+    if wrong:
+        raise ValueError(f"the partition's community ids no longer match DISH_TYPES (markers {wrong}); update DISH_TYPES")
+    community = by_name.reindex(co.names).fillna(-1).astype(int).to_numpy()
     M = np.zeros((co.N, len(DISH_TYPES)))
     known = np.flatnonzero(np.isin(community, list(DISH_TYPES)))
     M[known, community[known]] = 1

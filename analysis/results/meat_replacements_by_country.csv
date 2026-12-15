@@ -1,109 +1,109 @@
-meat,candidate,testable in,confirmed (gain > 0),countries confirming
-bacon,vegetable bouillon,0,0,
-bacon,black pepper,3,0,
-bacon,puff pastry,0,0,
-bacon,butter,4,2,"KR, US"
-bacon,cream,1,0,
-bacon,white pepper,0,0,
-beef,vegetarian oyster sauce,0,0,
-beef,tamari,0,0,
-beef,vegetable bouillon,0,0,
-beef,red lentil,0,0,
-beef,brown sugar,0,0,
-beef,gherkin,0,0,
-beef stock,vegetable bouillon,0,0,
-beef stock,red lentil,0,0,
-beef stock,vegetable stock,0,0,
-beef stock,tamari,0,0,
-beef stock,goat cheese,0,0,
-beef stock,paneer,0,0,
-chicken,paneer,0,0,
-chicken,green pea,0,0,
-chicken,mango powder,0,0,
-chicken,cauliflower,0,0,
-chicken,moong dal,0,0,
-chicken,red lentil,0,0,
-chicken bouillon,vegetarian oyster sauce,0,0,
-chicken bouillon,tamari,0,0,
-chicken bouillon,chayote,0,0,
-chicken bouillon,vegetable bouillon,0,0,
-chicken bouillon,carrot,1,0,
-chicken bouillon,brown sugar,0,0,
-chicken bouillon powder,vegetarian oyster sauce,0,0,
-chicken bouillon powder,tamari,0,0,
-chicken bouillon powder,bay leaf,0,0,
-chicken bouillon powder,kaffir lime leaf,0,0,
-chicken bouillon powder,monosodium glutamate,0,0,
-chicken bouillon powder,chayote,0,0,
-chicken breast,cauliflower,0,0,
-chicken breast,zucchini,2,0,
-chicken breast,pomegranate molasses,1,1,TR
-chicken breast,tamari,0,0,
-chicken breast,maple syrup,0,0,
-chicken breast,lor cheese,1,0,
-chicken broth,vegetable bouillon,0,0,
-chicken broth,vegetable broth,1,1,US
-chicken broth,vegetable stock,0,0,
-chicken broth,zucchini,2,1,US
-chicken broth,ricotta,0,0,
-chicken broth,cauliflower,0,0,
-chicken stock,vegetable stock,0,0,
-chicken stock,vegetable broth,1,1,US
-chicken stock,tamari,0,0,
-chicken stock,vegetable bouillon,0,0,
-chicken stock,kale,0,0,
-chicken stock,red lentil,0,0,
-chicken thigh,cauliflower,0,0,
-chicken thigh,paneer,0,0,
-chicken thigh,sake,0,0,
-chicken thigh,vegetarian oyster sauce,0,0,
-chicken thigh,tamari,0,0,
-chicken thigh,red lentil,0,0,
-ground beef,red lentil,1,1,TR
-ground beef,lentil,0,0,
-ground beef,zucchini,3,2,"TR, US"
-ground beef,ricotta,0,0,
-ground beef,vegetable broth,3,1,US
-ground beef,cauliflower,0,0,
-ground meat,lor cheese,1,1,TR
-ground meat,red lentil,2,2,"DE, TR"
-ground meat,spinach,1,1,TR
-ground meat,feta cheese,1,1,TR
-ground meat,mushroom,1,1,TR
-ground meat,leek,1,1,TR
-ground pork,vegetarian oyster sauce,0,0,
-ground pork,peanut oil,0,0,
-ground pork,tamari,0,0,
-ground pork,maple syrup,0,0,
-ground pork,red lentil,0,0,
-ground pork,potato,1,0,
-ham,butter,4,3,"JP, KR, US"
-ham,potato,3,3,"JP, KR, US"
-ham,flour,3,2,"JP, US"
-ham,black pepper,3,0,
-ham,lor cheese,0,0,
-ham,ricotta,0,0,
-lamb,paneer,0,0,
-lamb,red lentil,0,0,
-lamb,green pea,0,0,
-lamb,lentil,0,0,
-lamb,cauliflower,0,0,
-lamb,vegetable stock,0,0,
-mutton,paneer,0,0,
-mutton,green pea,0,0,
-mutton,mango powder,0,0,
-mutton,moong dal,0,0,
-mutton,baking soda,0,0,
-mutton,red lentil,0,0,
-pork,vegetarian oyster sauce,0,0,
-pork,tamari,0,0,
-pork,maple syrup,0,0,
-pork,urad dal,0,0,
-pork,celery seed,1,0,
-pork,cucumber,1,0,
-pork belly,vegetarian oyster sauce,0,0,
-pork belly,tamari,0,0,
-pork belly,maple syrup,0,0,
-pork belly,jackfruit,0,0,
-pork belly,corn syrup,0,0,
-pork belly,long bean,0,0,
+meat,candidate,testable in,confirmed (above null),countries confirming,gain > 0
+bacon,vegetable bouillon,0,0,,0
+bacon,black pepper,3,0,,0
+bacon,puff pastry,0,0,,0
+bacon,butter,4,1,US,2
+bacon,cream,1,0,,0
+bacon,white pepper,0,0,,0
+beef,vegetarian oyster sauce,0,0,,0
+beef,tamari,0,0,,0
+beef,vegetable bouillon,0,0,,0
+beef,red lentil,0,0,,0
+beef,brown sugar,0,0,,0
+beef,lotus root,1,1,JP,1
+beef stock,vegetable bouillon,0,0,,0
+beef stock,vegetable stock,0,0,,0
+beef stock,red lentil,0,0,,0
+beef stock,tamari,0,0,,0
+beef stock,lentil,0,0,,0
+beef stock,red bell pepper,0,0,,0
+chicken,paneer,0,0,,0
+chicken,mango powder,0,0,,0
+chicken,green pea,0,0,,0
+chicken,moong dal,0,0,,0
+chicken,cauliflower,0,0,,0
+chicken,sev,0,0,,0
+chicken bouillon,vegetarian oyster sauce,0,0,,0
+chicken bouillon,tamari,0,0,,0
+chicken bouillon,nutritional yeast,0,0,,0
+chicken bouillon,vegetable bouillon,0,0,,0
+chicken bouillon,celery seed,0,0,,0
+chicken bouillon,potato,1,0,,0
+chicken bouillon powder,vegetarian oyster sauce,0,0,,0
+chicken bouillon powder,bay leaf,0,0,,0
+chicken bouillon powder,tamari,0,0,,0
+chicken bouillon powder,kaffir lime leaf,0,0,,0
+chicken bouillon powder,monosodium glutamate,0,0,,0
+chicken bouillon powder,chayote,0,0,,0
+chicken breast,cauliflower,0,0,,0
+chicken breast,zucchini,2,0,,0
+chicken breast,tamari,0,0,,0
+chicken breast,pomegranate molasses,1,1,TR,1
+chicken breast,maple syrup,0,0,,0
+chicken breast,lor cheese,1,0,,0
+chicken broth,vegetable broth,1,1,US,1
+chicken broth,vegetable bouillon,0,0,,0
+chicken broth,vegetable stock,0,0,,0
+chicken broth,zucchini,2,0,,1
+chicken broth,ricotta,0,0,,0
+chicken broth,cauliflower,0,0,,0
+chicken stock,vegetable stock,0,0,,0
+chicken stock,tamari,0,0,,0
+chicken stock,vegetable broth,1,1,US,1
+chicken stock,vegetable bouillon,0,0,,0
+chicken stock,maple syrup,0,0,,0
+chicken stock,kale,0,0,,0
+chicken thigh,cauliflower,0,0,,0
+chicken thigh,sake,0,0,,0
+chicken thigh,vegetarian oyster sauce,0,0,,0
+chicken thigh,paneer,0,0,,0
+chicken thigh,tamari,0,0,,0
+chicken thigh,vegetable stock,0,0,,0
+ground beef,red lentil,1,1,TR,1
+ground beef,lentil,0,0,,0
+ground beef,zucchini,3,2,"TR, US",2
+ground beef,ricotta,0,0,,0
+ground beef,vegetable broth,3,1,US,1
+ground beef,isot pepper,1,1,TR,1
+ground meat,lor cheese,1,1,TR,1
+ground meat,red lentil,2,2,"DE, TR",2
+ground meat,feta cheese,1,1,TR,1
+ground meat,spinach,1,1,TR,1
+ground meat,mushroom,1,0,,1
+ground meat,lentil,0,0,,0
+ground pork,vegetarian oyster sauce,0,0,,0
+ground pork,peanut oil,0,0,,0
+ground pork,tamari,0,0,,0
+ground pork,maple syrup,0,0,,0
+ground pork,red lentil,0,0,,0
+ground pork,celery seed,0,0,,0
+ham,butter,4,2,"JP, KR",3
+ham,potato,3,1,KR,3
+ham,black pepper,3,0,,0
+ham,flour,3,0,,2
+ham,ricotta,0,0,,0
+ham,lor cheese,0,0,,0
+lamb,paneer,0,0,,0
+lamb,red lentil,0,0,,0
+lamb,lentil,0,0,,0
+lamb,green pea,0,0,,0
+lamb,cauliflower,0,0,,0
+lamb,vegetable stock,0,0,,0
+mutton,paneer,0,0,,0
+mutton,green pea,0,0,,0
+mutton,mango powder,0,0,,0
+mutton,moong dal,0,0,,0
+mutton,sev,0,0,,0
+mutton,red lentil,0,0,,0
+pork,vegetarian oyster sauce,0,0,,0
+pork,tamari,0,0,,0
+pork,maple syrup,0,0,,0
+pork,urad dal,0,0,,0
+pork,celery seed,1,0,,0
+pork,cucumber,1,0,,0
+pork belly,vegetarian oyster sauce,0,0,,0
+pork belly,tamari,0,0,,0
+pork belly,corn syrup,0,0,,0
+pork belly,maple syrup,0,0,,0
+pork belly,jackfruit,0,0,,0
+pork belly,long bean,0,0,,0
