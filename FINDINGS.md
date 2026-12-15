@@ -551,7 +551,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   `meat_companions`, `meat_replacements` and `breakdown` and check `communities` (about an hour of compute; the numbers in
   the report change slightly); (b) leave the labels and report the error rate in the report. Not an option: correcting
   only in `recipe_diets()`, because notebooks that read `diet` directly would then disagree. To be decided before the
-  report numbers are final. Jonas implements, the team decides.
+  report numbers are final. The team decides first; if it chooses (a), Jonas implements.
 - **Report: link claims to code.** Suggestion:
   1. Every report figure is saved by its notebook directly into `report/figures/` (named after the notebook, no
      manual exports).
