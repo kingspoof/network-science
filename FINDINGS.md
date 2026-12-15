@@ -498,3 +498,10 @@ vegetarian); seitan, TVP and jackfruit too rare to test; ORs describe co-use, no
   `declarationofai.tex`), not leave it out. Suggestion: check a random sample of labels by hand and report the error
   rate. Known error: Korean "sundae" (a blood sausage) is labelled vegetarian. All diet analyses (`diets.ipynb`,
   `meat.ipynb`, `breakdown.ipynb`) depend on these labels.
+  Label check (Jonas, `analysis/labels.ipynb`): `diet` and `food_group` are consistent. 200 random labels (100
+  uniform, 100 weighted by recipes) had no clear error, only conventions (cheese with animal rennet counts as
+  vegetarian, wine as vegan). Claude did this check; a human check of the sample is still open
+  (`analysis/results/label_sample.csv`). A targeted search found 9 wrong labels (about 1,450 recipe mentions): gelatin
+  variants ("gelatin" is labelled meat, but "gelatin sheet" vegetarian, "unflavored gelatin" vegan, gelatin desserts
+  vegetarian), sundae, fish tofu. Suggestion: a small correction table in `library/diet.py`. It would slightly change
+  every diet result (under 1% of the recipes).
