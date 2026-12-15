@@ -433,6 +433,12 @@ the pescatarian ones; country shares depend on their websites.
     seeds; the smaller group is used whole each time). A link counts if significant in >= 3 of 5 (majority, as in
     Roger's country backbones); degrees are averaged with their spread; a meat companion / replacement counts only
     if it is in the list in most samples (report "stable in x of 5"). Same for the per-country check.
+    Small countries: in the pooled comparison every country contributes (min of its two groups, e.g. Thailand ~96
+    each); no per-country minimum is needed there, but matching drops most of a small country's larger group, so its
+    typical ingredients are rare in the sample. Apply a minimum recipe count per ingredient in each group before
+    interpreting it, and report "not testable" otherwise. The per-country check only uses the 22 countries with
+    >= 2,000 per group; add a per-region check that pools small countries of one region (e.g. TH, VN, MY, PH, ID),
+    still matched by country, so Southeast Asia can be tested beyond Indonesia.
     Limits to state: matching only controls country (dish types within a country can still differ; country is a
     proxy for cuisine), and the result describes the matched mix of countries, not all recipes.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
