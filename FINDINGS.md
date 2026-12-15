@@ -412,7 +412,7 @@ the pescatarian ones; country shares depend on their websites.
     Asian ones). Plan: redo with country-matched vegan and omnivore samples (same number per country).
   - Meat replacements: the "risers" table is not about replacement. Plan: for each meat, its neighbours in the
     omnivore backbone vs each plant ingredient's neighbours in the vegan backbone (Jaccard); do they find tofu,
-    tempeh, seitan, lentils, chickpeas, jackfruit? Use the country-matched samples. Related to Lucien's substitutes.
+    tempeh, seitan, lentils, chickpeas, jackfruit? Use the country-matched samples. (Jonas's part.)
   - Cocktails count as vegan and baking dominates vegetarian recipes. Decided (Jonas): keep the current analysis
     ("vegetarian means baking" is a finding), and add a savoury-only version for the meat questions: drop
     baking-type recipes (dish type from Roger's communities) and drinks (mostly beverage / alcohol ingredients),
