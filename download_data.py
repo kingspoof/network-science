@@ -9,6 +9,8 @@ External data (small, always downloaded, checked against fixed SHA-256 sums):
     recipe1msubs/: Recipe1MSubs ingredient substitution pairs (Fatemi et al. 2023, arXiv:2302.07960),
     from Meta's server as linked in github.com/facebookresearch/gismo; licence CC BY-NC 4.0.
     Ground truth for the meat replacements (library/substitutes.py). Not redistributed: data.nosynch/ is git-ignored.
+    usda/: USDA FoodData Central, SR Legacy (April 2018 release, CSV zip), from fdc.nal.usda.gov; US government data,
+    public domain. Protein, fat and energy per 100 g of ~7,800 foods, read directly from the zip (library/nutrition.py).
 
 Safe to run repeatedly: a file is only downloaded if it is missing or has
 changed in the bucket since the last download (tracked in .manifest.json).
@@ -38,6 +40,9 @@ EXTERNAL_FILES = {
                                            "4d7e96837c051fbec7464346638942cb66b7841cb998dd6abe1382e2f2ddb3dd"),
     "recipe1msubs/test_comments_subs.pkl": (GISMO_URL.format("test_comments_subs.pkl"),
                                             "0758382cae59697958dd2a5e509c15f8d0417ea1a9e079fd75792779f1ce6174"),
+    "usda/FoodData_Central_sr_legacy_food_csv_2018-04.zip": (
+        "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+        "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"),
 }
 
 DATA_DIR = Path(__file__).resolve().parent / "data.nosynch"
