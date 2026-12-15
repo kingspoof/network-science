@@ -123,14 +123,27 @@ class Cooccurrence:
         expected = self.expected(factor) if expected is None else expected
         return poisson.logsf(self.W.data - 1, expected)
 
-    def top_links(self, k: int, factor: float = 1.0, expected: np.ndarray | None = None) -> np.ndarray:
+    def top_links(self, k: int, factor: float = 1.0, expected: np.ndarray | None = None,
+                  min_expected: float | None = None, seed: int | None = None) -> np.ndarray:
         """Boolean mask over the pairs in W: the k pairs with the smallest p-values.
 
         With k = significant_links().sum() this is the backbone. Choosing the same k in a null model compares
-        networks of equal size, whatever the significance level (in a null model almost nothing is significant)."""
+        networks of equal size, whatever the significance level (in a null model almost nothing is significant).
+        min_expected: only pairs with at least this expected count compete. In a null model the smallest p-values
+        otherwise go to rare ingredients that meet once by chance (expected << 1), where the test is meaningless.
+        seed: break ties between equal p-values at random (default: by storage order)."""
+        logp = self.log_pvalues(factor, expected)
+        eligible = np.ones(len(logp), dtype=bool)
+        if min_expected is not None:
+            eligible = (self.expected(factor) if expected is None else expected) >= min_expected
+            logp = np.where(eligible, logp, np.inf)
+        if seed is None:
+            order = np.argsort(logp, kind="stable")
+        else:
+            order = np.lexsort((np.random.default_rng(seed).random(len(logp)), logp))
         keep = np.zeros(len(self.W.data), dtype=bool)
-        keep[np.argsort(self.log_pvalues(factor, expected), kind="stable")[:k]] = True
-        return keep
+        keep[order[:k]] = True
+        return keep & eligible
 
     def adjacency(self, keep: np.ndarray) -> tuple[sp.csr_matrix, np.ndarray]:
         """Unweighted symmetric adjacency matrix of the pairs selected by keep, restricted to the largest connected

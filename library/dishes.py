@@ -29,9 +29,10 @@ def dish_types(co, partition: pd.DataFrame | None = None) -> np.ndarray:
     if wrong:
         raise ValueError(f"the partition's community ids no longer match DISH_TYPES (markers {wrong}); update DISH_TYPES")
     community = by_name.reindex(co.names).fillna(-1).astype(int).to_numpy()
+    position = {cid: j for j, cid in enumerate(DISH_TYPES)}  # community ids need not be 0..6
     M = np.zeros((co.N, len(DISH_TYPES)))
     known = np.flatnonzero(np.isin(community, list(DISH_TYPES)))
-    M[known, community[known]] = 1
+    M[known, [position[c] for c in community[known]]] = 1
     counts = co.B @ M  # recipe x community: number of the recipe's ingredients in each community
     top_two = np.sort(counts, axis=1)[:, -2:]
     labels = np.array(list(DISH_TYPES.values()), dtype=object)[counts.argmax(axis=1)]

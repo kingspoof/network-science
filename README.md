@@ -54,8 +54,16 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
 - `library/`: code shared by several notebooks and scripts
   - `data.py`: `DATA_DIR` and loaders for the files in `data.nosynch/`
   - `cooccurrence.py`: `Cooccurrence` (recipe x ingredient matrix `B`, shared recipes per pair `W`,
-    the significance test for the backbone, and the full / backbone graphs)
-  - `randomisation.py`: `randomise_ingredient_graphs`, the recipe-shuffle null model
+    the significance test for the backbone, and the full / backbone graphs). Also: `Cooccurrence(info,
+    recipe_subset=...)` and `Cooccurrence.from_incidence(B, names)` for subsets; `significant_links(tail="under")`
+    for the anti-network; `stratified_expected(labels)` (expected counts within groups, e.g. countries);
+    `log_pvalues`; `top_links(k, min_expected=..., seed=...)` (the k strongest pairs, for equal-size null
+    comparisons); `adjacency(keep)` (sparse matrix of the largest component, for `measures` / `robustness`);
+    `drop_low_degree`
+  - `randomisation.py`: `randomise_ingredient_graphs` and `shuffled_cooccurrences`, the recipe-shuffle null model;
+    `configuration_model` (degree-preserving link swaps), `erdos_renyi`
+  - `measures.py`: `measures` (clustering, path length, assortativity), `knn_curve`
+  - `robustness.py`: `attack`, `random_failure`, `degree_order`, `betweenness_order`, `breakdown_point`
   - `diet.py`: `recipe_diets` (diet of every recipe, derived from its ingredients) and `diet_subset`
     (recipe ids of one diet, for `Cooccurrence(info, recipe_subset=...)`)
   - `dishes.py`: `dish_types` (dish type of every recipe: the consensus community from `communities.ipynb` that holds
