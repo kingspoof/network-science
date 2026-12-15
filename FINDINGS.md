@@ -420,8 +420,7 @@ the pescatarian ones; country shares depend on their websites.
     How to filter (decided, Jonas): there is no dish metadata in recipes.pkl, so classify by ingredients. Baking =
     the recipe's dish type from Roger's consensus communities is "baking" (the community holding most of its
     ingredients), with ties excluded rather than given to the larger community. Drinks = most ingredients are
-    food_group beverage / alcohol. Optional cross-check: flour + sugar + raising agent. (Lucien: if the raw
-    recipes.db has a URL or category column, that would still be worth knowing.)
+    food_group beverage / alcohol. Optional cross-check: flour + sugar + raising agent.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
   - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
   - Lucien and Jonas: compare the clustering coefficients on the full network (agreed in the work split, not done yet).
