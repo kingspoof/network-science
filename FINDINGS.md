@@ -422,6 +422,9 @@ the pescatarian ones; country shares depend on their websites.
     ingredients), with ties excluded rather than given to the larger community. Drinks = most ingredients are
     food_group beverage / alcohol. Optional cross-check: flour + sugar + raising agent.
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
+  - To do (Jonas): sensitivity check without Japanese recipes: rebuild the backbone and recompute clustering,
+    assortativity, breakdown and top hubs (new section in `backbone_checks.ipynb`). Japan is 140k recipes from
+    several large websites (Rakuten, Delish Kitchen, Kyou no Ryouri, Kurashiru, Ajinomoto), so not filtered by default.
   - Roger: `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
   - Clustering check (Lucien and Jonas): done. Both use the unweighted average local clustering; full network 0.732,
     edge swap 0.655, recipe shuffle 0.81 in both notebooks. Lucien also reports transitivity (0.220) and weighted
