@@ -342,9 +342,11 @@ consensus community holding most of a recipe's ingredients):
 | omnivore | 66% | 6% | 18% | 1% | JP 19%, BR 7%, US 7% |
 
 - **Vegetarian mostly means baking** here: two thirds of vegetarian-only recipes are baking-type.
-- **What takes the place of meat** (mean degree, omnivore -> vegan): nutritional yeast (0 -> 48), tamari (0 -> 42),
-  plant and almond milk, oat, chia seed, date, red lentil, gram flour. Vegetarian: paneer (0 -> 62), gram flour,
-  cauliflower, green pea, chaat masala, asafetida. Ice, vodka and gin also rise: cocktails count as vegan.
+- **Hubs of vegan cooking that are rare in omnivore cooking** (mean degree, omnivore -> vegan): nutritional yeast
+  (0 -> 48), tamari (0 -> 42), plant and almond milk, oat, chia seed, date, red lentil, gram flour; also ice, vodka and
+  gin (cocktails count as vegan). Vegetarian: paneer (0 -> 62), gram flour, cauliflower, green pea, chaat masala,
+  asafetida. These are NOT meat replacements: they barely occur in omnivore recipes, and the list mixes drinks, vegan
+  products and Indian cooking (cuisine mix). A real meat-replacement analysis is still open (see Open questions).
 - **Meat companions**: plant ingredients that lose 60-80% of their links without meat: lemongrass, kaffir lime leaf,
   galangal, candlenut, shallot (Southeast Asian curry pastes), red and white wine, sake, rice wine, kecap manis, miso,
   saffron, potato starch.
@@ -406,8 +408,11 @@ the pescatarian ones; country shares depend on their websites.
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)
 - Jonas's parts, to discuss:
-  - Meat companions (diets) partly reflect which cuisines cook with meat. Worth a within-country comparison, or is
-    the caveat enough?
+  - Meat companions (diets) partly reflect which cuisines cook with meat (vegan recipes have half as many Southeast
+    Asian ones). Plan: redo with country-matched vegan and omnivore samples (same number per country).
+  - Meat replacements: the "risers" table is not about replacement. Plan: for each meat, its neighbours in the
+    omnivore backbone vs each plant ingredient's neighbours in the vegan backbone (Jaccard); do they find tofu,
+    tempeh, seitan, lentils, chickpeas, jackfruit? Use the country-matched samples. Related to Lucien's substitutes.
   - Cocktails count as vegan and baking dominates vegetarian recipes. Filter drinks (and baking) out, or report it as
     a finding about the data?
   - Japan supplies 15% of all recipes and a third of the pescatarian ones. A general caveat for the whole report?
