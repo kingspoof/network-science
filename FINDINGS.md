@@ -634,7 +634,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
   Still open: who checks `label_sample.csv` by hand, and Lucien states the LLM labelling in `dataset.tex` and
   `declarationofai.tex`.
-- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** *Update (Jonas, 2026-12-16): the error rate in the report comes from a hand check of the random samples (`results/label_sample.csv`); the 9 errors of the targeted search are not stated, and the targeted search goes in the code cleanup.* Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
+- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** *Update (Jonas, 2026-12-16): the error rate goes in the data section and comes from a hand check of the random samples (`results/label_sample.csv`); who checks is open (not Jonas). The 9 errors of the targeted search are not stated, and the targeted search goes in the code cleanup.* Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
   labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
   (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,
   `meat_companions`, `meat_replacements` and `breakdown` and check `communities` (about an hour of compute; the numbers in

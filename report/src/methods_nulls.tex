@@ -7,9 +7,9 @@
 The global measures are compared with two null models, one keeping the degrees and one keeping the recipes; removals are compared with random removals of equal degrees.
 
 \begin{itemize}
-  \item Configuration model: degree-preserving link swaps (3 seeds; attack curves 1 seed; course L02, L04). % src: library.configuration_model; global_structure
+  \item Configuration model: degree-preserving link swaps (course L02, L04); 3 seeds for the global measures, 1 seed for attack curves and sensitivity checks. % src: library.configuration_model; global_structure sections 2--4; backbone_checks
   \item Shuffled recipes: ingredients are shuffled across recipes, keeping every recipe's size and every ingredient's number of recipes (5 seeds). % src: library.shuffled_cooccurrences; backbone_checks section 1
-  \item The shuffled backbone has as many links as the real one: the pairs with the strongest evidence. % src: backbone_checks section 1; Cooccurrence.top_links
-  \item This comparison uses the restricted backbone, on both sides: only pairs with an expected count of at least 1 (62,083 of the 84,102 significant pairs, 4,431 ingredients); each network is compared with its own configuration model. % src: backbone_checks section 1
-  \item Group removals (an allergen, meat, all animal products) are compared with removing as many random ingredients from the same degree deciles (20 draws). % src: breakdown section 3
+  \item The shuffled backbone has as many links as the real one: the pairs with the strongest evidence. % src: backbone_checks section 1; library/cooccurrence.py (top_links)
+  \item This comparison uses the restricted backbone, on both sides: only pairs with an expected count of at least 1 (62,083 of the 84,102 significant pairs, 4,431 ingredients; with the recipe-length correction 58,240 and 4,372); each network is compared with its own configuration model. % src: backbone_checks sections 1 and 2
+  \item Group removals (an allergen, meat, all animal products) are compared with removing as many random ingredients from the same degree bin (9 bins by degree quantiles, 20 draws). % src: breakdown section 3
 \end{itemize}
