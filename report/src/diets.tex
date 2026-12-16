@@ -3,25 +3,22 @@
 \subsection{Diets}
 \label{sec:diets}
 
-We test whether diet organises the network.
-It hardly does.
-Without meat the backbone is about as clustered and robust, and mainly the dishes change.
+Comparing vegan, vegetarian, pescatarian and omnivore recipes, we find almost the same network structure, and mainly the dishes differ.
 
 The communities of the backbone barely match diet. % src: communities section 8 (Roger), cell 48
-Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with the ingredients' region of origin. % src: communities cell 48 (consensus: 0.092 / 0.359)
-Diet is a label of each ingredient in the data, while the region of origin comes from the recipes themselves. % src: communities section 5 (Roger)
-An ingredient's origin is the region whose recipes use it most above the average, if they use it at least 1.5 times as often and in at least 20 recipes, which is the case for 4,969 ingredients. % src: communities section 5 (at least 1.5x the average use and in at least 20 of that region's recipes; others left out)
-Both values are well above those of shuffled labels (0.004 and 0.006), so diet matches the communities a little, but far less than origin. % src: communities cell 48 (NMI chance 0.004 diet, 0.006 origin)
+Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with the ingredients' region of origin and below 0.01 for both when the labels are randomly reassigned among the ingredients. % src: communities cell 48 (consensus 0.092 / 0.359; chance 0.004 / 0.006)
+An ingredient's origin is the region whose recipes use it most above the average, if they use it at least 1.5 times as often and in at least 20 recipes, which is the case for 4,969 ingredients. % src: communities section 5 (Roger)
+Origin comes from the same recipes that build the network, so its higher value is partly expected, while diet is an independent label of each ingredient.
 
 A backbone built from more recipes has more links, so we compare diets at equal size. % src: diets section 1 (markdown)
 For each diet we build a backbone from 100,000 random recipes (3 seeds), with vegetarian excluding vegan. % src: diets section 1
 All four are about as clustered as a backbone of 100,000 random recipes of any diet (0.43 to 0.46 against 0.43), with a similar average distance and breakdown (Table~\ref{tab:diets}). % src: diets section 1
+Only their assortativity differs noticeably, most for pescatarian recipes. % not interpreted: see 4.1, shuffled recipes give opposite answers on disassortativity % src: diets section 1 (gaps: pescatarian -0.09, omnivore -0.05, vegan -0.01, vegetarian 0.00, all -0.06)
 
 What changes with diet are the dishes (Figure~\ref{fig:diets_dishes}). % src: diets section 2
 We assign each recipe to the community that holds most of its ingredients. % src: library.dish_types; consensus communities (Roger)
 Vegetarian recipes are mostly sweet (65\%), omnivore recipes mostly savoury Western (61\%), and pescatarian recipes are often East Asian (36\%). % src: diets section 2
-The vegan backbone also has well-connected ingredients that the omnivore backbone hardly contains. % src: diets section 4
-Nutritional yeast, tamari, plant milk, gram flour and red lentil have 30 to 48 links in the vegan backbone but almost none in the omnivore one. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)
+Some ingredients are well connected only in the vegan backbone. Nutritional yeast, tamari, plant milk, gram flour and red lentil have 30 to 48 links there and at most 2 in the omnivore backbone. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)
 Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
 
 \begin{table}[t]

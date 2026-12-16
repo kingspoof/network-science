@@ -13,18 +13,17 @@ If ingredients were placed in recipes independently, ingredients $i$ and $j$ wou
 A link is kept if the observed number is significantly larger under a Poisson test, at level 0.01 with a Bonferroni correction over all $N(N-1)/2$ ingredient pairs. % src: library/cooccurrence.py (significant_links); CLAUDE.md
 This differs from \citet{tumminello2011validated}, who use a hypergeometric test.
 The largest connected component of the kept links has 6,516 ingredients and 84,089 links. % src: global_structure, Networks
-We call it the backbone, and every result refers to it unless another network is named.
-Weights enter only the test, and all measures use the unweighted network.
+We call this unweighted network the backbone, and every result refers to it unless another network is named.
 
 Clustering is the average local clustering coefficient, in which ingredients with one link count as 0. % src: FINDINGS open questions, decided 2026-12-16
-Hub roles follow \citet{guimera2005functional}, on the consensus communities of Section 3.4. % TODO: \ref to Roger's methods once labelled. src: breakdown section 2b (22 consensus communities)
+Hub roles follow \citet{guimera2005functional}, on the consensus communities of Section~\ref{sec:methods_communities}. % TODO: \ref to Roger's methods once labelled. src: breakdown section 2b (22 consensus communities)
 An ingredient is a hub if its degree within its community is at least 2.5 standard deviations above the community mean. % src: breakdown section 2b (z >= 2.5)
 Its participation coefficient $P_i = 1 - \sum_s (k_{is}/k_i)^2$, where $k_{is}$ counts its links into community $s$, is 0 when all links stay in its own community.
 Hubs with $P_i \le 0.30$ are provincial and hubs with $0.30 < P_i \le 0.75$ connectors. % src: breakdown section 2b (roles_of)
 In a targeted attack we repeatedly remove the ingredient of highest current degree, and in random failure we remove ingredients at random (mean of 10 runs). % src: global_structure section 3; course L07 (random failure, targeted attack)
 The breakdown is the share removed when the largest component falls below half of the remaining ingredients. % src: library/robustness.py (breakdown_point)
 We use this point instead of the critical threshold $f_c$, at which the giant component disappears, because in a finite network the largest component shrinks gradually rather than at one exact point.
-Our breakdown therefore lies somewhat before the point where the largest component vanishes. % src: course L07 (critical threshold); in Figure 2a the backbone falls below half at 0.15 and reaches about 0 near 0.19
+Because it uses half of what is left, it comes somewhat before the point where the largest component vanishes, at 0.15 against about 0.19 for the backbone. % src: course L07 (critical threshold); in Figure 2a the backbone falls below half at 0.15 and reaches about 0 near 0.19
 
 To check that the results do not depend on details of the test, we repeat the main comparisons with two variants (Section~\ref{sec:structure}). % src: global_structure section 4
 The first uses a stricter level of $10^{-6}$.
