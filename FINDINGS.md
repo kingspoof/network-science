@@ -406,6 +406,29 @@ against omnivore. Country drives both meat use and how ingredients are combined,
 countries: Mantel-Haenszel odds ratio (OR) over country x recipe length strata (95% CI, BH over all tests), per-country
 ORs, and label shuffles within countries as null.
 
+**Report plan for this section (Jonas, decided 2026-12-16).** Most of the methods below are statistics, not network
+science. In the final report both analyses are told as **a test of network methods on a practical question**. Pure
+statistical methods are reported only where a network claim needs them as evidence; everything else stays in this file
+and the notebooks.
+- **Report (network science):**
+  - Companions: degree in a backbone mixes how often an ingredient is used with whom it is combined. The first
+    version's degree ratio was 52% usage and only 13% changed pairings (`meat_companions` §1.5). An ingredient keeps its
+    pairings without meat (§1.4, one backbone per group). Dish types come from the communities.
+  - Replacements: "same neighbours in the network" (structural equivalence: context vectors and reciprocal rank,
+    `meat_replacements` §1, §4.3) finds dish partners, not replacements; candidate popularity beats it against what
+    cooks reported. Exceptions: tofu, and the reciprocal rank's modest signal beyond popularity.
+- **Only as supporting evidence** (one sentence each, details here): Mantel-Haenszel odds ratios within countries (the
+  evidence that the corrected companions hold, red wine 27 of 29 countries), the Recipe1MSubs test and its bootstrap
+  intervals (the external check of the network method).
+- **Not in the report unless needed** (at most one sentence under limitations): paired control (E, §2), minimal pairs
+  (A, §3), nutrition similarity (§6), the independent dish classifier and its kappa (§3.1 of `meat_companions`), the
+  drink-like and threshold checks. Tofu is recovered by the context vectors too (0.90), so dropping E loses no claim.
+- **Code cleanup at the end, not now:** once the report text is final, notebook sections and library code that no
+  report claim uses can be removed (candidates: `meat_replacements` §2, §3, §6; `library/nutrition.py` together with
+  the USDA download in `download_data.py` and `inflect` in `requirements.txt`; unused parts of
+  `library/replacements.py`). Before removing anything: check that no other notebook imports it, and update the
+  numbers here. Until then everything stays, because the numbers in this file come from it.
+
 **Companions**
 - **The braising kit goes with meat**: red wine OR 5.0 (4.6-5.4), cognac 4.9, port 4.9, brandy 4.7, dark beer 4.7,
   bouquet garni 5.2, juniper berry 3.9, prune 3.4. **Red wine is confirmed in 27 of the 29 countries where it can be
