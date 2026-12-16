@@ -243,8 +243,8 @@ USDA_MANUAL.update({
     'greek yogurt': ('Yogurt, Greek, plain, whole milk',
         'whole milk like the other yogurts'),
 })
-# Post-review pass, AFTER the evaluation (code review of 2026-12-16): rule matches whose name is not the head of the USDA
-# description keep one food, chosen by fewest extra words, which picked odd varieties. Only the nutrient vectors change,
+# Post-review pass, AFTER the evaluation (code review of 2026-12-16): rule matches whose name is not in the first part of
+# the best-ranked USDA description keep that one food, chosen by fewest extra words, which picked odd varieties. Only the nutrient vectors change,
 # not which names are scored. ("roast beef" keeps the deli entry: as an ingredient it is mostly the sliced roast.)
 USDA_MANUAL.update({
     'zucchini': ('Squash, summer, zucchini, includes skin, raw', 'post-review: the rules took baby zucchini'),
@@ -298,8 +298,11 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
     inside the first part of it, the preferred state (cooked for legumes and grains, raw otherwise) and no variant word
     (canned, imitation, ...). All foods that are equal on these (varieties such as white, morel and shiitake mushroom)
     are used together: protein, fat, energy and the two energy shares are their medians; fdc_id and description name the
-    one with the fewest extra words and the shortest description. If the name is not in the first part of any
-    description, only that one food is used. Manual entries are a single food. Excluded categories never match."""
+    one with the fewest extra words and the shortest description. If the name is not in the first part of the best-ranked
+    description (category fit ranks before the head checks), only that one food is used.
+    Known limits (not corrected, see FINDINGS): the state check only asks whether "raw" / "cooked" occurs, so cooked
+    entries that also say "raw" (or meats where no entry says "raw") enter the median; and the pool can hold related
+    foods, not only varieties (onion with spring onion, butter with ghee, salami with turkey salami). Manual entries are a single food. Excluded categories never match."""
     manual = USDA_MANUAL if manual is None else manual
     groups = groups or {}
     pool = usda[~usda["category"].isin(EXCLUDED_CATEGORIES) & ~usda["description"].str.contains(_BRAND)].reset_index(drop=True)

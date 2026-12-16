@@ -448,9 +448,10 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   are substitutes reported in Recipe1MSubs, against 12 for the five most popular candidates (notebook section 4.3).
   Tofu and stocks are the only clear recoveries.
   The advantage holds on the 282 comments of section 6 (candidates with a nutrition score): +0.17 [0.06, 0.30] over
-  popularity with the deciles of all 465 candidates (rules-only matching: +0.17 [0.05, 0.29]). Recomputing the deciles
-  on the scored candidates only (about 29 per decile) gives +0.01, but there popularity alone scores 0.65 (0.51 rules
-  only) while the reciprocal rank stays at 0.65 (0.64): the coarse deciles do not remove popularity.
+  popularity with the deciles of all 465 candidates (rules-only matching: +0.17 [0.05, 0.29]). Deciles recomputed on
+  the scored candidates only (about 29 per decile) give +0.13 [0.06, 0.20] with the rules-only matching, but +0.01
+  with the manual matching. There popularity alone scores 0.65 (rules only 0.51), while the reciprocal rank stays at
+  0.65 (0.64): it is the baseline that moves, not the reciprocal rank.
 - **Few confident replacements.** Context vectors pass the null-calibrated filter for 30 (meat, candidate) cells in 17 of
   86 meats (chicken breast -> tofu; chicken breast fillet and beef steak -> silken tofu). The paired control returns what
   meat-free cooking uses in general (olive oil, zucchini, eggplant, egg) for every meat. The two methods barely agree
@@ -477,13 +478,15 @@ before the run; four matching corrections and the second popularity-matched meas
   top-five foods are a reported substitute (tofu each time; popularity: 9). Names that map to the same USDA food
   (mozzarella / mozzarella cheese / pizza cheese) are counted as one food; counted by name it is 1 of 45.
 - **Legume substitutes (tofu, beans; 78 comments, 25 pairs):** nutrition 0.89 [0.78, 0.95], paired control 0.88
-  [0.73, 0.95], context vectors 0.78, popularity 0.74; against equally popular candidates (deciles of all 465)
+  [0.73, 0.95], reciprocal rank 0.80 [0.62, 0.87], C gain 0.78, popularity 0.74; against equally popular candidates (deciles of all 465)
   nutrition 0.89, paired control 0.86, popularity 0.26. A nutrient table finds them about as well as the network.
   This split was added after the fact, with no paired test, and the intervals overlap.
 - Caveats: 69 of 86 meats and 290 of 465 candidates have a score. 61 and 135 of them were matched by hand
   (AI-assisted), and no person has checked the matching yet. The USDA categories "Spices and Herbs" and "Fats and
   Oils" get no score (oils, lard, margarine); butter, cream, sugars and sauces are scored, because USDA files them
-  elsewhere.
+  elsewhere. Known limits of the rules, not corrected (second review): cooked entries can enter a "raw" median (apple;
+  pork sausage, a reference meat), and a median can pool related foods (onion with spring onion, butter with ghee,
+  salami with turkey salami). The conclusion is the same with the rules alone and with the manual matching.
 
 Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions; without drink-like
 recipes 20/20; length bins 17-20 of 20; the pairing change is stable across thresholds.
