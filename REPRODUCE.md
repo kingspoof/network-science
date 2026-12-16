@@ -58,6 +58,6 @@ notebook cell named.
 |---|---|
 | NMI with diet 0.09 vs origin region 0.36 (consensus partition) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
 | **Table 2**: diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, assortativity, path length, breakdown, each with its configuration model | [`diets.ipynb`](analysis/diets.ipynb) §1 (structure table); typed into [`report/src/diets.tex`](report/src/diets.tex) by hand |
-| Dish types per diet; Japan a third of the pescatarian recipes | [`diets.ipynb`](analysis/diets.ipynb) §2 |
+| Dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2 |
 | Ingredients nearly absent from the omnivore backbone, hubs in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |
 | **Figure 3**: dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2, figure cell → [`report/figures/diets_dishes.pdf`](report/figures/diets_dishes.pdf) |
