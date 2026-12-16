@@ -31,6 +31,7 @@ Hosted in the Hugging Face bucket [thasprinkly/recipies](https://huggingface.co/
 | `recipes.pkl` | Recipe metadata: domain, country, region, language |
 | `ingredients.pkl` | Recipe → ingredient mapping |
 | `ingredient_info.pkl` | Diet, food group, allergens per ingredient |
+| `ingredient_embeddings.pkl` | Embedding per ingredient (columns `name`, `embedding`), made by `preprocessing/embedding.ipynb` with a local EmbeddingGemma model |
 | `recipes.db` | Raw scraped SQLite database (only with `--all`) |
 | `usda/` | External: USDA FoodData Central, SR Legacy (April 2018, CSV zip; US government data, public domain), downloaded from fdc.nal.usda.gov and checked by SHA-256; protein, fat and energy per 100 g for the meat replacements. Read from the zip, not extracted |
 | `recipe1msubs/` | External: Recipe1MSubs ingredient substitution pairs from user comments (Fatemi et al. 2023, CC BY-NC 4.0), downloaded from Meta's server and checked by SHA-256; ground truth for the meat replacements |
