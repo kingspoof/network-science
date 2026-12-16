@@ -428,6 +428,18 @@ and the notebooks.
   the USDA download in `download_data.py` and `inflect` in `requirements.txt`; unused parts of
   `library/replacements.py`). Before removing anything: check that no other notebook imports it, and update the
   numbers here. Until then everything stays, because the numbers in this file come from it.
+- **Text cleanup at the end, in the same pass** (only Jonas's notebooks; others decide for theirs): the notebooks
+  hold about 9,700 words of explanation, much of it repeated in the notebook's findings table, in this file and later
+  in the report. The interpretation belongs in the report; the notebooks are its evidence. (The tutors' solution
+  notebooks explain a lot because they *are* the report there; we have a separate report, so their style shows how
+  to write the interpretation, not where to put it.) Planned:
+  - per section only the question, the method in one or two sentences, the null model and a one-line verdict;
+  - text of removed sections goes with their code; the history of earlier versions shrinks to one sentence where it
+    is the lesson (the degree ratio, `meat_companions` §1.5);
+  - the findings table at the end of a notebook keeps only the claims the report uses, with their numbers; long
+    caveats stay here only;
+  - finally one check that every number in the report appears in a notebook output.
+  Order: report text final, then code cleanup, then text cleanup. Markdown changes need no re-run; removed code does.
 
 **Companions**
 - **The braising kit goes with meat**: red wine OR 5.0 (4.6-5.4), cognac 4.9, port 4.9, brandy 4.7, dark beer 4.7,
