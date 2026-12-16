@@ -32,6 +32,7 @@ Hosted in the Hugging Face bucket [thasprinkly/recipies](https://huggingface.co/
 | `ingredients.pkl` | Recipe → ingredient mapping |
 | `ingredient_info.pkl` | Diet, food group, allergens per ingredient |
 | `recipes.db` | Raw scraped SQLite database (only with `--all`) |
+| `usda/` | External: USDA FoodData Central, SR Legacy (April 2018, CSV zip; US government data, public domain), downloaded from fdc.nal.usda.gov and checked by SHA-256; protein, fat and energy per 100 g for the meat replacements. Read from the zip, not extracted |
 | `recipe1msubs/` | External: Recipe1MSubs ingredient substitution pairs from user comments (Fatemi et al. 2023, CC BY-NC 4.0), downloaded from Meta's server and checked by SHA-256; ground truth for the meat replacements |
 
 Load them from a notebook in `analysis/` or `preprocessing/` with the loaders in `library/`:
@@ -72,6 +73,11 @@ uploads them to the bucket; everyone else just reruns `python download_data.py`.
   - `substitutes.py`: `recipe1msubs_pairs` (Recipe1MSubs pairs mapped onto our ingredient names, with how each name
     was matched, its diet, food group and meat family); manual corrections in `MANUAL_MATCHES`, words that are
     never dropped when matching in `CLASS_WORDS` and `GENERIC_HEADS`
+  - `nutrition.py`: USDA FoodData Central (SR Legacy) per 100 g for our ingredients: `load_usda`, `match_usda` (maps our
+    names onto USDA foods by fixed rules, the food group of the ingredient picks between foods with the same words,
+    varieties that the rules cannot tell apart are combined by their median, plural words are made singular with `inflect`, plus
+    manual corrections in `USDA_MANUAL`; every row says how it matched and whether it is scored) and `nutrition_similarity`
+    (meats x candidates, minus the distance in protein share, fat share and log protein per 100 g).
   - `replacements.py`: meat replacements from context vectors (see `analysis/meat_replacements.ipynb`): `meat_setup`
     (groups, strata and masks per recipe and ingredient), `run_replacements` (PPMI context vectors, gain and reciprocal
     rank over several matched samples, with a recipe bootstrap and a label-shuffled null), `replacement_scores` (one

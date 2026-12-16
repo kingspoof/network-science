@@ -447,6 +447,11 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   onion, lemon juice; beef: carrot, vinegar; lamb: mint, parsley), and over 9 named meats only 8 of 45 top-five slots
   are substitutes reported in Recipe1MSubs, against 12 for the five most popular candidates (notebook section 4.3).
   Tofu and stocks are the only clear recoveries.
+  The advantage holds on the 282 comments of section 6 (candidates with a nutrition score): +0.17 [0.06, 0.30] over
+  popularity with the deciles of all 465 candidates (rules-only matching: +0.17 [0.05, 0.29]). Deciles recomputed on
+  the scored candidates only (about 29 per decile) give +0.13 [0.06, 0.20] with the rules-only matching, but +0.01
+  with the manual matching. There popularity alone scores 0.65 (rules only 0.51), while the reciprocal rank stays at
+  0.65 (0.64): it is the baseline that moves, not the reciprocal rank.
 - **Few confident replacements.** Context vectors pass the null-calibrated filter for 30 (meat, candidate) cells in 17 of
   86 meats (chicken breast -> tofu; chicken breast fillet and beef steak -> silken tofu). The paired control returns what
   meat-free cooking uses in general (olive oil, zucchini, eggplant, egg) for every meat. The two methods barely agree
@@ -458,6 +463,30 @@ intervals are bootstrapped over unique (original, substitute) pairs.
 - Caveats: Recipe1MSubs is mostly US home cooking, our recipes are not (Japan supplies the most). 417 comments cannot
   be scored because the substitute is too rare in our data ("vegetarian ground meat", 46 comments, and tempeh). Many
   comments are fat or seasoning swaps, not protein replacements.
+
+**Nutrition as an outside comparison (`meat_replacements.ipynb` section 6).** Candidates ranked by how close they are to
+the meat in protein share, fat share and protein per 100 g (USDA), with no recipes and no protein cut-off. All methods
+are compared on the 282 comments (178 unique pairs) that every one of them can score. The main comparison was fixed
+before the run; four matching corrections and the second popularity-matched measure came from a code review after it.
+- **Nutrition similarity does not beat popularity:** 0.58 [0.49, 0.67] against 0.73 [0.70, 0.77], difference
+  -0.16 [-0.24, -0.07]. Without the four post-review corrections the same (-0.16); without any manual matching
+  correction -0.13 [-0.21, -0.05] (267 comments).
+- **No method beats popularity here:** reciprocal rank ties it (+0.01 [-0.04, 0.05]), context-vector gain -0.19, paired
+  control -0.20. Against equally popular candidates (deciles of all 465) the reciprocal rank keeps its advantage
+  (+0.17, see above).
+- **Its lists are mostly cheese and egg**, which resemble meat in protein and fat. For nine named meats, 3 of 45
+  top-five foods are a reported substitute (tofu each time; popularity: 9). Names that map to the same USDA food
+  (mozzarella / mozzarella cheese / pizza cheese) are counted as one food; counted by name it is 1 of 45.
+- **Legume substitutes (tofu, beans; 78 comments, 25 pairs):** nutrition 0.89 [0.78, 0.95], paired control 0.88
+  [0.73, 0.95], reciprocal rank 0.80 [0.62, 0.87], C gain 0.78, popularity 0.74; against equally popular candidates (deciles of all 465)
+  nutrition 0.89, paired control 0.86, popularity 0.26. A nutrient table finds them about as well as the network.
+  This split was added after the fact, with no paired test, and the intervals overlap.
+- Caveats: 69 of 86 meats and 290 of 465 candidates have a score. 61 and 135 of them were matched by hand
+  (AI-assisted), and no person has checked the matching yet. The USDA categories "Spices and Herbs" and "Fats and
+  Oils" get no score (oils, lard, margarine); butter, cream, sugars and sauces are scored, because USDA files them
+  elsewhere. Known limits of the rules, not corrected (second review): cooked entries can enter a "raw" median (apple;
+  pork sausage, a reference meat), and a median can pool related foods (onion with spring onion, butter with ghee,
+  salami with turkey salami). The conclusion is the same with the rules alone and with the manual matching.
 
 Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions; without drink-like
 recipes 20/20; length bins 17-20 of 20; the pairing change is stable across thresholds.
@@ -518,6 +547,9 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   `library.recipe1msubs_pairs(info)` maps its names onto ours and records how each name was matched (exact, synonym,
   dropped words, manual correction in `library.substitutes.MANUAL_MATCHES`); 771 of its swaps replace a meat by a
   vegan or vegetarian ingredient. It is external ground truth for anything about substitutes, not only meat.
+- **New data source (Jonas): USDA FoodData Central, SR Legacy** (public domain), protein, fat and energy per 100 g.
+  `python download_data.py` fetches it into `data.nosynch/usda/` (SHA-256 checked), and `library.match_usda` maps our
+  ingredient names onto it. **Run `pip install -r requirements.txt` again:** the matching needs `inflect`.
 - Jonas's parts, to discuss:
   - Done (Jonas): meat companions (`meat_companions.ipynb`), now with Mantel-Haenszel odds ratios within country x recipe length
     instead of backbone degrees, and meat replacements (`meat_replacements.ipynb`), tested against Recipe1MSubs (see
@@ -525,8 +557,12 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   - Done (Jonas): the bipartite null with a fair restriction (expected count >= 1) changes one claim: recipe cliques
     and popularity explain about half of the backbone's extra clustering and its early breakdown, not its
     disassortativity (see Backbone checks). The full-network clustering check (0.81 shuffled) is unaffected.
-  - (owner: Jonas, decision: team) Report methods: our backbone is a "statistically validated network" (Tumminello et al. 2011, PLoS ONE), with a
-    Poisson instead of a hypergeometric test. Cite it?
+  - Decided (2026-12-16): cite Tumminello et al. 2011 for the backbone (`\citep{tumminello2011validated}`, entry in
+    `report/thesis.bib`). Our backbone is their "statistically validated network" with a Poisson approximation instead
+    of the hypergeometric test (slightly stricter for very popular ingredients). Sentence for the methods: "We keep a
+    link only if two ingredients share significantly more recipes than expected from their popularity, i.e. a
+    statistically validated network \citep{tumminello2011validated}, using a Poisson approximation to the
+    hypergeometric test with Bonferroni correction at level 0.01."
   - (owner: open, decision: team) Japan supplies 15% of all recipes and a third of the pescatarian ones. A general
     caveat for the whole report?
   - Done (Jonas): sensitivity check without Japanese recipes (`backbone_checks.ipynb` section 4). The global results
@@ -558,6 +594,17 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   the report change slightly); (b) leave the labels and report the error rate in the report. Not an option: correcting
   only in `recipe_diets()`, because notebooks that read `diet` directly would then disagree. To be decided before the
   report numbers are final. The team decides first; if it chooses (a), Jonas implements.
+- **(Owner: open, decision: team) Remove duplicate recipes?** Preprocessing removes repeated ingredients within a
+  recipe, but not repeated recipes. Of the recipes with at least 8 ingredients, 12,287 (2.0%) have exactly the same
+  ingredient set as an earlier one; with at least 12 ingredients, 2,842 (1.1%). 87% and 96% of these repeats are within
+  one website, so they are probably reposts. Caveats: only ingredient sets were compared, not titles or text, in a
+  one-off check that is not in a notebook. The effect on our results is untested. Options: (a) remove them in
+  preprocessing and re-run everything; (b) first test whether one or two key results change; (c) name it as a
+  limitation. Suggestion: (b).
+- **(Owner: open, decision: team) Record which data version the report uses.** `download_data.py` checks the external
+  files against fixed SHA-256 sums, but not our own files from the Hugging Face bucket. It downloads whatever is there
+  and notes the version only on your own machine (`data.nosynch/.manifest.json`, not in git). So the repo does not say
+  which data our numbers come from. Suggestion: commit the SHA-256 sums of the final data files.
 - **(Owner: Jonas proposed it, each person fills in their own notebooks; decision: team) Report: link claims to code.** Suggestion:
   1. Every report figure is saved by its notebook directly into `report/figures/` (named after the notebook, no
      manual exports).
