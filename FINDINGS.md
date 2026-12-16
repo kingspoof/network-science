@@ -61,8 +61,11 @@ the test means nothing), and each network is compared with its own configuration
 
 - **Recipe cliques and popularity explain about half of the backbone's clustering beyond degrees** (shuffled 1.7x
   its configuration model, real 2.8x). The other half comes from which ingredients are combined.
-- **The disassortativity comes from how ingredients are combined.** Shuffled recipes are exactly as disassortative as
-  their degrees predict (-0.25 vs -0.25); the real backbone far more (-0.37 vs -0.19).
+- ~~The disassortativity comes from how ingredients are combined.~~ **Not robust (check 2026-12-16, backbone_checks
+  section 2, length-corrected comparison).** With the recipe-length correction (factor 1.07) on both sides, shuffled
+  recipes are far more disassortative than their degrees predict (-0.50 vs -0.09), more than the real backbone (-0.37
+  vs -0.17). Shuffled top links are noise, so they depend on how the expected count is computed. Clustering holds and
+  gets stronger: shuffled 0.11-0.12, 1.4-1.6x its configuration model, real 0.59, 3.1x.
 - **Early breakdown is not evidence of structure.** Shuffled recipes break down even earlier (0.02 vs 0.04), also
   relative to their own configuration model. Popular hubs with rare ingredients hanging on them are fragile whatever
   the combinations. The breakdown point also depends on the periphery (0.15 for the full backbone, 0.04 with
@@ -127,7 +130,8 @@ checks), so the fragility itself comes from popularity; the question here is how
   bay leaf, coriander, water, carrot, cumin; most cross-cuisine among well-connected ingredients: white vinegar,
   water, coriander, cumin, avocado, yogurt, carrot, lime juice, shrimp (65-76% of their links).
 - **Participation coefficient (Guimerà-Amaral roles).** The backbone is far more modular than its degrees imply:
-  median participation 0.14 (configuration model 0.67, 3 seeds). 127 connector hubs (garlic, onion, scallion, ginger,
+  median participation 0.14 (configuration model 0.67, 3 seeds; *review 2026-12-16: this null is circular, it applies the
+  real communities to the rewired links; use Roger's modularity 0.52 vs 0.14 instead*). 127 connector hubs (garlic, onion, scallion, ginger,
   soy sauce, pepper) and 79 provincial hubs that stay in their cuisine (olive oil, sesame oil, powdered sugar,
   parsley, thyme); the configuration model has almost only kinless hubs. At equal degree, bridges matter less:
   removing the more bridging ingredient of each equally connected pair leaves more of the backbone in one piece
@@ -136,6 +140,10 @@ checks), so the fragility itself comes from popularity; the question here is how
   connected, the same as degree-matched random removal, even milk (883 ingredients, 52% of recipes, 18% of links) and
   gluten (966, 57% of recipes). Without all animal products (2,221 ingredients, 41% of links) 96.5% stays connected
   and every community survives: 54-88% of each community's ingredients are vegan.
+  Spread of the 20 random draws (added 2026-12-16 for the report figure; in the report, section 4.5): no
+  group breaks the backbone more than random removal. Six leave it slightly more connected than all 20 draws: meat,
+  meat and seafood, all animal products (nested, so one result), gluten, tree nut and crustacean; margins below one
+  percentage point (all animal products 96.5% vs at most 96.1%). Milk lies inside the random range (17 of 20 draws higher).
 
 Caveats: static removal (no rewiring or substitution); degree-matched baseline by degree deciles.
 
@@ -626,7 +634,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
   Still open: who checks `label_sample.csv` by hand, and Lucien states the LLM labelling in `dataset.tex` and
   `declarationofai.tex`.
-- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
+- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** *Update (Jonas, 2026-12-16): the error rate goes in the data section and comes from a hand check of the random samples (`results/label_sample.csv`); who checks is open (not Jonas). The 9 errors of the targeted search are not stated, and the targeted search goes in the code cleanup.* Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
   labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
   (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,
   `meat_companions`, `meat_replacements` and `breakdown` and check `communities` (about an hour of compute; the numbers in
@@ -658,3 +666,9 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
 
   (Owner: team, decision: team, still open) Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
   number. Agree before anyone writes, so all three parts follow the same scheme.
+- **Report: NMI overlap (owner: Jonas and Roger, decision: both).** Section 4.6 (Diets) reports the NMI of the consensus
+  communities with ingredient diet (0.09) and origin region (0.36). If Roger's 4.3 reports it too, keep it in one place
+  and point to it from the other.
+- **TODO for the final review: section titles (decision: team).** Jonas renamed 4.5 to "Shared hubs and robustness" and
+  4.6 to "Diets" (also in `report/OUTLINE.md`). Check all titles together at the end: no colons ("Regional:
+  communities" reads oddly as a printed title) and one capitalisation rule (sentence case; `dataset.tex` mixes cases).

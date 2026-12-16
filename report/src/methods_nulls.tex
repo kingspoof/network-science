@@ -1,0 +1,22 @@
+% Owner: Jonas. Status: prose draft (2026-12-16), drafted with Claude; review of 2026-12-16 applied.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
+\subsection{Null models}
+\label{sec:methods_nulls}
+
+% Methods state what was done; reasons and interpretation go to the results (decided 2026-12-16).
+We compare the global measures with two null models.
+
+\paragraph{Configuration model.} % src: course L02, L04
+The configuration model keeps every ingredient's degree and rewires the links by degree-preserving swaps, with five swap attempts per link. % src: library/randomisation.py (configuration_model, rounds=5)
+We average 3 seeds for the global measures and use 1 seed for the attack curves, the breakdown and the two test variants. % src: global_structure sections 2--4
+
+\paragraph{Shuffled recipes.}
+Shuffled recipes keep every recipe's size and every ingredient's number of recipes but assign ingredients to recipes at random (5 seeds). % src: library.shuffled_cooccurrences; backbone_checks section 1
+Shuffled recipes yield far fewer significant pairs than real ones, about 715 per shuffle against 84,102, and 11--13 with the recipe-length correction (2 shuffles). % src: backbone_checks section 2 (715 = mean of 5 shuffles; corrected 13 and 11)
+From each set of shuffled recipes we therefore take the pairs with the smallest p-values, as many as the real side has. % src: library/cooccurrence.py (top_links)
+Among rare ingredients a few chance meetings already give a small p-value, so both sides keep only the pairs with an expected count of at least 1. % src: backbone_checks section 1 (markdown before the fair comparison: the unrestricted shuffled backbone spans all 8,612 ingredients)
+This restricted backbone keeps 62,083 of the 84,102 significant pairs and 4,431 ingredients, or 58,240 pairs and 4,372 ingredients with the recipe-length correction. % src: backbone_checks sections 1 and 2
+Each network is compared with its own configuration model.
+
+\paragraph{Group removals.}
+Removing a group of ingredients, such as an allergen or all animal products, is compared with removing as many random ingredients from the same degree decile (9 distinct bins, 20 draws). % src: breakdown section 3 (pd.qcut with duplicates dropped; bins printed there)

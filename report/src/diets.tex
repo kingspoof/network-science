@@ -1,0 +1,51 @@
+% Owner: Jonas (uses Roger's NMI with diet and his communities for the dish types; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude; review of 2026-12-16 applied.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
+\subsection{Diets}
+\label{sec:diets}
+
+Comparing vegan, vegetarian, pescatarian and omnivore recipes, we find almost the same network structure, and mainly the dishes differ.
+
+The communities of the backbone barely match diet. % src: communities section 8 (Roger), cell 48
+Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with the ingredients' region of origin and below 0.01 for both when the labels are randomly reassigned among the ingredients. % src: communities cell 48 (consensus 0.092 / 0.359; chance 0.004 / 0.006)
+An ingredient's origin is the region whose recipes use it most above the average, if they use it at least 1.5 times as often and in at least 20 recipes, which is the case for 4,969 ingredients. % src: communities section 5 (Roger)
+Origin comes from the same recipes that build the network, so its higher value is partly expected, while diet is an independent label of each ingredient.
+
+A backbone built from more recipes has more links, so we compare diets at equal size. % src: diets section 1 (markdown)
+For each diet we build a backbone from 100,000 random recipes (3 seeds), with vegetarian excluding vegan. % src: diets section 1
+All four are about as clustered as a backbone of 100,000 random recipes of any diet (0.43 to 0.46 against 0.43), with a similar average distance and breakdown (Table~\ref{tab:diets}). % src: diets section 1
+Only their assortativity differs noticeably, most for pescatarian recipes. % not interpreted: see 4.1, shuffled recipes give opposite answers on disassortativity % src: diets section 1 (gaps: pescatarian -0.09, omnivore -0.05, vegan -0.01, vegetarian 0.00, all -0.06)
+
+What changes with diet are the dishes (Figure~\ref{fig:diets_dishes}). % src: diets section 2
+We assign each recipe to the community that holds most of its ingredients. % src: library.dish_types; consensus communities (Roger)
+Vegetarian recipes are mostly sweet (65\%), omnivore recipes mostly savoury Western (61\%), and pescatarian recipes are often East Asian (36\%). % src: diets section 2
+Some ingredients are well connected only in the vegan backbone. Nutritional yeast, tamari, plant milk, gram flour and red lentil have 30 to 48 links there and at most 2 in the omnivore backbone. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)
+Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
+
+\begin{table}[t]
+\caption{Backbones of 100,000 random recipes per diet (mean of 3 seeds) and of their configuration models (config., 1 seed per sample). Breakdown under a targeted attack as defined in Section~\ref{sec:methods_network}.}
+\label{tab:diets}
+\centering
+\begin{tabular}{l rr rr r rr}
+\hline
+ & \multicolumn{2}{c}{clustering} & \multicolumn{2}{c}{assortativity} & average & \multicolumn{2}{c}{breakdown} \\
+recipes & real & config. & real & config. & distance & real & config. \\
+\hline
+vegan & 0.46 & 0.10 & $-0.11$ & $-0.09$ & 3.45 & 0.16 & 0.19 \\
+vegetarian & 0.45 & 0.13 & $-0.13$ & $-0.13$ & 3.49 & 0.16 & 0.18 \\
+pescatarian & 0.43 & 0.11 & $-0.19$ & $-0.10$ & 3.35 & 0.16 & 0.18 \\
+omnivore & 0.43 & 0.09 & $-0.13$ & $-0.09$ & 3.47 & 0.16 & 0.19 \\
+all recipes & 0.43 & 0.10 & $-0.16$ & $-0.10$ & 3.47 & 0.15 & 0.18 \\
+\hline
+\end{tabular}
+\end{table}
+% Table 2 numbers: diets section 1 (cell 4, means over 3 seeds), typed by hand.
+
+% Figure 3: made by diets.ipynb (cell after section 2).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/diets_dishes.pdf}
+  \caption{Share of each diet's recipes by dish type, the community holding most of a recipe's ingredients. Vegetarian excludes vegan; ``other or tie'': the two remaining communities (both about 0\%) and ties.}
+  \label{fig:diets_dishes}
+\end{figure}
+
+% Open: label sec:substitutes belongs to Lucien's section 4.7.
