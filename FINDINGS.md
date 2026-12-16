@@ -666,3 +666,9 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
 
   (Owner: team, decision: team, still open) Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
   number. Agree before anyone writes, so all three parts follow the same scheme.
+- **Report: NMI overlap (owner: Jonas and Roger, decision: both).** Section 4.6 (Diets) reports the NMI of the consensus
+  communities with ingredient diet (0.09) and origin region (0.36). If Roger's 4.3 reports it too, keep it in one place
+  and point to it from the other.
+- **TODO for the final review: section titles (decision: team).** Jonas renamed 4.5 to "Shared hubs and robustness" and
+  4.6 to "Diets" (also in `report/OUTLINE.md`). Check all titles together at the end: no colons ("Regional:
+  communities" reads oddly as a printed title) and one capitalisation rule (sentence case; `dataset.tex` mixes cases).
