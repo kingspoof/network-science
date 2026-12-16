@@ -26,3 +26,7 @@ def load_ingredients() -> pd.DataFrame:
 def load_graph() -> nx.Graph:
     """The full co-occurrence graph built by preprocessing/graph_builder.ipynb."""
     return nx.read_gml(DATA_DIR / "ingredient_graph.gml")
+
+def load_embeddings() -> pd.DataFrame:
+    """The embeddings for each ingredient, as a DataFrame with index=ingredient name and columns=embedding dimensions."""
+    return pd.read_pickle(DATA_DIR / "ingredient_embeddings.pkl")
