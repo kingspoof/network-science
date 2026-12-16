@@ -127,7 +127,8 @@ checks), so the fragility itself comes from popularity; the question here is how
   bay leaf, coriander, water, carrot, cumin; most cross-cuisine among well-connected ingredients: white vinegar,
   water, coriander, cumin, avocado, yogurt, carrot, lime juice, shrimp (65-76% of their links).
 - **Participation coefficient (Guimerà-Amaral roles).** The backbone is far more modular than its degrees imply:
-  median participation 0.14 (configuration model 0.67, 3 seeds). 127 connector hubs (garlic, onion, scallion, ginger,
+  median participation 0.14 (configuration model 0.67, 3 seeds; *review 2026-12-16: this null is circular, it applies the
+  real communities to the rewired links; use Roger's modularity 0.52 vs 0.14 instead*). 127 connector hubs (garlic, onion, scallion, ginger,
   soy sauce, pepper) and 79 provincial hubs that stay in their cuisine (olive oil, sesame oil, powdered sugar,
   parsley, thyme); the configuration model has almost only kinless hubs. At equal degree, bridges matter less:
   removing the more bridging ingredient of each equally connected pair leaves more of the backbone in one piece
@@ -136,7 +137,7 @@ checks), so the fragility itself comes from popularity; the question here is how
   connected, the same as degree-matched random removal, even milk (883 ingredients, 52% of recipes, 18% of links) and
   gluten (966, 57% of recipes). Without all animal products (2,221 ingredients, 41% of links) 96.5% stays connected
   and every community survives: 54-88% of each community's ingredients are vegan.
-  Spread of the 20 random draws (added 2026-12-16 for the report figure; candidate, not yet in the report text): no
+  Spread of the 20 random draws (added 2026-12-16 for the report figure; in the report, section 4.5): no
   group breaks the backbone more than random removal. Six leave it slightly more connected than all 20 draws: meat,
   meat and seafood, all animal products (nested, so one result), gluten, tree nut and crustacean; margins below one
   percentage point (all animal products 96.5% vs at most 96.1%). Milk lies inside the random range (17 of 20 draws higher).

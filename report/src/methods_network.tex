@@ -3,19 +3,17 @@
 \subsection{Network and backbone}
 \label{sec:methods_network}
 
-% Verdict sentence
-We build an ingredient network from the recipes and keep only the links that popularity alone cannot explain.
+% Methods state what was done; reasons and interpretation go to the results (decided 2026-12-16).
+We build an ingredient network from the recipes and keep only the links that are significant given the ingredients' popularity.
 
 \begin{itemize}
   \item Recipes and ingredients form a two-mode network; we project it onto the ingredients, with the number of shared recipes as link weight. % src: course L01; README
-  \item Full network: 8,612 ingredients, 1,748,421 links, mean degree 406, density 0.047. % src: global_structure, Networks; node-level (Lucien)
-  \item Backbone: a link is kept only if two ingredients share significantly more recipes than expected from their popularity, $n_i n_j / R$, where $n_i$ is the number of recipes containing ingredient $i$ and $R$ the number of recipes (Poisson approximation, Bonferroni over all pairs, level 0.01). % src: library.significant_links; CLAUDE.md
-  \item This is a statistically validated network \citep{tumminello2011validated} (also course L12), with a Poisson approximation instead of the hypergeometric test. % src: FINDINGS open questions, decided 2026-12-16
-  \item Backbone: 6,516 ingredients, 84,089 links, mean degree 26; 4.8\% of the pairs pass the test. % src: global_structure, Networks
-  \item Weights are used only for the test; all measures are computed on the unweighted network, restricted to its largest connected component. % src: CLAUDE.md conventions
-  \item Conventions: ``clustering'' always means the average local clustering coefficient; path length is the mean shortest path in the largest component; assortativity is the degree correlation coefficient $r$. % src: FINDINGS open questions, decided 2026-12-16
-  \item Robustness of the definition: a stricter level ($10^{-6}$) and a correction for recipe length (78,785 links) give the same results. % src: global_structure section 4; backbone_checks section 2
-  \item Rare ingredients have expected counts below 1, where the test is meaningless; about 25\% of the ingredients, mostly rare ones, are not in the backbone. % src: global_structure caveats
+  \item Full network: 8,612 ingredients, 1,748,421 links. % src: global_structure, Networks; node-level (Lucien)
+  \item Backbone: a link is kept only if two ingredients share significantly more recipes than expected from their popularity, $n_i n_j / R$, where $n_i$ is the number of recipes containing ingredient $i$ and $R$ the number of recipes, Poisson test, Bonferroni over all $N(N-1)/2$ ingredient pairs, level 0.01; a statistically validated network \citep{tumminello2011validated} (course L12) with a Poisson instead of a hypergeometric test. % src: library.significant_links; CLAUDE.md; citation decided 2026-12-16
+  \item Backbone: 6,516 ingredients and 84,089 links in its largest connected component. % src: global_structure, Networks
+  \item Weights are used only for the test; all measures use the unweighted largest connected component. % src: CLAUDE.md conventions
+  \item Measures: clustering is the average local clustering coefficient, path length the mean shortest path, assortativity the degree correlation coefficient $r$; ingredients with one link count with clustering 0. % src: FINDINGS open questions, decided 2026-12-16
+  \item Sensitivity: a stricter level ($10^{-6}$) an expected count corrected for recipe length (one global factor, 1.07), and no multiple-testing correction (Section~\ref{sec:structure}). % src: global_structure section 4; backbone_checks section 2
 \end{itemize}
 
 % Checked 2026-12-16: 84,102 pairs pass the test; 84,089 of them are links of the largest connected component (6,516 nodes),

@@ -4,19 +4,20 @@
 \label{sec:diets}
 
 % Verdict sentence
-Diet barely organises the network: without meat, cooking has the same structure and only the dishes change.
+Diet barely organises the network: without meat, clustering and robustness stay the same and mainly the dishes change.
 
 \begin{itemize}
-  \item Ingredient communities match diet least of all groupings (NMI 0.08--0.12, against 0.32--0.39 for region). % src: communities (Roger)
-  \item Method in one sentence: a recipe's diet is that of its most permissive ingredient (vegan, vegetarian, pescatarian, omnivore); 16k recipes with an ingredient of unknown origin (broth, bouillon) are left out. % src: library.diet; diets
-  \item Every diet's backbone (100,000 random recipes each, 3 seeds) looks alike: clustering 0.43--0.46 (configuration model 0.09--0.13), path length 3.4--3.5, breakdown under degree attack 0.16 (configuration model 0.18--0.19). % src: diets section 1
-  \item What differs is the dishes: two thirds of the vegetarian-only recipes are baking-type (65\%), 36\% of the pescatarian ones are East Asian (a third of all pescatarian recipes come from Japan), omnivore recipes are mostly savoury Western (61\%). % src: diets section 2, dish types from Roger's communities
-  \item The hubs of vegan cooking that are rare with meat are vegan products (nutritional yeast, degree 0 to 48; tamari 0 to 42), not meat replacements. % src: diets section 4
-  \item Ingredients keep their partners without meat: median change of association strength (log lift) 0.10. % src: meat_companions section 1.4
-  \item Network lesson: comparing an ingredient's backbone degree with and without meat misleads, because degree mixes how often an ingredient is used (52\% of the difference) with whom it is combined (13\%). % src: meat_companions section 1.5
-  \item Supporting evidence (one sentence): within countries the real meat companions are wine, spirits and grill sauces (red wine odds ratio 5.0, in 27 of 29 countries); the Southeast Asian herbs were a country effect (galangal 1.02 within Southeast Asia). % src: meat_companions sections 1.1--1.3
+  \item Ingredient communities match diet least of all groupings: NMI 0.09 for diet against 0.36 for origin region (consensus partition); most ingredients are vegan, so the diet labels are unbalanced. % src: communities (Roger), consensus row
+  \item Method in one sentence: every recipe gets one diet, that of its most permissive ingredient (vegan, vegetarian, pescatarian, omnivore); 16k recipes with an ingredient of unknown origin (broth, bouillon) are left out. % src: library.diet; diets section 0
+  \item Every diet's backbone (100,000 random recipes each, 3 seeds) has the same clustering 0.43--0.46 (configuration model 0.09--0.13), path length 3.35--3.49 and breakdown under degree attack 0.16 (configuration model 0.18--0.19). % src: diets section 1
+  \item Assortativity differs: pescatarian and omnivore backbones are more disassortative than their configuration models ($-0.19$ vs $-0.10$, $-0.13$ vs $-0.09$), vegan and vegetarian hardly ($-0.11$ vs $-0.09$, $-0.13$ vs $-0.13$). The pescatarian samples overlap (100,000 of 114,000 recipes). % src: diets section 1
+  \item What differs is the dishes: two thirds of the vegetarian recipes (with dairy or egg, so partly by definition) are sweet dishes, baking, desserts and drinks (65\%); 36\% of the pescatarian ones are East Asian (a third of all pescatarian recipes come from Japan); omnivore recipes are mostly savoury Western (61\%). % src: diets section 2, dish types from Roger's communities
+  \item The ingredients that gain most backbone links in vegan recipes are ice, plant milk, nutritional yeast, tamari, chia seed, vodka and gin: drinks and vegan products that are rarely used with meat at all (odds ratio with meat 0.02 for nutritional yeast, 0.17 for tamari), not ingredients that take meat's place. % src: diets section 4; meat_companions section 1.1
+  \item Pairings change little without meat on average (median absolute change of log lift 0.10), although 294 of 402 ingredients change detectably, about as many weaker (151) as stronger (143). % src: meat_companions section 1.4
+  \item Network lesson: comparing an ingredient's backbone degree with and without meat misleads: how often it is used explains 52\% of the variance of the degree ratio, its meat partners add 2 points and its changed pairings 13. % src: meat_companions section 1.5
+  \item Supporting evidence (one sentence): within countries the real meat companions are wine, spirits and grill sauces (red wine odds ratio 5.0, confirmed in 27 of 29 countries); the Southeast Asian herbs were mostly a country effect (crude odds ratio about 4, within Southeast Asia 1.0--1.6, galangal 1.02, lemongrass 1.55). % src: meat_companions sections 1.1--1.3
   \item Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
-  \item Caveats: the diet labels are AI-made (9 known wrong, under 1\% of the recipes); Japan supplies a third of the pescatarian recipes; dish type is a proxy. % src: labels; FINDINGS decisions 2026-12-16
+  \item Caveats: the diet labels are AI-made and were not checked by hand; a targeted search found 9 wrong ingredients (1,450 mentions); Japan supplies a third of the pescatarian recipes; dish type is a proxy. % src: labels
 \end{itemize}
 
 % Figure 3: made by diets.ipynb (cell after section 2).
