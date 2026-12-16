@@ -19,6 +19,8 @@ Weights enter only the test, and all measures use the unweighted network.
 Clustering is the average local clustering coefficient, in which ingredients with one link count as 0. % src: FINDINGS open questions, decided 2026-12-16
 In a targeted attack we repeatedly remove the ingredient of highest current degree, and in random failure we remove ingredients at random (mean of 10 runs). % src: global_structure section 3; course L07 (random failure, targeted attack)
 The breakdown is the share removed when the largest component falls below half of the remaining ingredients. % src: library/robustness.py (breakdown_point)
+We use this point instead of the critical threshold $f_c$, at which the giant component disappears, because in a finite network the largest component shrinks gradually rather than at one exact point.
+Our breakdown therefore lies somewhat before the point where the largest component vanishes. % src: course L07 (critical threshold); in Figure 2a the backbone falls below half at 0.15 and reaches about 0 near 0.19
 
 We repeat the main comparisons with two variants of the test (Section~\ref{sec:structure}). % src: global_structure section 4
 The first uses a stricter level of $10^{-6}$.

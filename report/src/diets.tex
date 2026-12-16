@@ -9,12 +9,12 @@ Without meat the backbone is about as clustered and robust, and mainly the dishe
 
 The communities of the backbone barely match diet. % src: communities section 8 (Roger), cell 48
 Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with their region of origin, the region whose recipes use an ingredient most above average. % src: communities section 5 (origin: at least 1.5 times the average use and in at least 20 of that region's recipes)
-Origin is known for 4,969 ingredients, and shuffled labels give 0.004 and 0.006. % src: communities cell 48 (NMI chance, consensus)
+Origin is known for 4,969 ingredients and, unlike diet, is derived from the same recipes as the network. Shuffled labels give 0.004 and 0.006. % src: communities cell 48 (NMI chance, consensus)
 
 To compare diets at equal size, we build a backbone from 100,000 random recipes of each diet, with vegetarian excluding vegan (3 seeds). % src: diets section 1
 Each of the four backbones has about the same clustering, average distance and breakdown as a backbone of 100,000 random recipes of any diet (Table~\ref{tab:diets}). % src: diets section 1
 
-The dishes differ instead (Figure~\ref{fig:diets_dishes}). % src: diets section 2
+What differs is the dishes (Figure~\ref{fig:diets_dishes}). % src: diets section 2
 We assign each recipe to the community that holds most of its ingredients. % src: library.dish_types; consensus communities (Roger)
 Of the vegetarian recipes 65\% fall into the sweet community, of the pescatarian ones 36\% into the East Asian one and of the omnivore ones 61\% into the savoury Western one. % src: diets section 2
 Some ingredients are nearly absent from the omnivore backbone but well connected in the vegan one, with degree 30 to 48, among them nutritional yeast, tamari, plant milk, gram flour and red lentil. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)

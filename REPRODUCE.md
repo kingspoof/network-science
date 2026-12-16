@@ -48,7 +48,7 @@ notebook cell named.
 | Modularity 0.52 vs 0.14 (10 rewired networks) | [`communities.ipynb`](analysis/communities.ipynb) §7 and §8 |
 | 54 universal links (255 with shuffled country labels) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §1 |
 | Roles (hub z ≥ 2.5; connector 0.30 < P ≤ 0.75; provincial P ≤ 0.30): 127 connector, 79 provincial, 1 kinless hub | [`breakdown.ipynb`](analysis/breakdown.ipynb) §2b |
-| Breakdown at 15%: component of 2,665, pieces of at most 8, 2,372 single ingredients; satellites 43% vs 31–32% in the configuration model; every community about half in the largest component at 15% | [`breakdown.ipynb`](analysis/breakdown.ipynb) §1 (community table, satellite check) |
+| Breakdown at 15%: component of 2,665, pieces of at most 8, 2,372 single ingredients; satellites 43% vs 31–32% in the configuration model; each of the five largest communities about half in the largest component at 15%; restricted backbone: shuffled recipes also break early (0.02 vs 0.10) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §1 (community table, satellite check); [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison, degree attack columns) |
 | Allergen and animal-product removal against random (column `random draws >= observed`); 9 degree bins, top bin 65–926 (printed in §3) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3–4 |
 | **Figure 2**: targeted attack; allergen and animal-product removal | [`breakdown.ipynb`](analysis/breakdown.ipynb), figure cell before the findings → [`report/figures/breakdown_removal.pdf`](report/figures/breakdown_removal.pdf) |
 
