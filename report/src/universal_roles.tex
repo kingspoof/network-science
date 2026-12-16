@@ -15,14 +15,19 @@ Above the regional cuisines lies a thin universal layer: a few hubs used in ever
   \item This fragility comes from popularity, not from cooking: shuffled recipes break down even earlier (0.02 vs 0.04 of nodes removed, expected count $\geq 1$). % src: backbone_checks table
   \item Hubs matter more than bridges: removing the ingredients with most links into other communities breaks the backbone later (0.19) than removing the best-connected (0.16 static, 0.15 recalculated). % src: breakdown section 2
   \item No food group holds cooking together: removing all ingredients of one allergen leaves 98--100\% connected, as much as a degree-matched random removal (milk 97.9\% vs 98.2\%); without all animal products (2,221 ingredients, 41\% of the links) 96.5\% stays connected (random 95.2\%). % src: breakdown sections 3 and 4
+  % CANDIDATE, Jonas decides: \item No group breaks the backbone more than random removal; the animal-product groups (nested), gluten, tree nut and crustacean leave it slightly more connected than all 20 random draws (margins below one percentage point). % src: breakdown sections 3 and 4, draw counts checked 2026-12-16
   \item Method in one sentence: the random baseline replaces each removed ingredient by a random one from the same degree decile (20 repeats). % src: breakdown section 3
   \item Caveats: static removal without substitution; the allergen labels are AI-made and were not checked. % src: breakdown caveats; labels
 \end{itemize}
 
-% Figure 2 (to make, from breakdown and backbone_checks): attack curves (real, configuration model, shuffled recipes) and allergen removal against degree-matched random removal.
+% Figure 2: made by breakdown.ipynb (cell before the findings). Panel (a) is the full backbone, not the expected-count >= 1
+% version, so it matches the 0.15 and 2,665 claims; the shuffled-recipe comparison (0.04 vs 0.02) stays in the text.
 \begin{figure}[t]
   \centering
-  \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}Figure placeholder: largest component under degree attack; allergen and animal-product removal against degree-matched random removal.\vspace{2em}}}
-  \caption{Placeholder. What holds the backbone together.}
+  \includegraphics[width=\linewidth]{figures/universal_removal.pdf}
+  \caption{The best-connected ingredients hold the backbone together; no food group does.
+  (a)~Largest connected component while ingredients are removed in order of degree, recalculated after every removal, for the backbone and its configuration model; random failure for reference.
+  Numbers mark the breakdown, where the component falls below half of the remaining ingredients (dotted line).
+  (b)~Share of the remaining ingredients in the largest component after all ingredients with one allergen, or one group of animal products, are removed at once (number removed in brackets), against removing as many random ingredients from the same degree deciles (20 repeats).}
   \label{fig:universal_attack}
 \end{figure}

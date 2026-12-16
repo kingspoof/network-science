@@ -18,11 +18,15 @@ The full network is explained by ingredient popularity; the backbone is not, and
   \item The structure does not depend on one country: without Japan (15\% of the recipes) clustering is 0.53 and assortativity $-0.22$; within countries it also survives (Section~\ref{sec:cuisines}). % src: backbone_checks sections 3 and 4
 \end{itemize}
 
-% Figure 1 (to make, from backbone_checks): clustering and assortativity, each as real / configuration model / shuffled recipes.
+% Figure 1: made by backbone_checks.ipynb (cell after section 1, fair comparison). Step 3: the bullets above mix the
+% unrestricted numbers (0.53 vs 0.13) with the restricted ones in this figure (0.61 vs 0.22); say which one each sentence uses.
 \begin{figure}[t]
   \centering
-  \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}Figure placeholder: clustering and assortativity of the real backbone, its configuration model and shuffled recipes.\vspace{2em}}}
-  \caption{Placeholder. Real backbone against its two null models.}
+  \includegraphics[width=\linewidth]{figures/structure_nulls.pdf}
+  \caption{Real recipes combine ingredients in a way popularity does not explain.
+  Clustering and assortativity of the backbone (filled) and of its configuration model (hollow), built from real recipes and from recipes whose ingredients were shuffled (5 seeds), which keeps recipe sizes and ingredient popularity.
+  Both backbones have the same number of links and contain only pairs with an expected count of at least~1.
+  Shuffled recipes reach 1.7 times the clustering of their configuration model, real recipes 2.8 times; only the real backbone is more disassortative than its degrees imply.}
   \label{fig:structure_nulls}
 \end{figure}
 

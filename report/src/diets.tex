@@ -19,11 +19,14 @@ Diet barely organises the network: without meat, cooking has the same structure 
   \item Caveats: the diet labels are AI-made (9 known wrong, under 1\% of the recipes); Japan supplies a third of the pescatarian recipes; dish type is a proxy. % src: labels; FINDINGS decisions 2026-12-16
 \end{itemize}
 
-% Figure 3 (to make, from diets section 2): share of dish types per diet (stacked bars).
+% Figure 3: made by diets.ipynb (cell after section 2).
 \begin{figure}[t]
   \centering
-  \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}Figure placeholder: dish types per diet (savoury Western, sweet, East Asian, South Asian, tie).\vspace{2em}}}
-  \caption{Placeholder. Same structure, different dishes.}
+  \includegraphics[width=\linewidth]{figures/diets_dishes.pdf}
+  \caption{Diets differ in their dishes more than in their structure.
+  Share of each diet's recipes by dish type, the consensus community that most of a recipe's ingredients belong to.
+  Every recipe has one diet, set by its most permissive ingredient, so vegetarian recipes here exclude vegan ones.
+  Two thirds of the vegetarian recipes are sweet (baking, desserts, drinks), against 30\% of all recipes; pescatarian recipes are East Asian more often than any other diet.}
   \label{fig:diets_dishes}
 \end{figure}
 

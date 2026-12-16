@@ -136,6 +136,10 @@ checks), so the fragility itself comes from popularity; the question here is how
   connected, the same as degree-matched random removal, even milk (883 ingredients, 52% of recipes, 18% of links) and
   gluten (966, 57% of recipes). Without all animal products (2,221 ingredients, 41% of links) 96.5% stays connected
   and every community survives: 54-88% of each community's ingredients are vegan.
+  Spread of the 20 random draws (added 2026-12-16 for the report figure; candidate, not yet in the report text): no
+  group breaks the backbone more than random removal. Six leave it slightly more connected than all 20 draws: meat,
+  meat and seafood, all animal products (nested, so one result), gluten, tree nut and crustacean; margins below one
+  percentage point (all animal products 96.5% vs at most 96.1%). Milk lies inside the random range (17 of 20 draws higher).
 
 Caveats: static removal (no rewiring or substitution); degree-matched baseline by degree deciles.
 

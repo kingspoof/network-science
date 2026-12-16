@@ -18,4 +18,5 @@ We build an ingredient network from the recipes and keep only the links that pop
   \item Rare ingredients have expected counts below 1, where the test is meaningless; about 25\% of the ingredients, mostly rare ones, are not in the backbone. % src: global_structure caveats
 \end{itemize}
 
-% Open: FINDINGS gives the backbone as 84,089 links (global_structure) and 84,102 pairs (backbone_checks, links_fusion); find out which is right before writing.
+% Checked 2026-12-16: 84,102 pairs pass the test; 84,089 of them are links of the largest connected component (6,516 nodes),
+% the network all measures use. Use 84,089 for the network, 84,102 only where all significant pairs are meant. R = 936,212 recipes.
