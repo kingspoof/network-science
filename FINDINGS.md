@@ -633,10 +633,8 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   the report change slightly); (b) leave the labels and report the error rate in the report. Not an option: correcting
   only in `recipe_diets()`, because notebooks that read `diet` directly would then disagree. To be decided before the
   report numbers are final. The team decides first; if it chooses (a), Jonas implements.
-- **Decided (2026-12-16): (c) leave them and name it as a limitation.** Reason given: our measures are mainly on
-  unweighted networks. Note for the limitation sentence: the backbone test itself counts shared recipes, so reposts
-  can still push a few pairs over the threshold; with 2% repeats, mostly within one website, the effect should be
-  small but is untested. Remove duplicate recipes? Preprocessing removes repeated ingredients within a
+- **Decided (2026-12-16): leave them; the report states that no duplicate detection was done.** Remove duplicate
+  recipes? Preprocessing removes repeated ingredients within a
   recipe, but not repeated recipes. Of the recipes with at least 8 ingredients, 12,287 (2.0%) have exactly the same
   ingredient set as an earlier one; with at least 12 ingredients, 2,842 (1.1%). 87% and 96% of these repeats are within
   one website, so they are probably reposts. Caveats: only ingredient sets were compared, not titles or text, in a
