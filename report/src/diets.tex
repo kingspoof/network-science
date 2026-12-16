@@ -1,24 +1,51 @@
-% Owner: Jonas (uses Roger's NMI with diet and his communities for the dish types; he checks those lines). Status: claim skeleton (2026-12-16).
-% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+% Owner: Jonas (uses Roger's NMI with diet and his communities for the dish types; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
 \subsection{Dietary categories}
 \label{sec:diets}
 
-% Verdict sentence
-Diet barely organises the network: without meat, the backbone is about as clustered and robust, and mainly the dishes change.
+Finally we ask whether diet organises the network.
+It hardly does.
+Without meat the backbone is about as clustered and robust, and mainly the dishes change.
 
-\begin{itemize}
-  \item Ingredient communities match diet least of all groupings: NMI 0.09 for diet against 0.36 for origin region (consensus partition; origin region is known for 4,969 ingredients, diet for all). % src: communities section 8 (Roger), cell 48; origin regions section 5
-  \item Every diet's backbone (100,000 random recipes each, 3 seeds) has similar clustering, 0.43--0.46 (configuration model 0.09--0.13), path length 3.35--3.49 and breakdown 0.16 (0.18--0.19), as a sample of all recipes of the same size (0.43, 0.15). Assortativity differs most: pescatarian and omnivore backbones are more disassortative than their configuration models ($-0.19$ vs $-0.10$, $-0.13$ vs $-0.09$), vegan and vegetarian hardly. % src: diets section 1
-  \item What differs is the dishes: 65\% of the vegetarian recipes (with dairy or egg) are sweet, 36\% of the pescatarian ones East Asian, 61\% of the omnivore ones savoury Western (Figure~\ref{fig:diets_dishes}); the ingredients nearly absent from the omnivore backbone but hubs in the vegan one are mostly drinks, vegan products and Indian staples (ice, nutritional yeast, tamari, gram flour, red lentil). % src: diets sections 2 and 4
-  \item Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
-  \item Caveat: Japan supplies a third of the pescatarian recipes. % src: diets section 2. Label error rate: in the data section (decided 2026-12-16)
-\end{itemize}
+The communities of the backbone match diet far less than origin. % src: communities section 8 (Roger), cell 48; origin regions section 5
+Their normalised mutual information is 0.09 with the ingredients' diet and 0.36 with their region of origin, which is known for 4,969 ingredients.
+
+To compare diets at equal size, we build a backbone from 100,000 random recipes of each diet, with vegetarian excluding vegan (3 seeds). % src: diets section 1
+The four backbones are about as clustered, as long in path length and as robust as a backbone of 100,000 random recipes of any diet (Table~\ref{tab:diets}). % src: diets section 1
+Assortativity differs most.
+The pescatarian and omnivore backbones are more disassortative than their configuration models, the vegan and vegetarian ones hardly.
+
+The dishes differ instead (Figure~\ref{fig:diets_dishes}). % src: diets section 2
+We assign each recipe to the community that holds most of its ingredients. % src: library.dish_types; consensus communities (Roger)
+Of the vegetarian recipes 65\% are sweet, of the pescatarian ones 36\% East Asian and of the omnivore ones 61\% savoury Western. % src: diets section 2
+A third of the pescatarian recipes come from Japan. % src: diets section 2 (JP 33%)
+Some ingredients are nearly absent from the omnivore backbone but are hubs in the vegan one, among them ice, nutritional yeast, tamari, plant milk, gram flour and red lentil. % src: diets section 4 (mean degree vegan vs omnivore)
+Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
+
+\begin{table}[t]
+\caption{Backbones of 100,000 random recipes per diet (mean of 3 seeds) and of their configuration models (config., 1 seed per sample). Breakdown under degree attack as defined in Section~\ref{sec:methods_network}.}
+\label{tab:diets}
+\centering
+\begin{tabular}{l rr rr r rr}
+\hline
+ & \multicolumn{2}{c}{clustering} & \multicolumn{2}{c}{assortativity} & path & \multicolumn{2}{c}{breakdown} \\
+recipes & real & config. & real & config. & length & real & config. \\
+\hline
+vegan & 0.46 & 0.10 & $-0.11$ & $-0.09$ & 3.45 & 0.16 & 0.19 \\
+vegetarian & 0.45 & 0.13 & $-0.13$ & $-0.13$ & 3.49 & 0.16 & 0.18 \\
+pescatarian & 0.43 & 0.11 & $-0.19$ & $-0.10$ & 3.35 & 0.16 & 0.18 \\
+omnivore & 0.43 & 0.09 & $-0.13$ & $-0.09$ & 3.47 & 0.16 & 0.19 \\
+all recipes & 0.43 & 0.10 & $-0.16$ & $-0.10$ & 3.47 & 0.15 & 0.18 \\
+\hline
+\end{tabular}
+\end{table}
+% Table 2 numbers: diets section 1 (cell 4, means over 3 seeds), typed by hand.
 
 % Figure 3: made by diets.ipynb (cell after section 2).
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/diets_dishes.pdf}
-  \caption{Share of each diet's recipes by dish type, the community holding most of a recipe's ingredients; ``other or tie'': the Americas and West Africa communities (both about 0\%) and ties. Vegetarian excludes vegan; ``all recipes'' includes those of unknown diet. From \texttt{diets.ipynb}, §2.}
+  \caption{Share of each diet's recipes by dish type, the community holding most of a recipe's ingredients. Vegetarian excludes vegan; ``other or tie'': the two remaining communities (both about 0\%) and ties.}
   \label{fig:diets_dishes}
 \end{figure}
 

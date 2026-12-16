@@ -1,19 +1,30 @@
-% Owner: Jonas. Status: claim skeleton (2026-12-16), not prose yet.
-% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+% Owner: Jonas. Status: prose draft (2026-12-16), drafted with Claude.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
 \subsection{Network and backbone}
 \label{sec:methods_network}
 
 % Methods state what was done; reasons and interpretation go to the results (decided 2026-12-16).
-We build an ingredient network from the recipes and keep only the links that are significant given the ingredients' popularity.
+Recipes and ingredients form a two-mode network, which we project onto the ingredients. % src: course L01; README
+Two ingredients are linked if they share a recipe, with the number of shared recipes as weight.
+This full network has 8,612 ingredients and 1,748,421 links. % src: global_structure, Networks
 
-\begin{itemize}
-  \item Recipes and ingredients form a two-mode network; we project it onto the ingredients, with the number of shared recipes as link weight. % src: course L01; README
-  \item Backbone: a link is kept only if two ingredients share significantly more recipes than expected from their popularity, $n_i n_j / R$, where $n_i$ is the number of recipes containing ingredient $i$ and $R$ the number of recipes, Poisson test, Bonferroni over all $N(N-1)/2$ ingredient pairs, level 0.01; a statistically validated network \citep{tumminello2011validated} (course L12) with a Poisson instead of a hypergeometric test. % src: library.significant_links; CLAUDE.md; citation decided 2026-12-16
-  \item Sizes: full network 8,612 ingredients and 1,748,421 links; backbone 6,516 ingredients and 84,089 links in its largest connected component. We call this network the backbone; every result refers to it unless a variant is named. Weights are used only for the test; all measures use the unweighted network. % src: global_structure, Networks
-  \item Measures: clustering is the average local clustering coefficient, path length the mean shortest path, assortativity the degree correlation coefficient $r$; ingredients with one link count with clustering 0. % src: FINDINGS open questions, decided 2026-12-16
-  \item Sensitivity: a stricter level ($10^{-6}$) and an expected count corrected for recipe length (one global factor, 1.07) (Section~\ref{sec:structure}). % src: global_structure section 4; backbone_checks section 2
-  % Recipe diet rule moved to the data section (Lucien), together with the label error rate (2026-12-16): check that it is there.
-\end{itemize}
+To keep only the links that popularity does not explain, we build a statistically validated network \citep{tumminello2011validated}. % src: course L12
+If ingredients were placed in recipes independently, ingredients $i$ and $j$ would share $n_i n_j / R$ recipes, where $n_i$ is the number of recipes containing $i$ and $R = 936{,}212$ the number of recipes. % src: library/cooccurrence.py (expected)
+A link is kept if the observed number is significantly larger under a Poisson test, at level 0.01 with a Bonferroni correction over all $N(N-1)/2$ ingredient pairs.
+This differs from \citet{tumminello2011validated}, who use a hypergeometric test. % src: library/cooccurrence.py (significant_links); CLAUDE.md
+The largest connected component of the kept links has 6,516 ingredients and 84,089 links. % src: global_structure, Networks
+We call it the backbone, and every result refers to it unless another network is named.
+Weights enter only the test, and all measures use the unweighted network.
+
+Clustering is the average local clustering coefficient, in which ingredients with one link count as 0. % src: FINDINGS open questions, decided 2026-12-16
+A degree attack repeatedly removes the ingredient of highest current degree, and random failure removes ingredients at random (mean of 10 runs). % src: global_structure section 3
+The breakdown is the share removed when the largest component falls below half of the remaining ingredients. % src: library/robustness.py (breakdown_point)
+
+We repeat the main comparisons with two variants of the test (Section~\ref{sec:structure}). % src: global_structure section 4
+The first uses a stricter level of $10^{-6}$.
+The second raises the expected count by 7\%, the factor that recipe sizes alone produce when ingredients are placed into recipes at random, since long recipes make any pair more likely to share a recipe. % src: global_structure section 4; backbone_checks section 2: length_factor = R * sum_r s_r(s_r-1) / (sum_r s_r)^2 = 1.07, s_r = ingredients in recipe r
+On shuffled recipes this lowers the number of significant pairs from about 715 to 11--13 per shuffle. % src: backbone_checks section 2 (715 per shuffle, mean of 5; corrected 13 and 11 for 2 shuffles)
+% Recipe diet rule moved to the data section (Lucien), together with the label error rate (2026-12-16): check that it is there.
 
 % Checked 2026-12-16: 84,102 pairs pass the test; 84,089 of them are links of the largest connected component (6,516 nodes),
 % the network all measures use. Use 84,089 for the network, 84,102 only where all significant pairs are meant. R = 936,212 recipes.

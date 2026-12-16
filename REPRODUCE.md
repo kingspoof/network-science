@@ -16,7 +16,7 @@ notebook cell named.
 |---|---|
 | Two-mode projection; backbone test (Poisson, Bonferroni, level 0.01); measures | [`library/cooccurrence.py`](library/cooccurrence.py) (`significant_links`), [`library/measures.py`](library/measures.py) |
 | Sizes: full 8,612 / 1,748,421; backbone 6,516 / 84,089 | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks |
-| Sensitivity: stricter level, recipe-length correction (factor 1.07) | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4; [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §2 |
+| Sensitivity: stricter level; recipe-length correction, factor R·Σ_r s_r(s_r−1)/(Σ_r s_r)² = 1.07 (s_r = ingredients in recipe r); significant pairs on shuffled recipes about 715 per shuffle without it, 11–13 with it | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4; [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §2 |
 
 ## 3.2 Null models
 
@@ -32,11 +32,12 @@ notebook cell named.
 
 | Claim | Notebook, section |
 |---|---|
-| Full network and backbone against the configuration model; largest hub degree 8,458 | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks and §2–3 |
+| Full network and backbone against the configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks and §2–3 |
 | Hubs of the full network and the backbone | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks |
 | Restricted backbone: clustering 2.8x vs shuffled 1.7x; length-corrected 3.1x vs 1.5x | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison) and §2 (length-corrected comparison) |
 | Disassortativity −0.23 vs −0.13; restricted gaps −0.18 / −0.01, corrected −0.20 / −0.41 | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2; [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 and §2 |
-| Results hold for a stricter level (0.53 vs 0.13, breakdown 0.13 vs 0.19), with the length correction (0.52 vs 0.11) and without Japan (0.53, −0.22) | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4; [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §4 |
+| Results hold for a stricter level (0.53 vs 0.13, breakdown 0.13 vs 0.19) and with the length correction (0.52 vs 0.11) | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4 |
+| **Table 1**: clustering, assortativity, path length and breakdown of the full network, the backbone, the stricter level and the length correction, each with its configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2 (table), §3 (breakdown table), §4 (sensitivity table); typed into [`report/src/structure.tex`](report/src/structure.tex) by hand |
 | **Figure 1**: clustering and assortativity, real vs shuffled recipes, without and with the length correction | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §2, figure cell after the length-corrected comparison → [`report/figures/backbone_checks_nulls.pdf`](report/figures/backbone_checks_nulls.pdf) |
 
 ## 4.5 Universal roles
@@ -56,7 +57,7 @@ notebook cell named.
 | Claim | Notebook, section |
 |---|---|
 | NMI with diet 0.09 vs origin region 0.36 (consensus partition) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
-| Diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, path length, breakdown, assortativity | [`diets.ipynb`](analysis/diets.ipynb) §1 |
+| **Table 2**: diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, assortativity, path length, breakdown, each with its configuration model | [`diets.ipynb`](analysis/diets.ipynb) §1 (structure table); typed into [`report/src/diets.tex`](report/src/diets.tex) by hand |
 | Dish types per diet; Japan a third of the pescatarian recipes | [`diets.ipynb`](analysis/diets.ipynb) §2 |
 | Ingredients nearly absent from the omnivore backbone, hubs in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |
 | **Figure 3**: dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2, figure cell → [`report/figures/diets_dishes.pdf`](report/figures/diets_dishes.pdf) |

@@ -1,15 +1,17 @@
-% Owner: Jonas. Status: claim skeleton (2026-12-16), not prose yet.
-% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+% Owner: Jonas. Status: prose draft (2026-12-16), drafted with Claude.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
 \subsection{Null models}
 \label{sec:methods_nulls}
 
 % Methods state what was done; reasons and interpretation go to the results (decided 2026-12-16).
-The global measures are compared with two null models, one keeping the degrees and one keeping the recipes; removals are compared with random removals of equal degrees.
+We compare the global measures with two null models. % src: course L02, L04
+The configuration model keeps every ingredient's degree and rewires the links by degree-preserving swaps, with five swap attempts per link. % src: library/randomisation.py (configuration_model, rounds=5)
+We average 3 seeds for the global measures and use 1 seed for the attack curves and the two test variants. % src: global_structure sections 2--4
+Shuffled recipes keep every recipe's size and every ingredient's number of recipes but assign ingredients to recipes at random (5 seeds). % src: library.shuffled_cooccurrences; backbone_checks section 1
 
-\begin{itemize}
-  \item Configuration model: degree-preserving link swaps (course L02, L04); 3 seeds for the global measures, 1 seed for attack curves and sensitivity checks. % src: library.configuration_model; global_structure sections 2--4; backbone_checks
-  \item Shuffled recipes: ingredients are shuffled across recipes, keeping every recipe's size and every ingredient's number of recipes (5 seeds). % src: library.shuffled_cooccurrences; backbone_checks section 1
-  \item The shuffled backbone has as many links as the real one: the pairs with the strongest evidence. % src: backbone_checks section 1; library/cooccurrence.py (top_links)
-  \item This comparison uses the restricted backbone, on both sides: only pairs with an expected count of at least 1 (62,083 of the 84,102 significant pairs, 4,431 ingredients; with the recipe-length correction 58,240 and 4,372); each network is compared with its own configuration model. % src: backbone_checks sections 1 and 2
-  \item Group removals (an allergen, meat, all animal products) are compared with removing as many random ingredients from the same degree bin (9 bins by degree quantiles, 20 draws). % src: breakdown section 3
-\end{itemize}
+The comparison with shuffled recipes uses the restricted backbone, which contains only the pairs with an expected count of at least 1. % src: backbone_checks section 1
+It keeps 62,083 of the 84,102 significant pairs and 4,431 ingredients, or 58,240 pairs and 4,372 ingredients with the recipe-length correction. % src: backbone_checks sections 1 and 2
+From each set of shuffled recipes we take as many pairs as the restricted backbone has, those with the smallest p-values among pairs with an expected count of at least 1. % src: library/cooccurrence.py (top_links, min_expected=1)
+Each network is compared with its own configuration model.
+
+Removing a food group, such as an allergen or all animal products, is compared with removing as many random ingredients from the same degree decile (9 distinct bins, 20 draws). % src: breakdown section 3 (pd.qcut with duplicates dropped)

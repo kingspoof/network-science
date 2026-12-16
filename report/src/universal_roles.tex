@@ -1,24 +1,39 @@
-% Owner: Jonas (uses Roger's universal links and communities; he checks those lines). Status: claim skeleton (2026-12-16).
-% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+% Owner: Jonas (uses Roger's universal links and communities; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
 \subsection{Universal roles}
 \label{sec:universal}
 
-% Verdict sentence
-Universal roles are broad but loosely shared: two functional communities span most ingredients, yet few links are common to all countries; the best-connected ingredients hold the backbone together, and no food group does.
+Next we ask which roles of ingredients hold across cuisines.
+Two broad communities are shared by most cuisines, but few single links are common to all countries.
+The backbone is held together by its best-connected ingredients and not by any food group.
 
-\begin{itemize}
-  \item 2 of the 7 large communities are functional (savoury basics, baking; 58\% of the ingredients) and used across regions, least in East and Southeast Asia; but only 54 links are significant in at least 40 of 50 countries (baking, aromatic bases such as garlic with onion), against 255 if all countries drew from one global mix (shuffled country labels). % src: communities section 8 (Roger), world map; links_fusion part 1 section 1 (Roger); 58% = (1,992 + 1,810) / 6,516, breakdown cell 2
-  \item The backbone is far more modular than its degrees imply: modularity 0.52 against 0.14 for 10 rewired networks with the same degrees. % src: communities sections 7 and 8 (Roger). Not participation in the configuration model: circular (review 2026-12-16)
-  \item Roles: 127 connector hubs link the communities (garlic, onion, scallion, ginger, soy sauce, pepper); 79 provincial hubs have most links in their own community (olive oil, sesame oil, parsley, thyme). % src: breakdown section 2b
-  \item Under a degree attack the backbone crumbles rather than splitting into cuisines: at 15\% removed, the largest component (2,665 ingredients) still mixes all cuisines; the rest are pieces of at most 8 and 2,372 single ingredients, which were linked only to the removed hubs. Such satellites are 43\% of the non-hub ingredients in the backbone, 31--32\% in its configuration model, which breaks down later (0.20 instead of 0.15). % src: breakdown section 1, satellite check (3 seeds)
-  \item No food group holds cooking together: removing an allergen or all animal products (41\% of the links) cuts off at most 3.5\% of the remaining ingredients, never clearly more than random ingredients of the same degrees; animal products, gluten, tree nuts and crustaceans even cut off less (Figure~\ref{fig:universal_attack}b). % src: breakdown sections 3 and 4 (column random draws >= observed)
-  \item Caveats: removal without rewiring or substitution; coarse degree matching (9 bins; the top bin spans degrees 65--926); allergen labels not checked by hand. % src: breakdown; labels in the data section
-\end{itemize}
+The backbone is far more modular than its degrees imply, with modularity 0.52 against 0.14 for 10 rewired networks with the same degrees. % src: communities sections 7 and 8 (Roger)
+Of its 7 large communities, 2 are functional rather than regional, one of savoury basics and one of baking, together holding 58\% of the ingredients. % src: communities section 8 (Roger); 58% = (1,992 + 1,810) / 6,516, breakdown cell 2
+Recipes from all regions use them, those from East and Southeast Asia least. % src: communities section 8 (Roger), world map
+Single links are shared far less.
+Only 54 links are significant in at least 40 of the 50 countries, among them baking pairs and aromatic bases such as garlic with onion. % src: links_fusion part 1 section 1 (Roger)
+With shuffled country labels, which make every country a random sample of all recipes, 255 links are. % src: links_fusion part 1 section 1 (Roger)
+
+The roles of \citet{guimera2005functional} show which ingredients link the communities. % src: breakdown section 2b (22 consensus communities; hub z >= 2.5, provincial P <= 0.30, connector P <= 0.75)
+Among the hubs, 127 are connectors with many links into other communities, such as garlic, onion, scallion, ginger, soy sauce and pepper. % src: breakdown section 2b
+Another 79 are provincial hubs with most links in their own community, such as olive oil, sesame oil, parsley and thyme. % src: breakdown section 2b
+
+Removing the best-connected ingredients breaks the backbone at 15\%, its configuration model at 20\% (Figure~\ref{fig:universal_attack}a). % src: global_structure section 3; breakdown section 1
+The backbone does not split into cuisines but crumbles. % src: breakdown section 1
+At 15\% removed, the largest component still holds 2,665 ingredients from all cuisines. % src: breakdown section 1 (savoury Western 31%, sweet 28%, East Asia 15%, ...)
+The rest are pieces of at most 8 ingredients and 2,372 single ingredients that were linked only to the removed hubs. % src: breakdown section 1
+Such satellites make up 43\% of the ingredients that are not removed, against 31--32\% in the configuration model. % src: breakdown section 1, satellite check (configuration model seeds 0--2: 1,792 / 1,785 / 1,739)
+
+No food group holds the backbone together in this way.
+Removing all ingredients of one allergen, or all animal products with 41\% of the links, cuts off at most 3.5\% of the remaining ingredients (Figure~\ref{fig:universal_attack}b). % src: breakdown sections 3 and 4
+This is never clearly more than removing random ingredients of the same degrees. % src: breakdown sections 3 and 4 (column random draws >= observed; milk and mustard 17/20)
+For animal products, gluten, tree nuts and crustaceans it is less than in each of the 20 random draws. % src: breakdown sections 3 and 4 (0/20 draws >= observed: gluten, tree nut, crustacean, meat, meat and seafood, all animal products)
+These removals do not let the network rewire or substitute ingredients, the degree matching is coarse (the top of the 9 degree bins spans degrees 65 to 926), and the allergen labels were not checked by hand. % src: breakdown; labels in the data section
 
 % Figure 2: made by breakdown.ipynb (cell before the findings). Panel (a) is the backbone, so it matches the 0.15 and 2,665 claims.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/breakdown_removal.pdf}
-  \caption{(a)~Largest component of the backbone and its configuration model (1 seed) under degree attack, and under random failure (grey, mean of 10 runs); numbers mark the breakdown, where the component falls below half of the remaining ingredients (dotted line). (b)~Removing all ingredients of one allergen or animal-product group (blue) or as many random ingredients of the same degrees (grey, mean of 20 draws): share of the backbone's links removed against share of the remaining ingredients cut off from the largest component; the largest groups are labelled. From \texttt{breakdown.ipynb}, §1--4.}
+  \caption{(a)~Largest component of the backbone and its configuration model under degree attack and random failure (grey, mean of 10 runs); numbers mark the breakdown. (b)~Removing one allergen or animal-product group (blue) or as many random ingredients of the same degrees (grey, mean of 20 draws); the largest groups are labelled.}
   \label{fig:universal_attack}
 \end{figure}
