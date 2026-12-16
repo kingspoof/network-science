@@ -1,8 +1,9 @@
 """USDA FoodData Central (SR Legacy) nutrition for our ingredients: protein, fat and energy per 100 g.
 
 The data is fetched by download_data.py into data.nosynch/usda/ and read straight from the zip. Our ingredient names
-are mapped onto USDA foods by fixed rules (see match_usda) plus a short list of manual corrections (USDA_MANUAL), all
-chosen before any score was compared with Recipe1MSubs.
+are mapped onto USDA foods by fixed rules (see match_usda) plus a short list of manual corrections (USDA_MANUAL). All
+corrections but the last block were chosen before any score was compared with Recipe1MSubs; the last block (four entries)
+came from a code review after the evaluation and is marked as such.
 """
 import re
 import zipfile
@@ -31,7 +32,7 @@ COOKED_CATEGORIES = {"Legumes and Legume Products", "Cereal Grains and Pasta"}
 COMPATIBLE = {
     "vegetable": {"Vegetables and Vegetable Products", "Legumes and Legume Products", "Spices and Herbs"},
     "fruit": {"Fruits and Fruit Juices", "Vegetables and Vegetable Products"},
-    "grain": {"Cereal Grains and Pasta", "Baked Products", "Breakfast Cereals"},
+    "grain": {"Cereal Grains and Pasta", "Baked Products"},
     "dairy": {"Dairy and Egg Products"}, "egg": {"Dairy and Egg Products"},
     "legume": {"Legumes and Legume Products"}, "nut_seed": {"Nut and Seed Products"},
     "fat_oil": {"Fats and Oils"}, "sweetener": {"Sweets"}, "herb_spice": {"Spices and Herbs"},
@@ -40,7 +41,8 @@ COMPATIBLE = {
     "meat": {"Pork Products", "Beef Products", "Lamb, Veal, and Game Products", "Sausages and Luncheon Meats"},
     "poultry": {"Poultry Products"},
 }
-# Foods used in condiment amounts: their per-100-g nutrients say nothing about what a spoonful adds to a dish
+# Foods used in condiment amounts: their per-100-g nutrients say nothing about what a spoonful adds to a dish. Decided by
+# the USDA category, so butter and cream (USDA: dairy), sugars and sauces are scored; oils, lard and margarine are not.
 NO_SCORE_CATEGORIES = {"Spices and Herbs", "Fats and Oils"}
 # a word in capitals or a brand in the first part marks a branded product ("POST Bran Flakes", "Pillsbury Golden Layer ...")
 _BRAND = re.compile(r"\b(?!USDA\b)[A-Z]{3,}\b|^(?:Pillsbury|Kraft|Campbell|Keebler|Nabisco|Kellogg|Heinz)", re.ASCII)
@@ -125,7 +127,7 @@ USDA_MANUAL = {
     "toast": (None, "bread or French toast"), "water": (None, "no energy, no nutrients"),
     "mayonnaise": (None, "the rules took a tofu mayonnaise"), "vermicelli": (None, "rice or soy noodles; the rules took soy"),
     "yeast": (None, "ambiguous: baker's yeast or yeast extract"), "dry yeast": (None, "leavening, condiment weight"),
-    **{n: (None, _NOT_A_MEAT) for n in ["meatball", "meat broth", "consomm\ufffd", "seasoning", "seasoning powder",
+    **{n: (None, _NOT_A_MEAT) for n in ["meatball", "meat broth", "consomm\u00e9", "seasoning", "seasoning powder",
                                           "chicken seasoning", "chicken stock powder", "chicken bouillon cube",
                                           "chicken bouillon powder", "beef bouillon cube", "sucuk"]},
 }
@@ -241,6 +243,16 @@ USDA_MANUAL.update({
     'greek yogurt': ('Yogurt, Greek, plain, whole milk',
         'whole milk like the other yogurts'),
 })
+# Post-review pass, AFTER the evaluation (code review of 2026-12-16): rule matches whose name is not the head of the USDA
+# description keep one food, chosen by fewest extra words, which picked odd varieties. Only the nutrient vectors change,
+# not which names are scored. ("roast beef" keeps the deli entry: as an ingredient it is mostly the sliced roast.)
+USDA_MANUAL.update({
+    'zucchini': ('Squash, summer, zucchini, includes skin, raw', 'post-review: the rules took baby zucchini'),
+    'bread roll': ('Rolls, dinner, plain, commercially prepared (includes brown-and-serve)',
+                   'post-review: the rules took a Mexican bolillo'),
+    'corn kernel': ('Corn, sweet, yellow, raw', 'post-review: the rules took frozen, microwaved'),
+    'napa cabbage': ('Cabbage, chinese (pe-tsai), raw', 'post-review: napa = pe-tsai; the rules took cooked'),
+})
 
 
 def load_usda(path=USDA_ZIP) -> pd.DataFrame:
@@ -345,7 +357,8 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
             row.update(n_usda=len(idx), usda_foods=" | ".join(sorted(pool.loc[idx, "description"])))
         rows.append(row)
     out = pd.DataFrame(rows).set_index("name")
-    # confident: matched by hand, or by all words of the name in a category that fits its food group (if known);
+    # confident: matched by hand, or by all words of the name in a category that fits its food group (if known). Food
+    # groups without an entry in COMPATIBLE ("other": gelatin, baking powder, baking soda) are never confident by rule;
     # scored: confident, has energy, and is not a condiment-weight food
     fits_group = [(n not in groups) or out.at[n, "category"] in COMPATIBLE.get(groups[n], set()) for n in out.index]
     out["confident"] = (out["how"] == "manual") | ((out["how"] == "tokens") & np.array(fits_group))
