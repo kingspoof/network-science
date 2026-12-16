@@ -598,8 +598,9 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
     link only if two ingredients share significantly more recipes than expected from their popularity, i.e. a
     statistically validated network \citep{tumminello2011validated}, using a Poisson approximation to the
     hypergeometric test with Bonferroni correction at level 0.01."
-  - (owner: open, decision: team) Japan supplies 15% of all recipes and a third of the pescatarian ones. A general
-    caveat for the whole report?
+  - Decided (team meeting, 2026-12-16): name it as a caveat in the report (data section and limitations): Japan
+    supplies 15% of all recipes and a third of the pescatarian ones; the check below shows it does not drive the
+    global results.
   - Done (Jonas): sensitivity check without Japanese recipes (`backbone_checks.ipynb` section 4). The global results
     do not depend on Japan: clustering 0.53, assortativity -0.22, breakdown 0.15 without it, the same as after
     removing 140k random recipes; 85% of the links stay (87% random), top hubs unchanged. Only Japanese ingredients
@@ -607,7 +608,8 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   - (owner: Roger, decision: Roger) `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
   - (owner: Lucien and Jonas, decision: both) Clustering check: done. Both use the unweighted average local clustering; full network 0.732,
     edge swap 0.655, recipe shuffle 0.81 in both notebooks. Lucien also reports transitivity (0.220) and weighted
-    clustering (0.878): name the measure in the report.
+    clustering (0.878): name the measure in the report. Decided (2026-12-16): the report always says "average local
+    clustering coefficient"; transitivity and weighted clustering only where needed, named as such.
 - **Data documentation: how were `diet`, `food_group` and `allergens` made?** (Stating the LLM labelling in `dataset.tex` and
   `declarationofai.tex`: owner Lucien, decision: team. Human check of `label_sample.csv`: owner open, decision: team.) The labels come unchanged from the
   `ingredient_info` table in `recipes.db`; no code in the repo creates them. According to the report draft
@@ -622,25 +624,31 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   (`analysis/results/label_sample.csv`). A targeted search found 9 wrong labels (about 1,450 recipe mentions): gelatin
   variants ("gelatin" is labelled meat, but "gelatin sheet" vegetarian, "unflavored gelatin" vegan, gelatin desserts
   vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
-- **(Owner: team decides first; Jonas implements only if it chooses to correct.) Correct the nine known wrong diet labels?** The targeted search in `labels.ipynb` found 9 wrong
+  Still open: who checks `label_sample.csv` by hand, and Lucien states the LLM labelling in `dataset.tex` and
+  `declarationofai.tex`.
+- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
   labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
   (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,
   `meat_companions`, `meat_replacements` and `breakdown` and check `communities` (about an hour of compute; the numbers in
   the report change slightly); (b) leave the labels and report the error rate in the report. Not an option: correcting
   only in `recipe_diets()`, because notebooks that read `diet` directly would then disagree. To be decided before the
   report numbers are final. The team decides first; if it chooses (a), Jonas implements.
-- **(Owner: open, decision: team) Remove duplicate recipes?** Preprocessing removes repeated ingredients within a
+- **Decided (2026-12-16): (c) leave them and name it as a limitation.** Reason given: our measures are mainly on
+  unweighted networks. Note for the limitation sentence: the backbone test itself counts shared recipes, so reposts
+  can still push a few pairs over the threshold; with 2% repeats, mostly within one website, the effect should be
+  small but is untested. Remove duplicate recipes? Preprocessing removes repeated ingredients within a
   recipe, but not repeated recipes. Of the recipes with at least 8 ingredients, 12,287 (2.0%) have exactly the same
   ingredient set as an earlier one; with at least 12 ingredients, 2,842 (1.1%). 87% and 96% of these repeats are within
   one website, so they are probably reposts. Caveats: only ingredient sets were compared, not titles or text, in a
   one-off check that is not in a notebook. The effect on our results is untested. Options: (a) remove them in
   preprocessing and re-run everything; (b) first test whether one or two key results change; (c) name it as a
   limitation. Suggestion: (b).
-- **(Owner: open, decision: team) Record which data version the report uses.** `download_data.py` checks the external
+- **(Owner: open, decision: team, NOT decided on 2026-12-16) Record which data version the report uses.** `download_data.py` checks the external
   files against fixed SHA-256 sums, but not our own files from the Hugging Face bucket. It downloads whatever is there
   and notes the version only on your own machine (`data.nosynch/.manifest.json`, not in git). So the repo does not say
   which data our numbers come from. Suggestion: commit the SHA-256 sums of the final data files.
-- **(Owner: Jonas proposed it, each person fills in their own notebooks; decision: team) Report: link claims to code.** Suggestion:
+- **Decided (2026-12-16): agreed, before anyone writes; each person fills in their own notebooks.** Report: link
+  claims to code:
   1. Every report figure is saved by its notebook directly into `report/figures/` (named after the notebook, no
      manual exports).
   2. A `REPRODUCE.md` in the repo root, with a table: figure / table / claim in the report -> notebook and section ->
@@ -650,5 +658,5 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
      files), with a git tag (e.g. `v1.0`) on that commit and the commit named in the report. Check whether the course
      wants the data in the ZIP or whether `download_data.py` is enough.
 
-  (Owner: team, decision: team) Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
+  (Owner: team, decision: team, still open) Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
   number. Agree before anyone writes, so all three parts follow the same scheme.
