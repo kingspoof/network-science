@@ -10,6 +10,6 @@ The global measures are compared with two null models, one keeping the degrees a
   \item Configuration model: degree-preserving link swaps (3 seeds; attack curves 1 seed; course L02, L04). % src: library.configuration_model; global_structure
   \item Shuffled recipes: ingredients are shuffled across recipes, keeping every recipe's size and every ingredient's number of recipes (5 seeds). % src: library.shuffled_cooccurrences; backbone_checks section 1
   \item The shuffled backbone has as many links as the real one: the pairs with the strongest evidence. % src: backbone_checks section 1; Cooccurrence.top_links
-  \item In this comparison both sides use only pairs with an expected count of at least 1 (62,083 of the 84,102 significant pairs; the real network then has 4,431 ingredients), and each network is compared with its own configuration model. % src: backbone_checks section 1
+  \item This comparison uses the restricted backbone, on both sides: only pairs with an expected count of at least 1 (62,083 of the 84,102 significant pairs, 4,431 ingredients); each network is compared with its own configuration model. % src: backbone_checks section 1
   \item Group removals (an allergen, meat, all animal products) are compared with removing as many random ingredients from the same degree deciles (20 draws). % src: breakdown section 3
 \end{itemize}

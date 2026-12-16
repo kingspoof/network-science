@@ -61,8 +61,11 @@ the test means nothing), and each network is compared with its own configuration
 
 - **Recipe cliques and popularity explain about half of the backbone's clustering beyond degrees** (shuffled 1.7x
   its configuration model, real 2.8x). The other half comes from which ingredients are combined.
-- **The disassortativity comes from how ingredients are combined.** Shuffled recipes are exactly as disassortative as
-  their degrees predict (-0.25 vs -0.25); the real backbone far more (-0.37 vs -0.19).
+- ~~The disassortativity comes from how ingredients are combined.~~ **Not robust (check 2026-12-16, backbone_checks
+  section 2, length-corrected comparison).** With the recipe-length correction (factor 1.07) on both sides, shuffled
+  recipes are far more disassortative than their degrees predict (-0.50 vs -0.09), more than the real backbone (-0.37
+  vs -0.17). Shuffled top links are noise, so they depend on how the expected count is computed. Clustering holds and
+  gets stronger: shuffled 0.11-0.12, 1.4-1.6x its configuration model, real 0.59, 3.1x.
 - **Early breakdown is not evidence of structure.** Shuffled recipes break down even earlier (0.02 vs 0.04), also
   relative to their own configuration model. Popular hubs with rare ingredients hanging on them are fragile whatever
   the combinations. The breakdown point also depends on the periphery (0.15 for the full backbone, 0.04 with
@@ -631,7 +634,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
   Still open: who checks `label_sample.csv` by hand, and Lucien states the LLM labelling in `dataset.tex` and
   `declarationofai.tex`.
-- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
+- **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** *Update (Jonas, 2026-12-16): the error rate in the report comes from a hand check of the random samples (`results/label_sample.csv`); the 9 errors of the targeted search are not stated, and the targeted search goes in the code cleanup.* Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
   labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
   (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,
   `meat_companions`, `meat_replacements` and `breakdown` and check `communities` (about an hour of compute; the numbers in

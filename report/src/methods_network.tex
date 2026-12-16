@@ -8,12 +8,11 @@ We build an ingredient network from the recipes and keep only the links that are
 
 \begin{itemize}
   \item Recipes and ingredients form a two-mode network; we project it onto the ingredients, with the number of shared recipes as link weight. % src: course L01; README
-  \item Full network: 8,612 ingredients, 1,748,421 links. % src: global_structure, Networks; node-level (Lucien)
   \item Backbone: a link is kept only if two ingredients share significantly more recipes than expected from their popularity, $n_i n_j / R$, where $n_i$ is the number of recipes containing ingredient $i$ and $R$ the number of recipes, Poisson test, Bonferroni over all $N(N-1)/2$ ingredient pairs, level 0.01; a statistically validated network \citep{tumminello2011validated} (course L12) with a Poisson instead of a hypergeometric test. % src: library.significant_links; CLAUDE.md; citation decided 2026-12-16
-  \item Backbone: 6,516 ingredients and 84,089 links in its largest connected component. % src: global_structure, Networks
-  \item Weights are used only for the test; all measures use the unweighted largest connected component. % src: CLAUDE.md conventions
+  \item Sizes: full network 8,612 ingredients and 1,748,421 links; backbone 6,516 ingredients and 84,089 links in its largest connected component. We call this network the backbone; every result refers to it unless a variant is named. Weights are used only for the test; all measures use the unweighted network. % src: global_structure, Networks
   \item Measures: clustering is the average local clustering coefficient, path length the mean shortest path, assortativity the degree correlation coefficient $r$; ingredients with one link count with clustering 0. % src: FINDINGS open questions, decided 2026-12-16
-  \item Sensitivity: a stricter level ($10^{-6}$) an expected count corrected for recipe length (one global factor, 1.07), and no multiple-testing correction (Section~\ref{sec:structure}). % src: global_structure section 4; backbone_checks section 2
+  \item Sensitivity: a stricter level ($10^{-6}$) and an expected count corrected for recipe length (one global factor, 1.07) (Section~\ref{sec:structure}). % src: global_structure section 4; backbone_checks section 2
+  \item Recipe diet: every recipe gets one diet, that of its most permissive ingredient (vegan, vegetarian, pescatarian, omnivore); 16k recipes with an ingredient of unknown origin (broth, bouillon) are left out. % src: library.diet; diets, first cells
 \end{itemize}
 
 % Checked 2026-12-16: 84,102 pairs pass the test; 84,089 of them are links of the largest connected component (6,516 nodes),
