@@ -1,43 +1,45 @@
-% Owner: Jonas (uses Lucien's full-network results; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude.
+% Owner: Jonas (uses Lucien's full-network results; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude; review of 2026-12-16 applied.
 % Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
 \subsection{Structure beyond popularity}
 \label{sec:structure}
 
 To see how much of the network's structure follows from ingredient popularity alone, we compare each network with null models that keep popularity.
 For the full network, almost all of it does.
-The backbone is different, and more than half of its extra clustering comes from which ingredients cooks combine.
+The backbone is different, and more than half of its extra clustering comes from how ingredients are combined.
 
-The configuration model of the full network nearly reproduces clustering (0.66 against 0.73), path length, assortativity and the breakdown under a degree attack (Table~\ref{tab:structure}). % src: global_structure sections 2 and 3 (clustering 0.73 vs 0.66, path 1.95, assortativity -0.36, breakdown 0.62 vs 0.63)
-Its hubs are simply the most common ingredients, such as water, salt and sugar.
-The full network captures little more than how often each ingredient is used. % src: global_structure, Networks
+The configuration model of the full network nearly reproduces its clustering (0.66 against 0.73), average distance, assortativity and breakdown under a targeted attack (Table~\ref{tab:structure}). % src: global_structure sections 2 and 3 (clustering 0.73 vs 0.66, distance 1.95, assortativity -0.36, breakdown 0.62 vs 0.63)
+Its largest hubs are the most common ingredients, led by water, salt and sugar. % src: global_structure, Networks (top 8: water, salt, sugar, egg, butter, flour, garlic, onion)
+The full network captures little more than how often each ingredient is used.
 
-The backbone's hubs are instead garlic, onion, scallion, ginger, olive oil and soy sauce.
-These are not the most used ingredients but those with the most significant partners.
-Water, salt and sugar, the hubs of the full network, are no longer among the largest. % src: global_structure, Networks (backbone top 8: garlic, onion, scallion, ginger, olive oil, soy sauce, pepper, black pepper) % src: global_structure, Networks
-The backbone is about four times as clustered as its configuration model (0.53 against 0.13) and more disassortative, with paths of similar length (Table~\ref{tab:structure}). % src: global_structure sections 2 and 3 (assortativity -0.23 vs -0.13, path 3.15 vs 2.96)
+In the backbone, the hubs are the ingredients with the most significant partners. % src: degree in the backbone = number of significant partners
+Garlic and onion stay among the eight largest, now with scallion, ginger, olive oil, soy sauce and two kinds of pepper. % src: global_structure, Networks (backbone top 8: garlic, onion, scallion, ginger, olive oil, soy sauce, pepper, black pepper)
+Water, salt and sugar drop to around rank 20. % src: breakdown cell 5 (degree ranks: salt 18, water 22, sugar about 24 of 6,516)
+The backbone is about four times as clustered as its configuration model (0.53 against 0.13) and more disassortative, at a similar average distance (Table~\ref{tab:structure}). % src: global_structure sections 2 and 3 (assortativity -0.23 vs -0.13, distance 3.15 vs 2.96)
 
 This comparison overstates the difference in clustering.
-Every recipe links all its ingredients to each other, so each recipe forms a clique and raises clustering by construction.
-The link swaps destroy these cliques. % src: CLAUDE.md known pitfalls
-Shuffled recipes (Section~\ref{sec:methods_nulls}) keep these cliques but make the combinations random.
-Shuffled recipes produce about 40\% of the real excess clustering, and only 10--25\% when the expected count is corrected for recipe length (Figure~\ref{fig:structure_nulls}).
-The rest, more than half, comes from which ingredients cooks combine.
-Ingredients that share a partner pair with each other more often than recipe size and ingredient popularity can account for. % src: backbone_checks sections 1 and 2: ratios 1.7x vs 2.8x, (1.7-1)/(2.8-1); corrected 1.5x vs 3.1x, 0.04 of 0.39 and (1.5-1)/(3.1-1)
+Every recipe links all its ingredients to each other, so each recipe forms a clique and raises clustering by construction. % src: CLAUDE.md known pitfalls
+The link swaps of the configuration model destroy these cliques, while shuffled recipes keep them and make only the combinations random (Section~\ref{sec:methods_nulls}).
+We compare both on the restricted backbone and take the clustering ratio to the configuration model, minus 1, as the excess clustering.
+Real recipes reach an excess of 1.8 and shuffled recipes 0.7, about 40\% of it (Figure~\ref{fig:structure_nulls}). % src: backbone_checks section 1: ratios 2.80 (real) and 1.69--1.74 (shuffled, 5 seeds); 0.72 / 1.80 = 0.40
+The other 60\% comes from how ingredients are combined.
+Ingredients that share a partner are linked to each other more often than recipe size and popularity predict.
+With the recipe-length correction, shuffled recipes reach about 25\% of the real excess. % src: backbone_checks section 2: ratios 3.06 (real) and 1.44--1.55 (shuffled); 0.50 / 2.06 = 0.24
+Almost no shuffled pair is then significant, so we use this value only as a check. % src: 11--13 significant pairs per shuffle with the correction (methods_nulls)
 
 Shuffled recipes give no clear answer on disassortativity.
-Relative to their configuration model they are far less disassortative than real recipes without the recipe-length correction, but more with it (Figure~\ref{fig:structure_nulls}). % src: backbone_checks sections 1 and 2 (gaps -0.18 / -0.01; corrected -0.20 / -0.41)
-We cannot tell whether the backbone's disassortativity comes from how cooks combine ingredients. % shuffled recipes have no preferred pairs: their strongest links are chance fluctuations, and which win depends on how the expected count is computed
+Relative to their configuration model, they are much less disassortative than real recipes without the recipe-length correction but more with it (Figure~\ref{fig:structure_nulls}). % src: backbone_checks sections 1 and 2 (gaps -0.18 / -0.01; corrected -0.20 / -0.41)
+We cannot tell whether the backbone's disassortativity comes from how ingredients are combined. % shuffled recipes have no preferred pairs: their strongest links are chance fluctuations, and which win depends on how the expected count is computed
 
-The backbone's excess over its configuration model persists at a stricter level ($10^{-6}$) and with the recipe-length correction (Table~\ref{tab:structure}). % src: global_structure section 4 (strict: clustering 0.53 vs 0.13, breakdown 0.13 vs 0.19; corrected: 0.52 vs 0.11, 1 seed)
+The backbone's higher clustering persists at a stricter level ($10^{-6}$) and with the recipe-length correction (Table~\ref{tab:structure}). % src: global_structure section 4 (strict: 0.53 vs 0.13; corrected: 0.52 vs 0.11, 1 seed)
 Whether the structure is more than a mix of cuisines is the subject of Section~\ref{sec:cuisines}.
 
 \begin{table}[t]
-\caption{Global measures of each network (real) and of its configuration model (config.; mean of 3 seeds, 1 seed for the stricter level and the recipe-length correction). Breakdown under degree attack as defined in Section~\ref{sec:methods_network}.}
+\caption{Global measures of each network (real) and of its configuration model (config.; mean of 3 seeds, 1 seed for the breakdown and for the two variants). Breakdown under a targeted attack as defined in Section~\ref{sec:methods_network}.}
 \label{tab:structure}
 \centering
 \begin{tabular}{l rr rr rr rr}
 \hline
- & \multicolumn{2}{c}{clustering} & \multicolumn{2}{c}{assortativity} & \multicolumn{2}{c}{path length} & \multicolumn{2}{c}{breakdown} \\
+ & \multicolumn{2}{c}{clustering} & \multicolumn{2}{c}{assortativity} & \multicolumn{2}{c}{average distance} & \multicolumn{2}{c}{breakdown} \\
 network & real & config. & real & config. & real & config. & real & config. \\
 \hline
 full network & 0.73 & 0.66 & $-0.36$ & $-0.36$ & 1.95 & 1.95 & 0.62 & 0.63 \\
@@ -51,7 +53,7 @@ backbone & 0.53 & 0.13 & $-0.23$ & $-0.13$ & 3.15 & 2.96 & 0.15 & 0.20 \\
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/backbone_checks_nulls.pdf}
-  \caption{Restricted backbone of real (blue) and shuffled recipes (orange, 5 seeds) against their configuration models (hollow, mean of 3 seeds), without (top) and with (bottom) the recipe-length correction. Labels: ratio or difference to the configuration model.}
+  \caption{Restricted backbone (expected count at least 1, Section~\ref{sec:methods_nulls}) of real (blue) and shuffled recipes (orange, 5 seeds) against their configuration models (hollow, mean of 3 seeds), without (top) and with (bottom) the recipe-length correction. Labels: ratio or difference to the configuration model.}
   \label{fig:structure_nulls}
 \end{figure}
 

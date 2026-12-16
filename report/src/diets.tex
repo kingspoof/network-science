@@ -1,4 +1,4 @@
-% Owner: Jonas (uses Roger's NMI with diet and his communities for the dish types; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude.
+% Owner: Jonas (uses Roger's NMI with diet and his communities for the dish types; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude; review of 2026-12-16 applied.
 % Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
 \subsection{Dietary categories}
 \label{sec:diets}
@@ -7,28 +7,27 @@ We test whether diet organises the network.
 It hardly does.
 Without meat the backbone is about as clustered and robust, and mainly the dishes change.
 
-The communities of the backbone match diet far less than origin. % src: communities section 8 (Roger), cell 48; origin regions section 5
-Their normalised mutual information is 0.09 with the ingredients' diet and 0.36 with their region of origin, which is known for 4,969 ingredients.
+The communities of the backbone barely match diet. % src: communities section 8 (Roger), cell 48
+Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with their region of origin, the region whose recipes use an ingredient most above average. % src: communities section 5 (origin: at least 1.5 times the average use and in at least 20 of that region's recipes)
+Origin is known for 4,969 ingredients, and shuffled labels give 0.004 and 0.006. % src: communities cell 48 (NMI chance, consensus)
 
 To compare diets at equal size, we build a backbone from 100,000 random recipes of each diet, with vegetarian excluding vegan (3 seeds). % src: diets section 1
-The four backbones are about as clustered, as long in path length and as robust as a backbone of 100,000 random recipes of any diet (Table~\ref{tab:diets}). % src: diets section 1
-Assortativity differs most.
-The pescatarian and omnivore backbones are more disassortative than their configuration models, the vegan and vegetarian ones hardly.
+Each of the four backbones has about the same clustering, average distance and breakdown as a backbone of 100,000 random recipes of any diet (Table~\ref{tab:diets}). % src: diets section 1
 
 The dishes differ instead (Figure~\ref{fig:diets_dishes}). % src: diets section 2
 We assign each recipe to the community that holds most of its ingredients. % src: library.dish_types; consensus communities (Roger)
-Of the vegetarian recipes 65\% are sweet, of the pescatarian ones 36\% East Asian and of the omnivore ones 61\% savoury Western. % src: diets section 2
-Some ingredients are nearly absent from the omnivore backbone but are hubs in the vegan one, among them ice, nutritional yeast, tamari, plant milk, gram flour and red lentil. % src: diets section 4 (mean degree vegan vs omnivore)
+Of the vegetarian recipes 65\% fall into the sweet community, of the pescatarian ones 36\% into the East Asian one and of the omnivore ones 61\% into the savoury Western one. % src: diets section 2
+Some ingredients are nearly absent from the omnivore backbone but well connected in the vegan one, with degree 30 to 48, among them nutritional yeast, tamari, plant milk, gram flour and red lentil. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)
 Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
 
 \begin{table}[t]
-\caption{Backbones of 100,000 random recipes per diet (mean of 3 seeds) and of their configuration models (config., 1 seed per sample). Breakdown under degree attack as defined in Section~\ref{sec:methods_network}.}
+\caption{Backbones of 100,000 random recipes per diet (mean of 3 seeds) and of their configuration models (config., 1 seed per sample). Breakdown under a targeted attack as defined in Section~\ref{sec:methods_network}.}
 \label{tab:diets}
 \centering
 \begin{tabular}{l rr rr r rr}
 \hline
- & \multicolumn{2}{c}{clustering} & \multicolumn{2}{c}{assortativity} & path & \multicolumn{2}{c}{breakdown} \\
-recipes & real & config. & real & config. & length & real & config. \\
+ & \multicolumn{2}{c}{clustering} & \multicolumn{2}{c}{assortativity} & average & \multicolumn{2}{c}{breakdown} \\
+recipes & real & config. & real & config. & distance & real & config. \\
 \hline
 vegan & 0.46 & 0.10 & $-0.11$ & $-0.09$ & 3.45 & 0.16 & 0.19 \\
 vegetarian & 0.45 & 0.13 & $-0.13$ & $-0.13$ & 3.49 & 0.16 & 0.18 \\

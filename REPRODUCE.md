@@ -33,31 +33,31 @@ notebook cell named.
 | Claim | Notebook, section |
 |---|---|
 | Full network and backbone against the configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks and §2–3 |
-| Hubs of the full network and the backbone | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks |
-| Restricted backbone: clustering 2.8x vs shuffled 1.7x; length-corrected 3.1x vs 1.5x | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison) and §2 (length-corrected comparison) |
-| Disassortativity −0.23 vs −0.13; restricted gaps −0.18 / −0.01, corrected −0.20 / −0.41 | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2; [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 and §2 |
-| Results hold for a stricter level (0.53 vs 0.13, breakdown 0.13 vs 0.19) and with the length correction (0.52 vs 0.11) | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4 |
-| **Table 1**: clustering, assortativity, path length and breakdown of the full network, the backbone, the stricter level and the length correction, each with its configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2 (table), §3 (breakdown table), §4 (sensitivity table); typed into [`report/src/structure.tex`](report/src/structure.tex) by hand |
+| Hubs of the full network and the backbone; water, salt, sugar around rank 20 in the backbone | [`global_structure.ipynb`](analysis/global_structure.ipynb), Networks; [`breakdown.ipynb`](analysis/breakdown.ipynb) §1 (degree table) |
+| Restricted backbone, excess clustering = ratio to the configuration model − 1: real 1.80, shuffled 0.72 (40%); length-corrected 2.06 and 0.50 (24%) | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison) and §2 (length-corrected comparison) |
+| Disassortativity −0.23 vs −0.13; origin unclear: restricted gaps −0.18 / −0.01, corrected −0.20 / −0.41 | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2; [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 and §2 |
+| Higher clustering holds for a stricter level (0.53 vs 0.13) and with the length correction (0.52 vs 0.11) | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4 |
+| **Table 1**: clustering, assortativity, average distance and breakdown of the full network, the backbone, the stricter level and the length correction, each with its configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2 (table), §3 (breakdown table), §4 (sensitivity table); typed into [`report/src/structure.tex`](report/src/structure.tex) by hand |
 | **Figure 1**: clustering and assortativity, real vs shuffled recipes, without and with the length correction | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §2, figure cell after the length-corrected comparison → [`report/figures/backbone_checks_nulls.pdf`](report/figures/backbone_checks_nulls.pdf) |
 
 ## 4.5 Universal roles
 
 | Claim | Notebook, section |
 |---|---|
-| 7 large communities, 2 functional (58% of the ingredients), used across regions | [`communities.ipynb`](analysis/communities.ipynb) §8 (consensus partition, world map); [`breakdown.ipynb`](analysis/breakdown.ipynb), community sizes |
+| 22 consensus communities, 7 with at least 10 ingredients; savoury Western and sweet hold 58% and are used across regions | [`communities.ipynb`](analysis/communities.ipynb) §8 (consensus partition, world map); [`breakdown.ipynb`](analysis/breakdown.ipynb), community sizes |
 | Modularity 0.52 vs 0.14 (10 rewired networks) | [`communities.ipynb`](analysis/communities.ipynb) §7 and §8 |
 | 54 universal links (255 with shuffled country labels) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §1 |
-| 127 connector and 79 provincial hubs | [`breakdown.ipynb`](analysis/breakdown.ipynb) §2b |
-| Breakdown at 15%: component of 2,665, pieces of at most 8, 2,372 single ingredients; satellites 43% vs 31–32% in the configuration model | [`breakdown.ipynb`](analysis/breakdown.ipynb) §1, satellite check |
-| Allergen and animal-product removal against random (column `random draws >= observed`) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3–4 |
-| **Figure 2**: degree attack; allergen and animal-product removal | [`breakdown.ipynb`](analysis/breakdown.ipynb), figure cell before the findings → [`report/figures/breakdown_removal.pdf`](report/figures/breakdown_removal.pdf) |
+| Roles (hub z ≥ 2.5; connector 0.30 < P ≤ 0.75; provincial P ≤ 0.30): 127 connector, 79 provincial, 1 kinless hub | [`breakdown.ipynb`](analysis/breakdown.ipynb) §2b |
+| Breakdown at 15%: component of 2,665, pieces of at most 8, 2,372 single ingredients; satellites 43% vs 31–32% in the configuration model; every community about half in the largest component at 15% | [`breakdown.ipynb`](analysis/breakdown.ipynb) §1 (community table, satellite check) |
+| Allergen and animal-product removal against random (column `random draws >= observed`); 9 degree bins, top bin 65–926 (printed in §3) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3–4 |
+| **Figure 2**: targeted attack; allergen and animal-product removal | [`breakdown.ipynb`](analysis/breakdown.ipynb), figure cell before the findings → [`report/figures/breakdown_removal.pdf`](report/figures/breakdown_removal.pdf) |
 
 ## 4.6 Dietary categories
 
 | Claim | Notebook, section |
 |---|---|
-| NMI with diet 0.09 vs origin region 0.36 (consensus partition) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
-| **Table 2**: diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, assortativity, path length, breakdown, each with its configuration model | [`diets.ipynb`](analysis/diets.ipynb) §1 (structure table); typed into [`report/src/diets.tex`](report/src/diets.tex) by hand |
+| NMI with diet 0.09 vs origin region 0.36 (consensus partition; chance 0.004 / 0.006) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
+| **Table 2**: diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, assortativity, average distance, breakdown, each with its configuration model | [`diets.ipynb`](analysis/diets.ipynb) §1 (structure table); typed into [`report/src/diets.tex`](report/src/diets.tex) by hand |
 | Dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2 |
-| Ingredients nearly absent from the omnivore backbone, hubs in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |
+| Ingredients nearly absent from the omnivore backbone, degree 30–48 in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |
 | **Figure 3**: dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2, figure cell → [`report/figures/diets_dishes.pdf`](report/figures/diets_dishes.pdf) |
