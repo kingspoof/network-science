@@ -125,7 +125,7 @@ boiled egg,candidate,tokens,True,"Egg, whole, cooked, hard-boiled",1,12.6,32.5,6
 bok choy,candidate,manual,True,"Cabbage, chinese (pak-choi), raw",1,1.5,46.2,13.8,"Cabbage, chinese (pak-choi), raw"
 bread,candidate,manual,True,"Bread, white wheat",1,10.7,17.9,8.1,"Bread, white wheat"
 bread crumb,candidate,tokens,True,"Bread, crumbs, dry, grated, plain",1,13.4,13.5,12.1,"Bread, crumbs, dry, grated, plain"
-bread roll,candidate,tokens,True,"Bread, roll, Mexican, bollilo",1,10.6,13.4,16.4,"Bread, roll, Mexican, bollilo"
+bread roll,candidate,manual,True,"Rolls, dinner, plain, commercially prepared (includes brown-and-serve)",1,10.9,14.0,18.8,"Rolls, dinner, plain, commercially prepared (includes brown-and-serve)"
 breadcrumb,candidate,manual,True,"Bread, crumbs, dry, grated, plain",1,13.4,13.5,12.1,"Bread, crumbs, dry, grated, plain"
 broad bean,candidate,manual,True,"Broadbeans (fava beans), mature seeds, cooked, boiled, with salt",1,7.6,27.6,3.3,"Broadbeans (fava beans), mature seeds, cooked, boiled, with salt"
 broccoli,candidate,tokens,True,"Broccoli, raw",5,3.0,42.6,11.2,"Broccoli, chinese, raw | Broccoli, flower clusters, raw | Broccoli, leaves, raw | Broccoli, raw | Broccoli, stalks, raw"
@@ -196,7 +196,7 @@ coriander,candidate,tokens,False,"Spices, coriander seed",1,12.4,16.6,53.7,"Spic
 coriander powder,candidate,unmatched,False,,0,,,,
 coriander seed,candidate,tokens,False,"Spices, coriander seed",1,12.4,16.6,53.7,"Spices, coriander seed"
 corn,candidate,tokens,True,"Corn, sweet, white, raw",2,3.2,15.1,13.2,"Corn, sweet, white, raw | Corn, sweet, yellow, raw"
-corn kernel,candidate,tokens,True,"Corn, yellow, whole kernel, frozen, microwaved",1,3.6,12.8,11.3,"Corn, yellow, whole kernel, frozen, microwaved"
+corn kernel,candidate,manual,True,"Corn, sweet, yellow, raw",1,3.3,15.2,14.1,"Corn, sweet, yellow, raw"
 corn oil,candidate,tokens,False,"Oil, corn and canola",1,0.0,0.0,100.0,"Oil, corn and canola"
 corn syrup,candidate,tokens,True,"Syrups, corn, dark",1,0.0,0.0,0.0,"Syrups, corn, dark"
 corn tortilla,candidate,tokens,True,"Tortillas, ready-to-bake or -fry, corn",1,5.7,10.5,11.8,"Tortillas, ready-to-bake or -fry, corn"
@@ -348,7 +348,7 @@ mustard,candidate,tokens,False,"Mustard, prepared, yellow",1,3.7,24.9,50.1,"Must
 mustard green,candidate,tokens,True,"Mustard greens, raw",1,2.9,42.4,14.0,"Mustard greens, raw"
 mustard powder,candidate,unmatched,False,,0,,,,
 mustard seed,candidate,tokens,False,"Spices, mustard seed, ground",1,26.1,20.5,64.2,"Spices, mustard seed, ground"
-napa cabbage,candidate,tokens,True,"Cabbage, napa, cooked",1,1.1,36.7,12.8,"Cabbage, napa, cooked"
+napa cabbage,candidate,manual,True,"Cabbage, chinese (pe-tsai), raw",1,1.2,30.0,11.2,"Cabbage, chinese (pe-tsai), raw"
 natural yogurt,candidate,manual,True,"Yogurt, plain, whole milk",1,3.5,22.8,48.0,"Yogurt, plain, whole milk"
 neutral oil,candidate,dropped words,False,"Oil, oat",64,0.0,0.0,100.0,"Oil, almond | Oil, apricot kernel | Oil, avocado | Oil, babassu | Oil, canola | Oil, cocoa butter | Oil, coconut | Oil, corn and canola | Oil, corn, industrial and retail, all purpose salad or cooking | Oil, corn, peanut, and olive | Oil, cottonseed, salad or cooking | Oil, cupu assu | Oil, flaxseed, cold pressed | Oil, flaxseed, contains added sliced flaxseed | Oil, grapeseed | Oil, hazelnut | Oil, industrial, canola (partially hydrogenated) oil for deep fat frying | Oil, industrial, canola for salads, woks and light frying | Oil, industrial, canola with antifoaming agent, principal uses salads, woks and light frying | Oil, industrial, canola, high oleic | Oil, industrial, coconut, confection fat, typical basis for ice cream coatings | Oil, industrial, coconut, principal uses candy coatings, oil sprays, roasting nuts | Oil, industrial, cottonseed, fully hydrogenated | Oil, industrial, mid-oleic, sunflower | Oil, industrial, palm and palm kernel, filling fat (non-hydrogenated) | Oil, industrial, palm kernel (hydrogenated), confection fat, intermediate grade product | Oil, industrial, palm kernel (hydrogenated), confection fat, uses similar to 95 degree hard butter | Oil, industrial, palm kernel (hydrogenated), filling fat | Oil, industrial, palm kernel, confection fat, uses similar to high quality cocoa butter | Oil, industrial, soy ( partially hydrogenated), all purpose | Oil, industrial, soy (partially hydrogenated ) and soy (winterized), pourable clear fry | Oil, industrial, soy (partially hydrogenated ), palm, principal uses icings and fillings | Oil, industrial, soy (partially hydrogenated)  and cottonseed, principal use as a tortilla shortening | Oil, industrial, soy (partially hydrogenated), multiuse for non-dairy butter flavor | Oil, industrial, soy (partially hydrogenated), principal uses popcorn and flavoring vegetables | Oil, industrial, soy, fully hydrogenated | Oil, industrial, soy, refined, for woks and light frying | Oil, mustard | Oil, nutmeg butter | Oil, oat | Oil, olive, salad or cooking | Oil, palm | Oil, peanut, salad or cooking | Oil, poppyseed | Oil, rice bran | Oil, safflower, salad or cooking, high oleic (primary safflower oil of commerce) | Oil, safflower, salad or cooking, linoleic, (over 70%) | Oil, sesame, salad or cooking | Oil, sheanut | Oil, soybean lecithin | Oil, soybean, salad or cooking | Oil, soybean, salad or cooking, (partially hydrogenated) | Oil, soybean, salad or cooking, (partially hydrogenated) and cottonseed | Oil, sunflower, high oleic (70% and over) | Oil, sunflower, linoleic (less than 60%) | Oil, sunflower, linoleic, (approx. 65%) | Oil, sunflower, linoleic, (partially hydrogenated) | Oil, teaseed | Oil, tomatoseed | Oil, ucuhuba butter | Oil, vegetable, Natreon canola, high stability, non trans, high oleic (70%) | Oil, vegetable, soybean, refined | Oil, walnut | Oil, wheat germ"
 nigella seed,candidate,dropped words,False,"Spices, dill seed",1,16.0,21.0,42.9,"Spices, dill seed"
@@ -549,4 +549,4 @@ yellow cheese,candidate,dropped words,False,"Cheese, blue",54,22.2,26.4,71.1,"Ch
 yellow onion,candidate,manual,True,"Onions, raw",1,1.1,11.0,2.2,"Onions, raw"
 yogurt,candidate,manual,True,"Yogurt, plain, whole milk",1,3.5,22.8,48.0,"Yogurt, plain, whole milk"
 yufka,candidate,unmatched,False,,0,,,,
-zucchini,candidate,tokens,True,"Squash, zucchini, baby, raw",1,2.7,51.6,17.1,"Squash, zucchini, baby, raw"
+zucchini,candidate,manual,True,"Squash, summer, zucchini, includes skin, raw",1,1.2,28.5,16.9,"Squash, summer, zucchini, includes skin, raw"
