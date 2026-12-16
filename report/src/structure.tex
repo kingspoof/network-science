@@ -1,0 +1,29 @@
+% Owner: Jonas (uses Lucien's full-network results; he checks those lines). Status: claim skeleton (2026-12-16).
+% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+\subsection{Structure beyond popularity}
+\label{sec:structure}
+
+% Verdict sentence
+The full network is explained by ingredient popularity; the backbone is not, and about half of its extra structure comes from which ingredients cooks combine.
+
+\begin{itemize}
+  \item Full network against its configuration model: clustering 0.73 vs 0.66, path length 1.95 vs 1.95, assortativity $-0.36$ vs $-0.36$, breakdown under degree attack 0.62 vs 0.63: popularity explains it. % src: global_structure table
+  \item Its disassortativity is structural: both null models reproduce it, so it follows from the heavy-tailed degrees, not from a mixing preference. % src: node-level (Lucien), interpretation of the degree correlations
+  \item Its clustering is entirely cliques and popularity: shuffled recipes are even more clustered (0.81) than real ones (0.73). % src: backbone_checks; node-level (Lucien)
+  \item The hubs are water, salt and sugar in the full network, but garlic, onion, scallion, ginger and soy sauce in the backbone. % src: global_structure findings
+  \item Backbone against its configuration model: clustering 0.53 vs 0.13 (about 4 times), assortativity $-0.23$ vs $-0.13$, path length 3.15 vs 2.96. % src: global_structure table
+  \item About half of the extra clustering is recipe structure: shuffled recipes reach 1.7 times their configuration model, real recipes 2.8 times (expected count $\geq 1$). % src: backbone_checks table
+  \item The disassortativity comes from how ingredients are combined: shuffled recipes are exactly as disassortative as their degrees predict ($-0.25$ vs $-0.25$), the real backbone far more ($-0.37$ vs $-0.19$). % src: backbone_checks table
+  \item Degrees are heavy-tailed; a log-normal fits better than a power law in both networks (course L06). % src: global_structure section 1
+  \item The structure does not depend on one country: without Japan (15\% of the recipes) clustering is 0.53 and assortativity $-0.22$; within countries it also survives (Section~\ref{sec:cuisines}). % src: backbone_checks sections 3 and 4
+\end{itemize}
+
+% Figure 1 (to make, from backbone_checks): clustering and assortativity, each as real / configuration model / shuffled recipes.
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}Figure placeholder: clustering and assortativity of the real backbone, its configuration model and shuffled recipes.\vspace{2em}}}
+  \caption{Placeholder. Real backbone against its two null models.}
+  \label{fig:structure_nulls}
+\end{figure}
+
+% Open: label sec:cuisines belongs to Roger's section 4.4.

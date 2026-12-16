@@ -1,0 +1,16 @@
+% Owner: Jonas. Status: claim skeleton (2026-12-16), not prose yet.
+% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+\subsection{Null models}
+\label{sec:methods_nulls}
+
+% Verdict sentence
+Every result is compared with two null models: one keeps the degrees, the other keeps the recipes.
+
+\begin{itemize}
+  \item Configuration model: degree-preserving link swaps on the network itself (3 seeds); a result that survives it does not follow from the degrees alone (course L02, L04). % src: library.configuration_model; global_structure
+  \item Why that is not enough for recipes: every recipe links all its ingredients to each other (a clique), so clustering is high by construction, and the link swap destroys these cliques. % src: CLAUDE.md known pitfalls
+  \item Shuffled recipes: ingredients are shuffled across recipes, keeping every recipe's size and every ingredient's number of recipes (5 seeds); the recipe cliques stay, only the choice of ingredients becomes random. % src: library.shuffled_cooccurrences; backbone_checks section 1
+  \item On shuffled data almost no pair is significant, so we compare backbones of equal size (the same number of strongest links). % src: backbone_checks section 1; Cooccurrence.top_links
+  \item Fair comparison: both sides use only pairs with an expected count of at least 1 (62,083 of the 84,102 backbone pairs), and each network is compared with its own configuration model. % src: backbone_checks section 1
+  \item Reading: a property the shuffled recipes reproduce comes from recipe structure and popularity; what only the real recipes show comes from which ingredients cooks combine. % src: backbone_checks findings
+\end{itemize}

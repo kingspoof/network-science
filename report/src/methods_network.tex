@@ -1,0 +1,22 @@
+% Owner: Jonas. Status: claim skeleton (2026-12-16), not prose yet.
+% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+\subsection{Network and backbone}
+\label{sec:methods_network}
+
+% Verdict sentence
+We build an ingredient network from the recipes and keep only the links that popularity alone cannot explain.
+
+\begin{itemize}
+  \item Recipes and ingredients form a two-mode network; we project it onto the ingredients, with the number of shared recipes as link weight. % src: course L01; README
+  \item Full network: 8,612 ingredients, 1,748,421 links, mean degree 406, density 0.047. % src: global_structure, Networks; node-level (Lucien)
+  \item Backbone: a link is kept only if two ingredients share significantly more recipes than expected from their popularity, $n_i n_j / R$ (Poisson approximation, Bonferroni over all pairs, level 0.01). % src: library.significant_links; CLAUDE.md
+  \item This is a statistically validated network \citep{tumminello2011validated} (also course L12), with a Poisson approximation instead of the hypergeometric test. % src: FINDINGS open questions, decided 2026-12-16
+  \item Backbone: 6,516 ingredients, 84,089 links, mean degree 26; 4.8\% of the pairs pass the test. % src: global_structure, Networks
+  \item Weights are used only for the test; all measures are computed on the unweighted network, restricted to its largest connected component. % src: CLAUDE.md conventions
+  \item Conventions: ``clustering'' always means the average local clustering coefficient; path length is the mean shortest path in the largest component; assortativity is the degree correlation coefficient $r$. % src: FINDINGS open questions, decided 2026-12-16
+  \item Robustness of the definition: a stricter level ($10^{-6}$) and a correction for recipe length (78,785 links) give the same results. % src: global_structure section 4; backbone_checks section 2
+  \item Rare ingredients have expected counts below 1, where the test is meaningless; about 25\% of the ingredients, mostly rare ones, are not in the backbone. % src: global_structure caveats
+\end{itemize}
+
+% Open: total number of recipes R (from dataset.tex / Lucien) for the first item.
+% Open: FINDINGS gives the backbone as 84,089 links (global_structure) and 84,102 pairs (backbone_checks, links_fusion); find out which is right before writing.

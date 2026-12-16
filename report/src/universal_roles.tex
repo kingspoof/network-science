@@ -1,0 +1,28 @@
+% Owner: Jonas (uses Roger's universal links and communities; he checks those lines). Status: claim skeleton (2026-12-16).
+% Numbers from FINDINGS.md; the source of each number is in the comment at the end of its line.
+\subsection{Universal roles}
+\label{sec:universal}
+
+% Verdict sentence
+Above the regional cuisines lies a thin universal layer: a few hubs used in every cuisine hold the backbone together, and no food group does.
+
+\begin{itemize}
+  \item The universal layer is thin: 2 of the about 7 communities are functional and used everywhere (savoury basics, baking), and only 54 links are significant in at least 40 of 50 countries (baking, aromatic bases such as garlic with onion, olive oil with garlic). % src: communities (Roger); links_fusion section 1 (Roger)
+  \item The backbone is far more modular than its degrees imply: median participation coefficient 0.14 against 0.67 in the configuration model. % src: breakdown section 2b
+  \item 127 connector hubs link the cuisines (garlic, onion, scallion, ginger, soy sauce, pepper); 79 provincial hubs stay within one (olive oil, sesame oil, parsley, thyme); the configuration model has almost only kinless hubs. % src: breakdown section 2b
+  \item Under a degree attack the backbone crumbles rather than splitting into cuisines: at 15\% removed, the largest component (2,665 ingredients) still mixes all cuisines. % src: breakdown section 1
+  \item The reason is satellites: 43\% of the non-hub ingredients (2,372, median degree 2) are linked only to the best-connected 15\%. % src: breakdown section 1
+  \item This fragility comes from popularity, not from cooking: shuffled recipes break down even earlier (0.02 vs 0.04 of nodes removed, expected count $\geq 1$). % src: backbone_checks table
+  \item Hubs matter more than bridges: removing the ingredients with most links into other communities breaks the backbone later (0.19) than removing the best-connected (0.16 static, 0.15 recalculated). % src: breakdown section 2
+  \item No food group holds cooking together: removing all ingredients of one allergen leaves 98--100\% connected, as much as a degree-matched random removal (milk 97.9\% vs 98.2\%); without all animal products (2,221 ingredients, 41\% of the links) 96.5\% stays connected (random 95.2\%). % src: breakdown sections 3 and 4
+  \item Method in one sentence: the random baseline replaces each removed ingredient by a random one from the same degree decile (20 repeats). % src: breakdown section 3
+  \item Caveats: static removal without substitution; the allergen labels are AI-made and were not checked. % src: breakdown caveats; labels
+\end{itemize}
+
+% Figure 2 (to make, from breakdown and backbone_checks): attack curves (real, configuration model, shuffled recipes) and allergen removal against degree-matched random removal.
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}Figure placeholder: largest component under degree attack; allergen and animal-product removal against degree-matched random removal.\vspace{2em}}}
+  \caption{Placeholder. What holds the backbone together.}
+  \label{fig:universal_attack}
+\end{figure}
