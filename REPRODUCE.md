@@ -40,7 +40,7 @@ notebook cell named.
 | **Table 1**: clustering, assortativity, average distance and breakdown of the full network, the backbone, the stricter level and the length correction, each with its configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2 (table), §3 (breakdown table), §4 (sensitivity table); typed into [`report/src/structure.tex`](report/src/structure.tex) by hand |
 | **Figure 1**: clustering and assortativity, real vs shuffled recipes, without and with the length correction | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §2, figure cell after the length-corrected comparison → [`report/figures/backbone_checks_nulls.pdf`](report/figures/backbone_checks_nulls.pdf) |
 
-## 4.5 Universal roles
+## 4.5 Shared hubs and robustness
 
 | Claim | Notebook, section |
 |---|---|
@@ -52,7 +52,7 @@ notebook cell named.
 | Allergen and animal-product removal against random (column `random draws >= observed`); 9 degree bins, top bin 65–926 (printed in §3) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3–4 |
 | **Figure 2**: targeted attack; allergen and animal-product removal | [`breakdown.ipynb`](analysis/breakdown.ipynb), figure cell before the findings → [`report/figures/breakdown_removal.pdf`](report/figures/breakdown_removal.pdf) |
 
-## 4.6 Dietary categories
+## 4.6 Diets
 
 | Claim | Notebook, section |
 |---|---|

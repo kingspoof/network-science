@@ -1,6 +1,6 @@
 % Owner: Jonas (uses Roger's NMI with diet and his communities for the dish types; he checks those lines). Status: prose draft (2026-12-16), drafted with Claude; review of 2026-12-16 applied.
 % Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
-\subsection{Dietary categories}
+\subsection{Diets}
 \label{sec:diets}
 
 We test whether diet organises the network.
@@ -8,16 +8,20 @@ It hardly does.
 Without meat the backbone is about as clustered and robust, and mainly the dishes change.
 
 The communities of the backbone barely match diet. % src: communities section 8 (Roger), cell 48
-Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with their region of origin, the region whose recipes use an ingredient most above average. % src: communities section 5 (origin: at least 1.5 times the average use and in at least 20 of that region's recipes)
-Origin is known for 4,969 ingredients and, unlike diet, is derived from the same recipes as the network. Shuffled labels give 0.004 and 0.006. % src: communities cell 48 (NMI chance, consensus)
+Their normalised mutual information with the ingredients' diet is 0.09, against 0.36 with the ingredients' region of origin. % src: communities cell 48 (consensus: 0.092 / 0.359)
+Diet is a label of each ingredient in the data, while the region of origin comes from the recipes themselves. % src: communities section 5 (Roger)
+An ingredient's origin is the region whose recipes use it most above the average, if they use it at least 1.5 times as often and in at least 20 recipes, which is the case for 4,969 ingredients. % src: communities section 5 (at least 1.5x the average use and in at least 20 of that region's recipes; others left out)
+Both values are well above those of shuffled labels (0.004 and 0.006), so diet matches the communities a little, but far less than origin. % src: communities cell 48 (NMI chance 0.004 diet, 0.006 origin)
 
-To compare diets at equal size, we build a backbone from 100,000 random recipes of each diet, with vegetarian excluding vegan (3 seeds). % src: diets section 1
-Each of the four backbones has about the same clustering, average distance and breakdown as a backbone of 100,000 random recipes of any diet (Table~\ref{tab:diets}). % src: diets section 1
+A backbone built from more recipes has more links, so we compare diets at equal size. % src: diets section 1 (markdown)
+For each diet we build a backbone from 100,000 random recipes (3 seeds), with vegetarian excluding vegan. % src: diets section 1
+All four are about as clustered as a backbone of 100,000 random recipes of any diet (0.43 to 0.46 against 0.43), with a similar average distance and breakdown (Table~\ref{tab:diets}). % src: diets section 1
 
-What differs is the dishes (Figure~\ref{fig:diets_dishes}). % src: diets section 2
+What changes with diet are the dishes (Figure~\ref{fig:diets_dishes}). % src: diets section 2
 We assign each recipe to the community that holds most of its ingredients. % src: library.dish_types; consensus communities (Roger)
-Of the vegetarian recipes 65\% fall into the sweet community, of the pescatarian ones 36\% into the East Asian one and of the omnivore ones 61\% into the savoury Western one. % src: diets section 2
-Some ingredients are nearly absent from the omnivore backbone but well connected in the vegan one, with degree 30 to 48, among them nutritional yeast, tamari, plant milk, gram flour and red lentil. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)
+Vegetarian recipes are mostly sweet (65\%), omnivore recipes mostly savoury Western (61\%), and pescatarian recipes are often East Asian (36\%). % src: diets section 2
+The vegan backbone also has well-connected ingredients that the omnivore backbone hardly contains. % src: diets section 4
+Nutritional yeast, tamari, plant milk, gram flour and red lentil have 30 to 48 links in the vegan backbone but almost none in the omnivore one. % src: diets section 4 (mean vegan degree: nutritional yeast 48, tamari 42, plant milk 40, gram flour 36, red lentil 30; omnivore 0--2)
 Whether the network can also suggest meat replacements is tested in Section~\ref{sec:substitutes}. % pointer, decided in report/OUTLINE.md
 
 \begin{table}[t]
