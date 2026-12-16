@@ -554,8 +554,12 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   - Done (Jonas): the bipartite null with a fair restriction (expected count >= 1) changes one claim: recipe cliques
     and popularity explain about half of the backbone's extra clustering and its early breakdown, not its
     disassortativity (see Backbone checks). The full-network clustering check (0.81 shuffled) is unaffected.
-  - (owner: Jonas, decision: team) Report methods: our backbone is a "statistically validated network" (Tumminello et al. 2011, PLoS ONE), with a
-    Poisson instead of a hypergeometric test. Cite it?
+  - Decided (2026-12-16): cite Tumminello et al. 2011 for the backbone (`\citep{tumminello2011validated}`, entry in
+    `report/thesis.bib`). Our backbone is their "statistically validated network" with a Poisson approximation instead
+    of the hypergeometric test (slightly stricter for very popular ingredients). Sentence for the methods: "We keep a
+    link only if two ingredients share significantly more recipes than expected from their popularity, i.e. a
+    statistically validated network \citep{tumminello2011validated}, using a Poisson approximation to the
+    hypergeometric test with Bonferroni correction at level 0.01."
   - (owner: open, decision: team) Japan supplies 15% of all recipes and a third of the pescatarian ones. A general
     caveat for the whole report?
   - Done (Jonas): sensitivity check without Japanese recipes (`backbone_checks.ipynb` section 4). The global results
