@@ -1,5 +1,5 @@
 preprocessing:
-  database_path: "/Users/lucien/Desktop/recipies-crawler/data.nosync/recipes.db"
+  database_path: "/Users/lucien/Desktop/network-science/data.nosynch/final.db"
   output_path: "/Users/lucien/Desktop/network-science/data.nosynch/"
   recipe-filters:
     # the least amount of times a recipie needs to be mentioned
