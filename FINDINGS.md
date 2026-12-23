@@ -154,10 +154,10 @@ communities. The full network is near-clique and only gives popularity groups. N
 
 | | Q | NMI across seeds | NMI with origin region | NMI with diet |
 |---|---|---|---|---|
-| Louvain (50 seeds) | 0.520 ± 0.003 | 0.81 | 0.32-0.39 | 0.08-0.12 |
-| Leiden (50 seeds) | 0.523 ± 0.001 | 0.89 | 0.32-0.39 | 0.08-0.12 |
-| Label Propagation (50 seeds) | 0.35 ± 0.16 | 0.56 (min 0.08: some runs collapse into one community) | 0.32-0.39 | 0.08-0.12 |
-| Consensus of the 50 Louvain runs | 0.523 | NMI 0.90 with Louvain / Leiden | | |
+| Louvain (50 seeds) | 0.520 ± 0.003 | 0.81 | 0.37 | 0.09 |
+| Leiden (50 seeds) | 0.523 ± 0.001 | 0.89 | 0.36 | 0.09 |
+| Label Propagation (50 seeds) | 0.35 ± 0.16 | 0.56 (min 0.08: some runs collapse into one community) | 0.23 | 0.09 |
+| Consensus of the 50 Louvain runs | 0.523 | NMI 0.90 with Louvain / Leiden | 0.37 | 0.09 |
 | Configuration model (degree-preserving) | 0.139 ± 0.001 | | | |
 | Chance level (shuffled labels) | | | < 0.09 | < 0.09 |
 
@@ -165,16 +165,18 @@ communities. The full network is near-clique and only gives popularity groups. N
   olive oil) and baking (sugar, egg, butter, flour). Five are regional: East Asia (soy sauce, sesame oil, sake),
   Southeast Asia (ginger, shallot, coconut milk), South Asia (cumin, coriander, turmeric), the Americas (avocado,
   jalapeño, tortilla) and West Africa (palm oil, crayfish, scotch bonnet).
-- **Ingredients group by where they are cooked, not by diet.** NMI is highest with origin region (0.32-0.39), then
-  macro-region (0.27-0.32), food group (0.15-0.22) and diet (0.08-0.12), for every algorithm.
+- **Ingredients group by where they are cooked, not by diet.** For Louvain, Leiden and the consensus, NMI is
+  highest with origin region (0.36-0.37), then macro-region (0.28-0.30), food group (0.15) and diet (0.09). Every
+  algorithm gives this order on the strict backbone (0.33-0.39, 0.30-0.33, 0.19-0.22, 0.10-0.12). On the full backbone
+  the three weaker algorithms match the macro-region slightly better than the origin region (0.26-0.30 vs 0.23-0.27).
 - **Not explained by the degrees.** Under the configuration model Q drops from 0.52 to 0.14.
 - **Algorithms agree.** Louvain and Leiden: NMI 0.93. Girvan-Newman on a strict backbone (level 1e-175, ~770 nodes):
   Q = 0.583 against 0.607 for Louvain, NMI 0.70-0.83 with the others. The exact Girvan-Newman on the full backbone
   (`girvan_newman_full.py`, 10 h, results in `analysis/results/`) peaks at Q = 0.421: the same 7 large communities,
   but ~3,300 ingredients end up alone, because edge betweenness cuts off the periphery first.
 - **Robust to how the backbone is built.** Backbones from 7.7k to 220k links keep 5-8 large communities, with NMI
-  0.66-0.82 with the reference and 0.33-0.37 with origin region. Removing links at random lowers NMI with the reference
-  slowly (0.85 at 10% removed, 0.73 at 50%, 0.61 at 80%), while NMI with origin region barely moves (0.35 to 0.31).
+  0.66-0.82 with the reference and 0.35-0.39 with origin region. Removing links at random lowers NMI with the reference
+  slowly (0.85 at 10% removed, 0.73 at 50%, 0.61 at 80%), while NMI with origin region barely moves (0.36 to 0.32).
 - **Firmness.** 79% of ingredients have a consensus membership score >= 0.9. The least firm popular ingredients are
   the ones shared between cuisines: white vinegar, tomato purée, ketchup, garlic, shrimp, carrot, oyster sauce, cumin,
   lime juice, ginger. These are candidate bridges, and could explain the early breakdown under degree attack (for Jonas).
@@ -201,7 +203,7 @@ Caveats:
 - Rare ingredients (~25%) are not in the backbone, so they have no community.
 - The West Africa and Americas communities rest on one or two websites. Report them as tentative.
 - About half of the backbone links only reflect that two ingredients belong to the same cuisines (see Universal vs
-  local links). Without them South and Southeast Asia merge and the North American community dissolves, so the
+  local links). Without them South and Southeast Asia merge, so the
   regional communities mean "used in the same cuisines" more than "combined in the same recipes".
 
 ## Anti-network / taboos (owner: Lucien)
@@ -239,45 +241,46 @@ Backbone = the usual test on the sample alone; agreement = overlap of the link s
 
 | | minimum | evidence | groups that pass |
 |---|---|---|---|
-| signature profile | **500 recipes** | same country: r 0.81 (90% of comparisons >= 0.75), above every pair of neighbouring countries (median 0.46) | 68 countries, 34 languages |
-| backbone | **2,000 recipes** | same and different countries separate only from 1,000 recipes; the same-country overlap levels off from 2,000 (0.54, max 0.59 at 8,000) | 50 countries, 30 languages |
+| signature profile | **500 recipes** | same country: r 0.81 (89% of comparisons >= 0.75), above almost every pair of neighbouring countries (median 0.50) | 69 countries, 38 languages |
+| backbone | **2,000 recipes** | same and different countries separate only from 1,000 recipes; the same-country overlap levels off from 2,000 (0.54, max 0.58 at 8,000) | 51 countries, 34 languages |
 
-**Website bias: neglected at country level.** Many countries come from a single website, so we compared 87 websites
-(>= 2,000 recipes, 1,000 per sample). Two halves of one website agree at r 0.87, two websites of the same country at
-0.70, and websites of different countries at 0.21. A website does add its own style, but the country effect is about
-three times larger (0.70 - 0.21 against 0.87 - 0.70). So a single website stands for its country well enough, and we
+**Website bias: neglected at country level.** Many countries come from a single website, so we compared 94 websites
+(>= 2,000 recipes, 1,000 per sample). Two halves of one website agree at r 0.88, two websites of the same country at
+0.70, and websites of different countries and languages at 0.18. A website does add its own style, but the country effect is about
+three times larger (0.70 - 0.18 against 0.88 - 0.70). So a single website stands for its country well enough, and we
 treat websites as samples of their country. Exceptions and limits: Spain's two websites agree at only 0.27. For
-backbones the website effect is relatively larger (overlap 0.47 within a website, 0.22 between websites of one country,
-0.07 between countries), so backbone comparisons of single-website countries are weaker evidence.
+backbones the website effect is relatively larger (overlap 0.48 within a website, 0.21 between websites of one country,
+0.06 between countries), so backbone comparisons of single-website countries are weaker evidence.
 
 **Language as a marker of cuisine (tested).** Hypothesis: language marks a cuisine better than country does
-(Chile/Colombia vs US/UK/Australia). Pairs of the 59 countries with >= 1,000 recipes, profile r:
+(Chile/Colombia vs US/UK/Australia). Pairs of the 60 countries with >= 1,000 recipes, profile r:
 
 | | same region | other region |
 |---|---|---|
-| same language | 0.46 | 0.26 |
-| other language | 0.34 | 0.13 |
+| same language | 0.50 | 0.25 |
+| other language | 0.34 | 0.12 |
 
 Partly supported. Sharing a language raises similarity in both columns, but geography is the stronger factor:
 neighbours with different languages are more alike than distant countries with the same language. The most similar
-distant same-language pairs follow colonial history (GB-ZA, AU-ZA, BO-ES, DZ-FR, BR-PT). The least similar are
+distant same-language pairs follow colonial history (GB-ZA, BO-ES, AU-ZA, DZ-FR, BR-PT). The least similar are
 English-language websites from Asia (GB-PH, IE-PH, CN-ZA). So language is used only as a second lens on the cuisine map
 (colour by language), not as the grouping.
-Caveats: 47% of recipes have no detected language; a country's language is the most common language of its recipes,
+Caveats: language is the website's configured language (column `language`), not `detected_language`, which labels whole
+websites wrongly (most Taiwanese recipes as Korean); cookpad.com counts as one website per country; a country's language is the most common language of its recipes,
 which for IN, PH, CN means the website's language, not the cuisine's.
 
-**Signature ingredients.** 68 countries with >= 500 recipes. An ingredient qualifies if it is significantly
+**Signature ingredients.** 69 countries with >= 500 recipes. An ingredient qualifies if it is significantly
 over-represented against all other recipes (Poisson, Bonferroni over countries x ingredients), has lift >= 2 and is used
 in >= 2% of the country's recipes. Ranking is by `p_in * log(p_in / p_out)` (contribution to the KL divergence), which
-favours ingredients that are both common and distinctive. 2,492 country-ingredient pairs qualify. In the 39 countries
+favours ingredients that are both common and distinctive. 2,515 country-ingredient pairs qualify. In the 40 countries
 with several websites, 82% of the top-5 signatures are over-represented on at least 2 of them. Examples: India
 asafetida, curry leaf, urad dal; China Shaoxing wine, light and dark soy sauce; Nigeria crayfish, habanero, palm oil;
 Peru aji amarillo, aji panca; Germany vegetable broth, Schmand; Italy extra virgin olive oil, Parmigiano Reggiano.
 
-**Signature triangles.** 50 countries with >= 2,000 recipes; triangles of the country's backbone among ingredients in
->= 2% of its recipes (58,098). We rank by the cohesion ratio: how much more often the three are combined in the
+**Signature triangles.** 51 countries with >= 2,000 recipes; triangles of the country's backbone among ingredients in
+>= 2% of its recipes (63,687). We rank by the cohesion ratio: how much more often the three are combined in the
 country than their own popularity there and the combining habits elsewhere predict. The ratio is tested with Poisson,
-Bonferroni. 1,129 triangles are significant. Examples: Philippine adobo (bay leaf, soy sauce, vinegar, x15.9), Korean
+Bonferroni. 1,245 triangles are significant. Examples: Philippine adobo (bay leaf, soy sauce, vinegar, x15.9), Korean
 chili powder, mirin, onion (x13.8), Spanish olive oil, garlic, vinegar (x7.7), Algerian coriander, onion, pepper
 (x7.6), Hungarian bell pepper, paprika, tomato (x4.4), Belgian milk, nutmeg, potato, South Indian coconut, mustard
 seed, oil. **Mirepoix** (carrot, celery, onion): strongest in Italy (x5.5, 2.9% of recipes, the soffritto). France
@@ -285,18 +288,19 @@ also combines the three more than elsewhere (x2.4), but only 0.8% of its recipes
 
 **Cuisine similarity map.** Each country's signature profile from 500 recipes, correlation averaged over 10 seeds,
 average-linkage tree.
-- The best cut by silhouette is Asia vs the rest (silhouette 0.26, stability ARI 0.96).
-- The best finer cut (>= 4 clusters) is 10 clusters (silhouette 0.17, stability 0.96):
+- The best cut by silhouette is Asia vs the rest (silhouette 0.26, stability ARI 1.00).
+- The best finer cut (>= 4 clusters) is 11 clusters (silhouette 0.18, stability 0.97; 10 and 12 are almost as good, 0.17):
   - Iberia with Latin America
-  - Germanic and Nordic Europe
+  - Germanic and Nordic Europe, with Canada
   - Central and Eastern Europe
   - Mediterranean (IT, FR, GR, DZ, AL, IL)
-  - Southeast Asia with China
+  - Southeast Asia (ID, VN, MY, TH)
+  - China with the Philippines
   - Japan, Taiwan, Korea
-  - Turkey with Saudi Arabia
-  - India alone
-  - two English-language groups that cross regions: US, CA, LB, CM, EG, NG, IR and ZA, GB, AU
-- NMI of the 10 clusters with region is 0.70 (chance 0.23), with language 0.65 (chance 0.47).
+  - Middle East (TR, SA, EG, LB, IR)
+  - India with Bangladesh
+  - two English-language groups that cross regions: US, CM, NG, TT and ZA, GB, AU
+- NMI of the 11 clusters with region is 0.71 (chance 0.25), with language 0.67 (chance 0.51).
 - Silhouettes are low at every cut, so beyond Asia vs the rest the cuisines form a continuum.
 
 Caveats of part 2:
@@ -312,52 +316,58 @@ Results for reuse: `analysis/results/signature_ingredients.csv`, `signature_tria
 
 ## Universal vs local links, fusion recipes (owner: Roger, `analysis/links_fusion.ipynb`)
 
-**Universal vs local links.** Each of the 84,102 global backbone pairs tested in each of the 50 countries with
+**Universal vs local links.** Each of the 84,102 global backbone pairs tested in each of the 51 countries with
 >= 2,000 recipes (all its recipes, Poisson, Bonferroni over the backbone links). Null: country labels shuffled among
 these recipes (sizes kept, 3 seeds), so every "country" is a sample of one mixed cuisine.
 
 | significant in | countries | null |
 |---|---|---|
-| >= 40 of 50 countries (universal) | 54 | 255 |
-| exactly 1 country | 27,699 | 11,056 |
-| no country | 43,480 (52%) | 56,739 |
+| >= 40 of 51 countries (universal) | 72 | 365 |
+| exactly 1 country | 28,701 | 11,265 |
+| no country | 41,589 (49%) | 56,194 |
 
 - Universal links are few and basic: baking (egg, flour, butter, milk, sugar, baking powder), aromatic bases
   (garlic-onion, carrot-celery, onion-tomato), olive oil with garlic/oregano/basil, ginger and sesame oil with soy
   sauce, cinnamon-clove, apple-cinnamon, coriander-cumin.
 - Link counts are comparable between links, not between countries (the US confirms 9.7k links, Latvia 144). Per
-  country, at an equal 2,000 recipes (5 samples, majority): 984 of 1,447 links belong to one country's backbone only,
-  67% confirmed on two websites. They are mostly dish-level pairings (green chutney + sev in India, corn husk + lard in
+  country, at an equal 2,000 recipes (5 samples, majority): 1,029 of 1,487 links belong to one country's backbone only,
+  69% confirmed on two websites. They are mostly dish-level pairings (green chutney + sev in India, corn husk + lard in
   Mexico, okra + sinigang mix in the Philippines) and sometimes a website's taste for foreign food.
 
 **Half of the backbone comes from mixing cuisines.** Backbone of the recipes with a country, once with the usual
 expected count `n_a n_b / R` (pooled) and once summed within groups, `sum_c n_a,c n_b,c / R_c` (stratified).
-- Stratified by country, 49% of the pooled links are no longer significant; by region 37%; by random groups of the
+- Stratified by country, 50% of the pooled links are no longer significant; by region 38%; by random groups of the
   same sizes 0.3% (3 seeds).
 - The lost links have lift ~1.0 inside the countries (garlic-water, pepper-soy sauce, sugar-yogurt): the two
   ingredients belong to the same cuisines but are not combined more than by chance in any of them (Simpson's paradox).
 - Communities partly rest on these links. Leiden on the country-stratified backbone: Q 0.48 (pooled 0.52), NMI 0.53
-  with the pooled partition. Baking, savoury and East Asia stay; South and Southeast Asia merge; the North American
-  community (mayonnaise, ketchup, sour cream) dissolves.
+  with the pooled partition. Baking, savoury and East Asia stay; South and Southeast Asia merge (in all 5
+  seeds, never on the pooled backbone). The North American community (mayonnaise, ketchup, sour cream) is unstable on both
+  backbones (separate in 1 of 5 seeds each); the earlier claim that it dissolves is withdrawn.
 
-**Fusion recipes.** 268 region markers: lift >= 5 vs the other regions, >= 1% of the region's recipes, significant,
+**Fusion recipes.** 259 region markers: lift >= 5 vs the other regions, >= 1% of the region's recipes, significant,
 over-represented on >= 2 of the region's websites, marker of one region only. A recipe uses a region if it has >= 2 of
 its markers; fusion = uses >= 2 regions.
-- 1.1% of recipes are fusion; 20.7% use only their own region, 4.3% exactly one foreign region (borrowed dish), 73.9%
-  no region. Fusion share by origin: Southeast Asia 6.6%, Oceania 3.6%, South Asia 2.8%; Europe 0.6%, Middle East
-  0.5%, Latin America 0.3%.
+- 1.6% of recipes are fusion; 21.6% use only their own region, 4.1% exactly one foreign region (borrowed dish), 72.7%
+  no region. Fusion share by origin: Southeast Asia 8.2%, Oceania 4.0%, South Asia 3.0%; Europe 0.6%, Middle East
+  0.6%, Latin America 0.3%.
 - Region pairs, against independence and within the recipe's origin region (Bonferroni over 36 pairs): most pairs are
   combined less than expected; Europe, Latin America and the Middle East with East Asia almost never (<= 1/16x).
-  Above chance within origin: South + Southeast Asia (2,684 recipes, 1.7x), Oceania with Southeast Asia (3.8x), East
-  Asia (2.3x) and South Asia (2.2x), Sub-Saharan Africa + South Asia (1.6x).
-- The largest pair is old fusion: turmeric, clove, coconut with shallot, coconut milk, lemongrass, galangal (the spice
-  pastes of Indonesian, Malay, Thai cooking). Thailand, Vietnam, Indonesia and Malaysia have the most fusion (6-14% of
-  recipes) but only 1.1-1.3x their own ingredients shuffled among their recipes.
-- Deliberate fusion is Western and English-language: Australia (4.6x its shuffle, mostly Southeast Asian markers),
-  Ireland 2.9x, South Africa 2.3x, Taiwan 2.3x, the US 2.2x, Sweden 2.2x.
+  Above chance within origin: South + Southeast Asia (4,700 recipes, 1.6x), Oceania with Southeast Asia (3.3x), East
+  Asia (2.5x) and South Asia (2.2x), Sub-Saharan Africa + South Asia (1.7x); 11 of 36 pairs in total.
+- Southeast + East Asia has the most recipes (5,488), but barely above chance (1.1x within origin), and its lead rests on
+  one marker: oyster sauce, a Chinese sauce that passes as Southeast Asian. Without it: 3,826 (0.95x) against 4,652 (1.7x)
+  for South + Southeast Asia. Do not report the ranking of these two pairs as a result.
+- South + Southeast Asia is old fusion: turmeric, clove, cardamom with shallot, lemongrass, coconut milk, galangal (the
+  spice pastes of Indonesian, Malay, Thai cooking). Highest fusion shares: China 13.4% (8.0% without oyster sauce),
+  Malaysia 11.3%, Thailand 9.8%, Indonesia 8.0%, Vietnam 6.9%; the four Southeast Asian countries reach only 0.95-1.45x
+  their own ingredients shuffled among their recipes.
+- Deliberate fusion is Western and English-language: Australia (4.8x its shuffle, mostly Southeast Asian markers),
+  Ireland 2.6x, the US 2.4x, South Africa 2.4x, Taiwan 2.2x, Sweden 2.0x. (Bangladesh and Nigeria reach 2.7x, but on 31
+  and 18 fusion recipes.)
 
 Caveats:
-- Markers are names. North America + South Asia (garlic powder, onion powder, black bean with cilantro, chili powder) is
+- Markers are names. North America + South Asia (black bean, jalapeno, kosher salt with cilantro, chili powder) is
   Tex-Mex seasoning, not Indian food. Oceania and Sub-Saharan Africa markers are partly regional English words
   ("thickened cream", "cake flour"); a name filter for this also removed real markers, so it was not used.
 - Shared tropical ingredients are assigned to one region (coconut milk to Southeast Asia, turmeric to South Asia), so
@@ -578,9 +588,17 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
 - Domain bias: does a single source website drive structure or communities?
 
 ## Open questions
+- **Data switch (Roger, 2026-12-23): `recipes.pkl` of 2026-12-20.** Only the recipe metadata changed (country, region,
+  language); ingredients, networks and communities are identical. SHA-256 of the new file:
+  `3431234fe76f7e3c6701d4a6cd2c1d1ad483a2462dcf311a0f5758d0ac933312`.
+  Re-run on the new data: `communities`, `signatures`, `links_fusion` and their CSVs. **Not re-run yet:** Jonas's
+  `backbone_checks` (stratified backbone), `diets`, `meat_companions`, `meat_replacements`, and any country-based part of
+  Lucien's notebooks. The report still quotes old numbers of Roger's: `universal_roles.tex` (54 links in 50 countries,
+  now 72 in 51; 255, now 365) and `diets.tex` (NMI 0.36, now 0.37; 4,969 ingredients, now 5,163), also in `REPRODUCE.md`.
+  For languages use the new column `language`, not `detected_language` (31,203 Taiwanese recipes are detected as Korean).
 - (Answered: no single website drives the community structure, except the small West Africa and Americas
   communities; see Communities.)
-- Half of the backbone links (49%) disappear when the expected count is computed within countries (see Universal vs
+- Half of the backbone links (50%) disappear when the expected count is computed within countries (see Universal vs
   local links). Do the global-structure results (clustering, assortativity, robustness) hold on the
   country-stratified backbone? (Answered, Jonas: yes, see Backbone checks. The stratified expected count is now
   `Cooccurrence.stratified_expected` in `library/`.)

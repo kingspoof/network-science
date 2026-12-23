@@ -4,7 +4,6 @@ JP,chicken bouillon,sesame oil,2956,3.385170091651292,7,True
 JP,dashi,mirin,4388,3.0947765324055183,7,True
 JP,ginger,potato starch,3286,2.4962352755774586,7,True
 JP,ginger,sake,9521,2.264404191252471,7,True
-JP,ketchup,onion,2879,3.149148064404158,7,True
 JP,milk,pancake mix,1069,6.456928414737493,7,True
 JP,sake,soy sauce,21624,2.0560701930051053,7,True
 JP,soy sauce,sugar,19766,1.5757272930330692,7,True
@@ -17,10 +16,8 @@ TR,cayenne pepper,onion,4556,2.4242437586603724,3,True
 TR,cayenne pepper,pepper,4226,2.84587153683774,3,True
 TR,cayenne pepper,tomato paste,2889,2.8238227625777506,3,True
 TR,chili paste,cumin,1205,4.708802124937073,3,True
-TR,chili paste,onion,2634,3.2126663490422818,3,True
 TR,chili paste,tomato paste,2271,5.088201597824633,3,True
 TR,cinnamon,walnut,1641,4.1096412101614845,3,True
-TR,cocoa powder,vanilla,2166,3.397342193876963,3,True
 TR,corn,gherkin,331,20.578619588170348,3,True
 TR,cumin,ground meat,1845,4.228355372465121,3,True
 TR,cumin,pepper,3331,2.602702556480308,3,True
@@ -47,7 +44,58 @@ BR,ham,mozzarella,912,9.297518867398004,4,True
 BR,ham,mozzarella cheese,486,7.993054530811922,4,True
 BR,ham,oregano,619,4.864044562728525,4,True
 BR,ketchup,mustard,453,23.564074674682594,4,True
+US,all-purpose flour,sugar,2648,2.377249058682669,5,True
 US,baking soda,cinnamon,1507,3.8287242320445443,5,True
+US,cayenne pepper,cumin,646,5.3508985293963915,5,True
+ID,bay leaf,candlenut,4032,2.9461278607552663,5,True
+ID,bay leaf,chicken,2452,2.0059093949845486,5,False
+ID,bay leaf,coconut milk,3065,2.336830195845382,5,True
+ID,bay leaf,coriander,2327,2.5073331152820977,5,True
+ID,bay leaf,galangal,5036,3.578552742377228,5,True
+ID,bay leaf,ginger,3880,2.486294854379045,5,True
+ID,bay leaf,kaffir lime leaf,4023,2.9363229265276876,5,True
+ID,bay leaf,lemongrass,5293,3.342926629280069,5,True
+ID,bay leaf,shallot,6835,1.8015267941367834,5,True
+ID,bay leaf,turmeric,3375,2.929461010011533,5,True
+ID,bird's eye chili,shallot,5059,1.6511222457729497,5,True
+ID,butter,milk powder,155,6.490568692394985,5,True
+ID,cabbage,scallion,1062,2.655029248463216,5,True
+ID,candlenut,chicken,2154,2.1607198327290305,5,True
+ID,candlenut,coconut milk,2394,2.238116740800978,5,True
+ID,candlenut,coriander,2313,3.0559989363228075,5,True
+ID,candlenut,cumin,690,3.691913360081908,5,True
+ID,candlenut,garlic,6147,1.5174586125994083,5,False
+ID,candlenut,ginger,3412,2.6809692990776135,5,True
+ID,candlenut,kaffir lime leaf,3234,2.8943810872713036,5,True
+ID,candlenut,lemongrass,4007,3.1031745574706426,5,True
+ID,candlenut,shallot,5837,1.8864869829206552,5,True
+ID,candlenut,turmeric,3424,3.6442621767756807,5,True
+ID,cardamom,cumin,293,12.490789377904369,5,True
+ID,cardamom,nutmeg,372,9.502687803261665,5,True
+ID,carrot,scallion,1880,2.239637263200719,5,True
+ID,celery,scallion,1208,3.113371123234543,5,True
+ID,chili pepper,shallot,4757,1.6204176560914543,5,False
+ID,clove,cumin,311,9.94671845960063,5,True
+ID,clove,nutmeg,528,10.118930559184223,5,True
+ID,coriander,galangal,2214,2.8447611992491475,5,True
+ID,coriander,kaffir lime leaf,1900,2.507574719194994,5,True
+ID,coriander,lemongrass,2315,2.6437625384478327,5,True
+ID,coriander,shallot,3420,1.629951985141288,5,True
+ID,cumin,galangal,721,3.751701768233927,5,True
+ID,cumin,ginger,728,3.4160453465672553,5,True
+ID,cumin,kaffir lime leaf,643,3.4366562853548728,5,True
+ID,cumin,lemongrass,808,3.7368671101719637,5,True
+ID,cumin,star anise,221,10.831198455869451,5,True
+ID,egg yolk,milk powder,219,13.229073086981693,5,True
+ID,flour,milk powder,379,5.5675719194958,5,True
+ID,galangal,garlic,6134,1.4726110221056081,5,False
+ID,ginger,kaffir lime leaf,3410,2.676454797603551,5,True
+ID,glutinous rice,pandan leaf,173,15.794736789169834,5,True
+ID,kaffir lime leaf,turmeric,3022,3.212869112430166,5,True
+ID,kecap manis,oyster sauce,1134,2.9675744046010313,5,True
+ID,nutmeg,star anise,314,9.221363549969467,5,True
+ID,onion,oyster sauce,1278,2.408057339813745,5,True
+ID,shallot,turmeric,4731,1.8163517004041803,5,True
 TW,bread flour,butter,362,5.0643635344586,2,True
 TW,cake flour,powdered sugar,295,7.8293324281881835,2,True
 TW,chili,garlic,890,2.801244553115922,2,True
@@ -68,12 +116,9 @@ IN,asafetida,mustard seed,2219,3.5895350351293946,21,True
 IN,asafetida,tamarind,612,3.6028289536878217,21,True
 IN,asafetida,toor dal,483,4.662768676867686,21,True
 IN,asafetida,urad dal,1279,3.462863610068053,21,True
-IN,basmati rice,bay leaf,518,7.814219701743331,21,True
 IN,basmati rice,cinnamon,456,5.160948286596471,21,True
-IN,basmati rice,clove,579,7.12961734078828,21,True
 IN,basmati rice,mint leaf,260,7.052285862652667,21,True
 IN,bay leaf,black cardamom,325,9.970633104500383,21,True
-IN,bay leaf,cinnamon,1077,5.332838422786568,21,True
 IN,bay leaf,garam masala,906,3.078258842134074,21,True
 IN,bay leaf,garlic ginger paste,557,3.6661528088710837,21,True
 IN,bay leaf,green cardamom,281,7.472376494234635,21,True
@@ -114,7 +159,6 @@ IN,coconut,curry leaf,1767,2.897455885074922,21,True
 IN,coconut,mustard seed,1671,2.9957455875152195,21,True
 IN,coconut,urad dal,1044,3.132657569903876,21,True
 IN,coconut oil,curry leaf,788,3.6881219918634853,21,True
-IN,coriander powder,cumin powder,494,4.756110179368373,21,True
 IN,coriander powder,garam masala,1312,4.078988868583816,21,True
 IN,coriander powder,garlic ginger paste,690,4.155719302737992,21,True
 IN,coriander powder,onion,1616,2.0787625456969487,21,True
@@ -122,6 +166,7 @@ IN,coriander powder,tomato,1280,2.7875357221441726,21,True
 IN,coriander powder,turmeric,1371,2.8798858107118264,21,True
 IN,coriander seed,fenugreek seed,389,5.838834366302834,21,True
 IN,coriander seed,tamarind,321,5.09816306131767,21,True
+IN,cornstarch,scallion,244,7.390014044044836,21,True
 IN,cumin seed,curry leaf,1740,2.120939637466576,21,True
 IN,curry leaf,dried red chili,976,3.55412301128853,21,True
 IN,curry leaf,mustard seed,3034,3.840122000265601,21,True
@@ -165,41 +210,7 @@ KR,chili powder,scallion,4115,1.7005129228597395,1,
 KR,chili powder,soy sauce,4069,1.5473686203820411,1,
 KR,cucumber,vinegar,781,3.61439842209073,1,
 KR,sesame oil,sesame salt,924,2.476246780119083,1,
-SA,basmati rice,turmeric,218,9.48236176411203,1,
-SA,lettuce,mayonnaise,207,7.864109589041096,1,
-SA,milk powder,yeast,140,12.198179979777553,1,
-ID,bay leaf,candlenut,1760,3.294099001285782,4,True
-ID,bay leaf,coconut milk,1625,2.646500008112318,4,True
-ID,bay leaf,coriander,1111,2.8387413281631986,4,True
-ID,bay leaf,galangal,2453,4.285958398909204,4,True
-ID,bay leaf,ginger,1617,2.622872194124802,4,True
-ID,bay leaf,kaffir lime leaf,1629,3.1798481470512807,4,True
-ID,bay leaf,lemongrass,2398,3.9663250184086354,4,True
-ID,bay leaf,shallot,3430,1.8983604979351871,4,True
-ID,bay leaf,turmeric,1542,3.3580829045520124,4,True
-ID,candlenut,coconut milk,1301,2.614096612442618,4,True
-ID,candlenut,coriander,1107,3.489676636771183,4,True
-ID,candlenut,garlic,3082,1.5697309436001432,4,False
-ID,candlenut,ginger,1390,2.7816834894888856,4,True
-ID,candlenut,kaffir lime leaf,1282,3.08744425595128,4,True
-ID,candlenut,lemongrass,1697,3.4629543481299208,4,True
-ID,candlenut,shallot,2892,1.9747342571657671,4,True
-ID,candlenut,turmeric,1539,4.13496143414138,4,True
-ID,carrot,scallion,1374,2.2526333039184454,4,True
-ID,celery,scallion,672,2.906257253681796,4,True
-ID,chili pepper,shallot,2786,1.6806907853682762,4,False
-ID,chili sauce,ketchup,177,12.106648836496202,4,True
-ID,clove,nutmeg,259,11.298245391663349,4,True
-ID,coconut,pandan leaf,211,5.828630366158359,4,True
-ID,coconut milk,kaffir lime leaf,1156,2.4224983437809673,4,True
-ID,coriander,galangal,1091,3.2106187609633583,4,True
-ID,coriander,kaffir lime leaf,847,2.784724862579362,4,True
-ID,coriander,lemongrass,1083,3.0170406569122763,4,True
-ID,galangal,garlic,3221,1.5314743713221537,4,False
-ID,ginger,kaffir lime leaf,1347,2.8113947224171776,4,True
-ID,kaffir lime leaf,turmeric,1274,3.5699619600263897,4,True
-ID,kecap manis,oyster sauce,582,2.8484481695202017,4,True
-ID,margarine,milk powder,254,7.555114639536749,4,True
+SA,butter,vanilla,1066,2.161983414382802,2,False
 IT,baking powder,seed oil,427,5.793305903231496,6,True
 IT,baking powder,sunflower oil,311,4.951354890489366,6,True
 IT,basil,eggplant,276,7.045177894166517,6,True
@@ -214,6 +225,24 @@ DE,red pepper,yellow bell pepper,105,29.96157786885246,5,True
 FR,bouquet garni,carrot,178,8.442905914098722,3,True
 FR,dill,smoked salmon,86,23.655427603140023,3,True
 FR,leek,turnip,70,17.53858753858754,3,True
+EG,aleppo pepper,extra virgin olive oil,77,12.794826779026218,5,False
+EG,cardamom,mastic,258,7.703635014836796,5,True
+EG,cardamom,onion,1009,1.9606808750175444,5,False
+EG,cheddar cheese,mozzarella cheese,118,5.909156790313478,5,True
+EG,curry powder,turmeric,162,7.956480718549315,5,True
+EG,extra virgin olive oil,oregano,144,7.484583843655146,5,False
+EG,extra virgin olive oil,shallot,75,13.823942498347654,5,False
+EG,extra virgin olive oil,yellow onion,109,10.769390879643689,5,False
+EG,ketchup,mayonnaise,109,10.393534009036513,5,True
+EG,kosher salt,lemon,269,3.8298316723006853,5,False
+EG,kosher salt,red pepper flake,123,12.09910999414221,5,False
+EG,kosher salt,shallot,82,12.675258089101366,5,False
+EG,kosher salt,yellow onion,143,11.84876218975159,5,False
+EG,lentil,rice,96,5.954058776806989,5,True
+EG,milk powder,yeast,106,9.594086146142432,5,True
+EG,pasta,vermicelli,124,11.407059211611415,5,True
+EG,rice,vermicelli,176,7.741683988756133,5,True
+EG,tomato juice,tomato paste,243,4.8745953819594305,5,True
 ZA,baking soda,cake flour,208,4.637173486335498,2,True
 ZA,bay leaf,beef stock,112,7.6343749999999995,2,True
 ZA,cake flour,salt,848,2.102542706752349,2,False
@@ -254,8 +283,6 @@ AU,butter cream,powdered sugar,184,9.185093932861102,2,False
 AU,buttercake mix,food coloring,88,35.39367785090085,2,False
 AU,buttermilk,self-raising flour,194,6.217606602475929,2,False
 AU,crushed tomato,tomato paste,88,10.13176445154765,2,True
-AU,fish sauce,kaffir lime leaf,92,17.561495135688684,2,True
-AU,fish sauce,palm sugar,150,18.388083259346946,2,True
 AU,fish sauce,peanut oil,186,7.070649596965387,2,True
 AU,food coloring,powdered sugar,231,7.366139476002703,2,False
 AU,garlic,yellow onion,796,2.05676557317454,2,False
@@ -265,6 +292,9 @@ AU,milk,self-raising flour,606,3.0480836885681075,2,False
 AU,milk,superfine sugar,647,2.1896171350021185,2,True
 AU,orange juice,orange rind,133,18.844025539677713,2,False
 AU,self-raising flour,superfine sugar,660,3.1322805746740867,2,False
+VN,condensed milk,milk,93,6.842202034432037,4,True
+VN,fish sauce,sugar,2307,1.5771597496444634,4,False
+VN,pineapple,tomato,234,4.43828011087789,4,True
 IL,baharat,ground beef,124,11.269930108490371,2,True
 IL,baharat,onion,250,3.4712606156972794,2,True
 IL,bell pepper,yellow bell pepper,96,11.922242314647377,2,False
@@ -280,7 +310,6 @@ IL,ground beef,paprika,221,5.1985065094921925,2,True
 IL,ground beef,parsley,225,3.685802668521877,2,True
 IL,heavy cream,pudding,281,6.9629533581388365,2,True
 IL,hot paprika,sweet paprika,72,36.69573283858998,2,True
-IL,paprika,turmeric,294,4.279009290522828,2,True
 ES,bell pepper,extra virgin olive oil,705,1.9865780537316426,4,False
 ES,bell pepper,parsley,722,2.0627963010018875,4,False
 ES,extra virgin olive oil,leek,550,2.1444423734617533,4,False
@@ -289,6 +318,7 @@ ES,extra virgin olive oil,potato,921,1.8790205698032838,4,False
 ES,extra virgin olive oil,vinegar,512,2.328049175024264,4,False
 ES,leek,parsley,567,2.2414929618142323,4,True
 ES,lettuce,vinegar,101,6.9755451474201475,4,True
+ES,parsley,white wine,691,2.140002311717951,4,True
 NO,coriander,red chili,200,4.270767192115507,5,True
 NO,lemon,olive oil,719,2.0394998582398407,5,True
 NO,pizza dough,pizza sauce,27,41.09099852434825,5,True
@@ -302,6 +332,7 @@ SK,pudding,vanilla sugar,178,3.940519504027514,4,True
 MX,ancho chile,guajillo chile,79,10.63678155268204,3,True
 MX,baking powder,condensed milk,409,2.67033783139424,3,True
 MX,black pepper,cilantro,388,2.575603063464226,3,False
+MX,black pepper,kosher salt,260,3.3834588252624873,3,False
 MX,black pepper,white onion,207,3.0352832512315273,3,False
 MX,butter,condensed milk,794,1.946266559255281,3,False
 MX,chicken bouillon cube,corn oil,288,3.3668932071992077,3,False
@@ -337,7 +368,6 @@ MX,garlic,white onion,386,3.8210707056101794,3,False
 MX,jalapeno,salt,283,2.998976472409256,3,False
 MX,kosher salt,lime juice,167,7.4718496250428865,3,False
 MX,kosher salt,olive oil,272,4.077591563135523,3,False
-MX,kosher salt,oregano,145,4.661413394376944,3,False
 MX,kosher salt,roma tomato,114,10.526654752672219,3,False
 MX,kosher salt,white onion,216,6.695902196060674,3,False
 MX,maggi sauce,worcestershire sauce,94,7.582744197007187,3,True
@@ -354,6 +384,50 @@ AT,rum,vanilla sugar,151,4.170431408244903,2,True
 PL,allspice,parsley root,65,12.122666365552545,3,True
 PL,corn,mayonnaise,161,6.755940786910791,3,True
 PL,margarine,vanilla sugar,174,4.3719258034745385,3,True
+MY,asam gelugor,coconut milk,202,3.5721246479917004,3,True
+MY,asam gelugor,lemongrass,208,3.494540001267311,3,True
+MY,asam gelugor,turmeric,157,4.152552940328865,3,True
+MY,baby corn,cauliflower,46,37.643175582990395,3,True
+MY,basmati rice,cucumber,73,7.821311512212643,3,True
+MY,basmati rice,ghee,48,19.243951612903224,3,True
+MY,basmati rice,pandan leaf,112,7.212327288428325,3,True
+MY,bird's eye chili,kaffir lime leaf,280,2.5714148265743013,3,True
+MY,cardamom,ginger,235,3.19158093937195,3,True
+MY,carrot,cauliflower,97,7.723264931598265,3,True
+MY,cauliflower,kaffir lime leaf,85,8.143380507879153,3,True
+MY,chicken,garlic,1420,1.454712534919154,3,False
+MY,chili paste,kaffir lime leaf,176,3.5110247246431334,3,True
+MY,chili paste,lemongrass,364,2.719722327464469,3,True
+MY,chili sauce,oyster sauce,326,4.5656856444432705,3,True
+MY,chili sauce,sweet soy sauce,144,3.9609918041290593,3,False
+MY,chili sauce,tomato sauce,149,9.429691954754611,3,True
+MY,clove,ghee,50,14.307770715913179,3,True
+MY,coconut,glutinous rice flour,41,16.102081961816985,3,True
+MY,coconut,limewater,52,21.754032258064516,3,True
+MY,coconut milk,kerisik,209,5.034587623662427,3,True
+MY,coconut milk,turmeric leaf,180,4.68657937806874,3,True
+MY,coriander seed,cumin,55,14.821428571428571,3,True
+MY,cucumber,pandan leaf,139,3.7038675853135605,3,True
+MY,cucumber,rice,126,5.972260845383759,3,True
+MY,cumin,sweet cumin,43,25.49285714285714,3,True
+MY,curry leaf,curry powder,146,7.422160440567113,3,True
+MY,curry leaf,fish curry powder,59,12.50955173486161,3,True
+MY,galangal,kerisik,157,8.513509674926997,3,True
+MY,galangal,turmeric leaf,138,8.08823800313162,3,True
+MY,ginger,kerisik,207,2.988397699807309,3,True
+MY,kaffir lime leaf,tom yum paste,103,13.433558789369407,3,True
+MY,kaffir lime leaf,turmeric leaf,107,7.0667012627573085,3,True
+MY,kerisik,lemongrass,184,4.211015949437503,3,True
+MY,kerisik,turmeric leaf,132,21.108058301222986,3,True
+MY,lemongrass,onion,850,1.6875266235365376,3,False
+MY,lemongrass,turmeric leaf,200,4.9472620312540485,3,True
+MY,limewater,tapioca flour,46,35.091911764705884,3,True
+MY,oyster sauce,sweet soy sauce,316,4.100219677443912,3,True
+MY,palm sugar,pandan leaf,208,4.271943263388016,3,True
+MY,pandan leaf,rice,184,5.241875790931449,3,True
+MY,rice flour,tapioca flour,59,9.743166089965397,3,True
+MY,tempeh,tofu,69,28.363695090439276,3,True
+MY,turmeric,turmeric leaf,167,6.503396503539299,3,True
 SE,cocoa,dark chocolate,53,10.143419913419914,2,True
 SE,cocoa,vanilla sugar,89,7.30757373152069,2,True
 SE,coriander,fish sauce,79,8.845358997087502,2,True
@@ -408,6 +482,35 @@ GR,fennel,scallion,115,4.462670037317925,2,True
 GR,flour,water,539,1.9466227192571661,2,False
 GR,mahlab,mastic,26,49.51181474480151,2,True
 GR,scallion,spinach,96,4.482384227206099,2,True
+TH,basil leaf,coconut milk,107,4.789237206749897,1,
+TH,basil leaf,green curry paste,56,11.550497866287339,1,
+TH,chili powder,toasted rice powder,87,16.0791672567625,1,
+TH,chili sauce,ketchup,56,15.552796793530309,1,
+TH,cilantro,thai chili,62,7.0959160405764905,1,
+TH,coconut milk,green curry paste,146,8.483836494790276,1,
+TH,coconut milk,thai eggplant,97,5.7032259033430455,1,
+TH,coriander root,dark soy sauce,118,3.949069087551931,1,
+TH,coriander root,garlic,517,2.138669506877844,1,
+TH,culantro,galangal,85,5.795454545454546,1,
+TH,culantro,lemongrass,104,4.787808233675522,1,
+TH,culantro,shallot,140,4.7278937970654455,1,
+TH,dried chili pepper,galangal,98,4.793478260869565,1,
+TH,dried chili pepper,lemongrass,125,4.1282836463025765,1,
+TH,dried chili pepper,shallot,164,3.9731927375338807,1,
+TH,fermented soybean paste,ginger,101,8.262859292229571,1,
+TH,fingerroot,green peppercorn,27,32.786910669975185,1,
+TH,fish sauce,galangal,410,2.1486801242236027,1,
+TH,galangal,lime,153,3.22734375,1,
+TH,garlic,oyster sauce,1106,1.7449930572893022,1,
+TH,green curry paste,thai eggplant,76,20.59171597633136,1,
+TH,kaffir lime leaf,red curry paste,159,3.8262032085561497,1,
+TH,lemongrass,lime,201,2.8627582945285215,1,
+TH,mint,toasted rice powder,36,23.478260869565215,1,
+TH,oyster sauce,seasoning sauce,417,2.7353883659851466,1,
+TH,oyster sauce,sugar,958,1.5991082169519364,1,
+TH,shallot,shrimp paste,185,3.737219460218111,1,
+TH,shallot,tamarind paste,147,3.5742877105814763,1,
+TH,shallot,toasted rice powder,101,4.893810566962463,1,
 RU,bay leaf,beef,79,6.02032390218922,2,True
 RU,bay leaf,dill,158,4.17231308411215,2,False
 RU,bay leaf,mustard green,155,3.3335491135947586,2,False
@@ -423,6 +526,7 @@ RU,celeriac root,parsley root,31,93.11732548359966,2,False
 RU,cheese,pepper,140,5.2913630807816245,2,False
 RU,cilantro,coriander,50,10.731670673076922,2,True
 RU,dill,potato,244,2.6214263368147472,2,False
+RU,dry yeast,sugar,196,2.8275168435848967,2,True
 RU,flour,sour cream,471,1.8192378820323145,2,False
 RU,mustard green,onion,450,2.04553264604811,2,False
 RU,mustard green,potato,306,2.6774700129355966,2,False
@@ -448,31 +552,12 @@ HU,lemon zest,powdered sugar,245,2.3823598779134296,2,True
 HU,marjoram,onion,171,3.3459489790790773,2,True
 HU,marjoram,paprika,97,4.470201854165297,2,True
 HU,pepper,thyme,212,2.415207320839361,2,True
-VN,bean curd skin,leek,44,13.389140271493213,3,True
-VN,black pepper,chicken bouillon powder,74,5.110535405872193,3,False
-VN,black pepper,granulated sugar,67,4.565411629245826,3,False
-VN,black pepper,vegetable oil,108,3.8462566120849955,3,False
-VN,carrot,shiitake mushroom,144,3.0108323146388165,3,True
-VN,chicken bouillon powder,granulated sugar,38,10.129909909909909,3,False
-VN,chicken bouillon powder,vegetable oil,56,7.8022412656558995,3,False
-VN,fish sauce,seasoning powder,365,1.9810467658625346,3,False
-VN,fish sauce,shallot,858,1.7490782076719578,3,False
-VN,fish sauce,sugar,1142,1.407878203077087,3,False
-VN,garlic powder,kosher salt,50,11.011871534367906,3,False
-VN,glutinous rice,mung bean,26,21.370555555555555,3,True
-VN,granulated sugar,vegetable oil,58,7.9731475029036005,3,False
-VN,granulated sugar,water,85,4.228919714165616,3,False
-VN,kosher salt,onion powder,38,16.072327044025158,3,False
-VN,leek,tofu,110,6.616726296958855,3,True
-VN,pineapple,tomato,129,3.9735072451698863,3,True
-VN,scallion,shallot,763,1.493199074074074,3,False
-VN,sea salt,vegetable oil,49,8.148308418568057,3,False
-VN,vegetable oil,water,156,4.0564345690295305,3,False
 CH,cocoa powder,egg white,87,5.026483585858586,1,
 CH,cocoa powder,egg yolk,71,4.395078012265513,1,
 PH,bay leaf,soy sauce,263,2.613802610223003,4,True
 PH,bay leaf,white vinegar,77,4.135407905803196,4,False
 PH,black pepper,cooking oil,940,1.6175202488374243,4,False
+PH,broccoli,cauliflower,15,39.930521091811414,4,True
 PH,broccoli,oyster sauce,32,7.93014553014553,4,True
 PH,canola oil,pepper,225,3.101311035620493,4,False
 PH,carrot,green bell pepper,103,3.5004846895135997,4,True
@@ -488,7 +573,6 @@ PH,condensed milk,egg yolk,59,7.397755960729313,4,True
 PH,cooking oil,garlic,1196,1.4493661763410155,4,False
 PH,cream of tartar,egg white,26,36.09316770186335,4,True
 PH,eggplant,okra,52,16.674318507890963,4,True
-PH,fish sauce,garlic,590,1.6120251423681502,4,False
 PH,fish sauce,onion,426,1.8666230997328803,4,False
 PH,fish sauce,tomato,189,2.5378780672197383,4,True
 PH,green bell pepper,tomato sauce,56,6.240059827994516,4,True
@@ -504,6 +588,7 @@ PH,potato,tomato sauce,121,7.804011158137746,4,True
 PH,red bell pepper,tomato paste,52,5.377443609022556,4,True
 PH,red bell pepper,tomato sauce,77,4.686044928522804,4,True
 PH,sinigang mix,tomato,48,7.2919652213316715,4,True
+PH,tomato paste,tomato sauce,45,8.030474416128817,4,True
 PT,bay leaf,olive oil,629,2.094724616465223,1,
 PT,bay leaf,pepper,501,1.930638647757784,1,
 PT,bay leaf,salt,642,1.7821873103167756,1,
@@ -512,6 +597,7 @@ PT,bell pepper,red pepper,54,8.900840336134454,1,
 PT,breadcrumb,vegetable oil,59,7.656554765988728,1,
 PT,cinnamon stick,lemon peel,65,14.330793888680738,1,
 PT,condensed milk,heavy cream,192,3.9388887167250304,1,
+PT,egg,margarine,620,2.1253547090867664,1,
 PT,egg yolk,water,226,2.3997337407420773,1,
 PT,garlic,peeled tomato,162,2.450675258792075,1,
 PT,garlic,salsa,234,2.1919444188958774,1,
@@ -520,6 +606,7 @@ PT,kiwi,pineapple,27,14.284915084915085,1,
 PT,mussel,shrimp,25,22.252100840336134,1,
 PT,nutmeg,pepper,199,2.1998497119479,1,
 PT,olive oil,potato,358,1.988025509230424,1,
+PT,olive oil,white wine,493,1.9955227519560255,1,
 PT,onion,peeled tomato,163,3.104627911325939,1,
 PT,paprika,white wine,171,5.437730796250818,1,
 PT,pepper,white wine,423,1.981240105774248,1,
@@ -620,6 +707,7 @@ DZ,coriander,olive oil,178,2.7903585544889893,2,True
 DZ,coriander,onion,249,3.8781837307152878,2,True
 DZ,coriander,paprika,124,5.384031904910854,2,True
 DZ,coriander,parsley,137,3.8818764033476216,2,True
+DZ,coriander,pepper,158,4.006645049324078,2,True
 DZ,coriander,ras el hanout,41,7.1724165091367365,2,True
 DZ,coriander,tomato,123,4.135627346493884,2,True
 DZ,coriander,tomato paste,102,5.1731366459627335,2,True
@@ -707,13 +795,14 @@ LB,basil,mozzarella cheese,26,10.657657657657657,2,False
 LB,basil,parmesan cheese,32,7.703703703703703,2,True
 LB,black bean,corn,13,38.52681992337165,2,True
 LB,black pepper,dijon mustard,102,2.9921495752427183,2,False
+LB,carrot,vegetable broth,32,6.460133107138196,2,False
 LB,celery,vegetable broth,30,11.989150090415913,2,False
-LB,chicken,turmeric,24,9.1,2,True
 LB,chocolate chip,vanilla extract,42,5.250424242424242,2,False
 LB,cilantro,pepper,101,2.971944307071937,2,False
 LB,cucumber,feta cheese,25,7.797379032258064,2,False
 LB,cucumber,mint,30,5.758064516129032,2,True
 LB,dijon mustard,dill,23,7.512880067567568,2,False
+LB,feta cheese,kalamata olive,14,18.670689655172414,2,False
 LB,feta cheese,red onion,31,7.136458333333334,2,False
 LB,garlic,vegetable broth,66,3.009151058781922,2,False
 LB,ginger,saffron,35,7.832911392405063,2,False
@@ -734,52 +823,6 @@ LB,rice vinegar,sriracha,11,54.022222222222226,2,False
 LB,saffron,turmeric,36,11.749367088607594,2,True
 LB,saffron,vegetable oil,31,6.562709544988026,2,False
 LB,turmeric,vegetable oil,38,5.2960360360360355,2,False
-MY,all-purpose flour,milk,39,4.457620658440135,2,False
-MY,baking soda,banana,20,12.116161616161616,2,True
-MY,basmati rice,star anise,15,23.799603174603178,2,False
-MY,bean sprout,yellow noodle,20,26.774553571428573,2,True
-MY,bird's eye chili,kaffir lime leaf,30,6.897642323174237,2,True
-MY,bird's eye chili,lemongrass,56,4.515612920574098,2,True
-MY,bird's eye chili,turmeric,39,4.423687943262411,2,True
-MY,cardamom,cinnamon stick,11,25.52127659574468,2,True
-MY,cardamom,ginger,43,5.301521225203001,2,True
-MY,cardamom,shallot,37,5.442577717824514,2,True
-MY,cayenne pepper,olive oil,44,4.453839662447257,2,False
-MY,cayenne pepper,parsley,39,5.140714285714286,2,False
-MY,chicken,ginger,73,2.858189711450581,2,True
-MY,chicken,tomato,39,4.451893795203654,2,True
-MY,chicken breast,cornstarch,44,3.8428717052570263,2,True
-MY,chicken broth,olive oil,39,4.028287264272797,2,False
-MY,chicken thigh,olive oil,36,3.9183340138832174,2,False
-MY,chili paste,lemongrass,34,4.343468768305021,2,True
-MY,chili sauce,onion,41,4.163343915343915,2,True
-MY,chili sauce,tomato sauce,22,17.096857790735342,2,False
-MY,cinnamon bark,star anise,11,28.193376068376068,2,False
-MY,clove,ghee,16,21.624788732394368,2,False
-MY,clove,kerisik,13,16.268648930620763,2,True
-MY,coconut,palm sugar,18,12.462337662337664,2,True
-MY,coconut cream,red curry paste,7,58.71678321678322,2,False
-MY,coconut milk,shallot,85,2.555005638391179,2,False
-MY,dark soy sauce,soy sauce,53,4.742698347569846,2,True
-MY,dried chili,galangal,19,8.305575801749272,2,True
-MY,dried chili,lemongrass,32,6.496953283683141,2,True
-MY,dried chili,shallot,40,4.9382461918484974,2,True
-MY,dried chili,shrimp paste,14,10.904545454545456,2,True
-MY,ginger,shallot,158,2.6385025546784724,2,False
-MY,kerisik,star anise,15,18.510802469135804,2,True
-MY,kerisik,turmeric leaf,11,29.61728395061728,2,False
-MY,lemon juice,parsley,55,4.707613814756671,2,False
-MY,lemon wedge,parsley,25,7.322954822954823,2,False
-MY,lemongrass,shrimp paste,28,5.78819474364498,2,True
-MY,lemongrass,turmeric leaf,31,10.680597443630619,2,True
-MY,olive oil,spaghetti,26,6.748241912798875,2,True
-MY,scallion,white pepper,77,3.3586610665648466,2,True
-MY,shallot,shrimp paste,36,4.5252292376211685,2,True
-MY,shallot,star anise,50,4.8010726865193725,2,True
-MY,shaoxing wine,soy sauce,55,5.23715964118441,2,False
-MY,soy sauce,vegetable oil,79,2.562237213892682,2,False
-MY,soy sauce,white pepper,79,3.1045096401133554,2,False
-MY,turmeric,turmeric leaf,25,12.116161616161616,2,False
 CN,active dry yeast,heavy cream,18,19.52599531615925,2,True
 CN,active dry yeast,milk,19,14.451231527093595,2,True
 CN,baking soda,flank steak,40,11.864754098360656,2,True
@@ -807,7 +850,12 @@ CN,cooking oil,coriander,20,8.520971302428256,2,False
 CN,cooking oil,sichuan pepper,28,5.650749390031369,2,False
 CN,cornstarch,dark soy sauce,256,1.6825806744557614,2,False
 CN,cornstarch,flank steak,59,3.0113716502115655,2,True
+CN,cornstarch,sesame oil,358,1.491623729886877,2,False
+CN,cornstarch,shaoxing wine,466,1.69512566713053,2,False
+CN,cornstarch,white pepper,341,1.756942065289451,2,False
 CN,dark soy sauce,light soy sauce,316,2.211031957510831,2,True
+CN,dark soy sauce,oyster sauce,201,2.114338400606801,2,False
+CN,dark soy sauce,shaoxing wine,362,1.8785138447612177,2,False
 CN,dark soy sauce,star anise,82,2.530574173517929,2,True
 CN,fennel seed,star anise,32,12.915998605785989,2,True
 CN,fish sauce,thai basil,12,18.38095238095238,2,False
@@ -818,25 +866,31 @@ CN,gochujang,kimchi,10,51.46666666666667,2,True
 CN,heavy cream,vanilla extract,17,9.491803278688524,2,True
 CN,hoisin sauce,red food coloring,12,31.51020408163265,2,True
 CN,light soy sauce,oyster sauce,222,1.742663656884876,2,False
-CN,light soy sauce,sesame oil,337,1.4947830483544768,2,False
 CN,light soy sauce,shaoxing wine,416,1.6109472501454682,2,False
 CN,lily flower,wood ear mushroom,13,40.03723404255319,2,True
 CN,maltose,red food coloring,7,68.11764705882354,2,True
 CN,napa cabbage,shiitake mushroom,25,6.069182389937106,2,True
 CN,neutral oil,oyster sauce,79,2.4294781569512685,2,True
+CN,oyster sauce,shaoxing wine,292,1.699970337896605,2,False
+CN,oyster sauce,white pepper,233,1.9213279119282778,2,False
 CN,pineapple,pineapple juice,7,105.27272727272727,2,True
 CN,rice flour,wheat starch,8,54.81656804733728,2,True
 CN,rock sugar,star anise,34,8.022822210901682,2,True
+CN,sesame oil,shaoxing wine,432,1.4211172219444572,2,False
+CN,shaoxing wine,white pepper,423,1.7207323670547239,2,False
 CN,shiitake mushroom,wood ear mushroom,21,6.508229626655962,2,True
 CN,sichuan peppercorn,star anise,53,4.645146641438032,2,True
 CM,all-purpose flour,buttermilk,38,4.898991587275057,2,False
+CM,all-purpose flour,unsalted butter,71,4.015397399550298,2,False
 CM,allspice,brown sugar,29,4.44528351881293,2,False
 CM,allspice,cinnamon,31,8.306391848077814,2,False
+CM,allspice,nutmeg,42,7.006055363321799,2,False
 CM,avocado,jalapeno,14,16.029688273132113,2,False
 CM,bacon,creole seasoning,48,4.045454545454545,2,False
 CM,baking powder,buttermilk,64,5.491138301816833,2,True
 CM,baking powder,cinnamon,51,3.2042899809937553,2,True
 CM,baking powder,sour cream,50,3.5942839391115253,2,False
+CM,baking soda,granulated sugar,51,5.827276318388307,2,False
 CM,baking soda,sour cream,37,6.3224043715847,2,False
 CM,banana leaf,ficelles,15,68.59683794466403,2,False
 CM,basil leaf,odzom leaf,8,41.32142857142857,2,False
@@ -883,7 +937,9 @@ CM,creole seasoning,worcestershire sauce,69,3.850156739811912,2,False
 CM,egg,nutmeg,106,2.1981216618274364,2,False
 CM,evaporated milk,macaroni,9,27.223529411764705,2,False
 CM,granulated sugar,nutmeg,58,3.96326482400189,2,False
+CM,granulated sugar,powdered sugar,49,4.615190491696516,2,False
 CM,granulated sugar,sour cream,35,4.395419515901444,2,False
+CM,granulated sugar,vanilla extract,126,6.578313253012048,2,False
 CM,ground beef,tomato sauce,15,15.392461197339246,2,False
 CM,honey,lemon juice,40,3.882224645583424,2,True
 CM,hot sauce,mayonnaise,22,8.476190476190476,2,False
@@ -909,21 +965,9 @@ CM,sour cream,vanilla extract,54,4.216216216216216,2,False
 CM,thyme,white pepper,92,2.3048557353976076,2,False
 CM,thyme,worcestershire sauce,77,2.7006896551724138,2,False
 CM,tomato,vegetable oil,130,2.2508043396932287,2,False
+CM,unsalted butter,vanilla extract,83,3.3930817610062896,2,False
 LV,allspice,clove,11,18.931578947368422,1,
 LV,orange juice,orange peel,15,21.194444444444443,1,
-EG,allspice,ground beef,25,6.502609539992718,2,True
-EG,baking powder,semolina,17,9.199747474747474,2,True
-EG,carrot,yellow onion,54,3.104297440849831,2,True
-EG,coriander,sweet paprika,32,4.822503516174402,2,False
-EG,extra virgin olive oil,lemon,215,1.7329384109073813,2,False
-EG,kosher salt,lemon,269,1.8170748620961388,2,False
-EG,kosher salt,parsley,297,1.5385067223600053,2,False
-EG,lemon,sweet paprika,44,3.182852320675105,2,False
-EG,nut,raisin,9,25.715999999999998,2,True
-EG,onion,tomato sauce,36,4.081904761904762,2,True
-EG,pickle,tahini sauce,7,62.50416666666666,2,True
-EG,turmeric,vegetable broth,18,7.7457831325301205,2,True
-EG,vegetable broth,yellow onion,32,5.242813455657492,2,False
 BO,aji amarillo,cumin,24,5.636283185840708,2,True
 BO,almond,raisin,19,9.060422282120395,2,True
 BO,baking powder,egg yolk,33,4.736916835699797,2,True
@@ -981,5 +1025,6 @@ IS,marshmallow,rice krispies,13,20.048888888888886,1,
 IS,mozzarella,olive oil,62,2.752324093816631,1,
 IS,nachos,salsa,9,26.65433854907539,1,
 IS,pepper,red onion,74,2.5980236754241,1,
+IS,pepperoni,pizza sauce,15,46.473214285714285,1,
 IS,red onion,sour cream,59,2.6766756733199686,1,
 IS,salsa,sour cream,30,5.480870480870481,1,
