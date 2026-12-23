@@ -1,0 +1,49 @@
+% Owner: Lucien. Status: bullet draft (2026-12-23). Methods state what was done; reasons and interpretation go to the results.
+% "hubs §n" = analysis/hubs.ipynb, "substitution" = analysis/substitution.ipynb (cell or section named),
+% "checks §n" = analysis/substitution_checks.ipynb, "anti §n" = analysis/anti_network.ipynb.
+\subsection{Node level and substitution}
+\label{sec:methods_node}
+
+\paragraph{Centralities.}
+- five centralities of every ingredient of the backbone: degree, betweenness (exact, all shortest paths), eigenvector, closeness (normalised, in the largest component) and PageRank \citep{brin1998anatomy} (damping 0.85)
+  % src: hubs §1 (function centralities, python-igraph); node-level.ipynb used networkx with 500 sampled pivots for betweenness on the full network, not used in the report
+- the measures are unweighted, on the backbone of Section~\ref{sec:methods_network}
+- agreement of two measures: Spearman rank correlation over all ingredients, and the number of shared ingredients among the 20 best-ranked of each; summarised as the mean over the 10 pairs of measures
+  % src: hubs §3 (function agreement)
+- null models of Section~\ref{sec:methods_nulls}: the agreement of the backbone is compared with its configuration model (5 seeds); shuffled recipes (5 seeds) give a backbone with the same number of links as the restricted backbone (expected count at least 1) but more ingredients, so every network is compared with its own configuration model (3 seeds each) and the gap is reported
+  % src: hubs §4 (own configuration model); same restricted backbone as backbone_checks §1
+- TODO Lucien: weighted degree (strength), weighted average neighbour degree and weighted clustering \citep{barrat2004architecture} are in node-level.ipynb (full network) but not used in the report; keep one sentence or drop (OUTLINE 3.3 lists them)
+
+\paragraph{Role, name and fit scores.}
+% Used in 4.7. Three scores for a candidate replacing a removed ingredient in a recipe.
+- shared recipes of each pair are compared with a null model that shuffles ingredients across recipes (keeps recipe sizes and ingredient counts): the mean of 10 shuffles, at least $1/10$; positive pointwise mutual information \citep[PPMI;][]{church1990word} $\log(\text{observed}/\text{expected})$ of each pair, set to 0 for pairs with fewer than 5 shared recipes
+  % src: substitution, cells "N_SHUFFLES = 10" and "positive PMI" (expected_shuffle_10.npz)
+- role: cosine similarity of the PPMI vectors of the candidate and the removed ingredient, i.e. whether they have similar partners
+- name: cosine similarity of the name embeddings of the two ingredients; each standard ingredient name is embedded on its own, without recipe context, with EmbeddingGemma 300M \citep{vera2025embeddinggemma} in its quantisation-aware-trained GGUF build (embeddinggemma-300m-qat), served locally by LM Studio, with the model's task prefix for sentence similarity; 768-dimensional vectors, L2-normalised
+  % src: preprocessing/embedding.ipynb (MODEL text-embedding-embeddinggemma-300m-qat, PREFIX "task: sentence similarity | query: "); data.nosynch/ingredient_embeddings.pkl; substitution_report.md. The cited paper describes the model family, not this quantised build. Embeddings were computed once (Lucien, 2026-12-16); the saved file was not re-checked against the model
+- fit: mean PPMI between the candidate and the other ingredients of the recipe
+- candidates occur in at least 50 recipes and are not already in the recipe; role and name are combined by adding their ranks, the 50 best are the shortlist
+  % src: substitution_report.md (Method); substitution, cell "def evaluate"
+- two more scores for completing a recipe: conditional (mean share of the recipes of each remaining ingredient that contain the candidate), and tempered, conditional divided by the candidate's number of recipes to the power $\alpha = 0.4$; a random walk with restart from the remaining ingredients (continuation probability 0.1, also divided by popularity to the power 0.5)
+  % src: substitution, cell "two more methods" (settings chosen by hit@10 on the validation recipes)
+
+\paragraph{Evaluation.}
+- finishing a recipe: one random ingredient (in at least 50 recipes) is removed from each of 2,000 validation and 2,000 test recipes with at least 5 ingredients; the removed ingredient is ranked among all other candidates using only the remaining ones; these recipes are taken out of the shared-recipe counts first (the shuffle expectation is only rescaled); settings are chosen on the validation recipes, results are reported on the test recipes (hit@$k$: removed ingredient among the first $k$)
+  % src: substitution, section Predicting a removed ingredient (N_TEST = 2000, seed 42)
+- substitution: Recipe1MSubs \citep{fatemi2023substitute}, substitutions named in recipe comments; names matched to ours by exact name or simple plural; kept if the substitute is in at least 50 of our recipes and not already in the recipe: 7,761 of 10,729 validation and 7,671 of 10,747 test examples
+  % src: substitution, Benchmark (cell "prepare"); numbers substitution_report.md
+- all candidates are ranked and the position of the named substitute is looked up; hit@1, hit@3, hit@10 and mean reciprocal rank (MRR); the weight of fit in the combined ordering (0.1, from 0.1, 0.25, 0.5, 1) is chosen by MRR on the validation examples
+- differences between orderings: 95\% interval from 2,000 bootstrap resamples of whole recipes (a recipe can have several examples)
+  % src: substitution, cell "test_ranks" (resampling by recipe)
+- baseline: popularity, the most common ingredient first
+- is a candidate simply a neighbour? Remove one ingredient from 2,000 random recipes and count the candidates linked to at least one remaining ingredient (full network and backbone); for the 7,671 test substitutions compare the true substitute with candidates of similar frequency (the 5\% of candidates closest in number of recipes)
+  % src: checks §1 and §3
+
+\paragraph{Avoided pairs.}
+- same test as the backbone, lower tail: the Poisson probability of at most the observed number of shared recipes, level 0.01 with Bonferroni over all ingredient pairs; run over all pairs of the ingredients in at least 500 recipes (1,158 ingredients, 669,903 pairs), including pairs that never share a recipe
+  % src: anti §1 (922,136 recipes with a country); library.significant_links(tail="under") only tests pairs that share a recipe
+- a pair is avoided if it is significant and shares at most 10\% of its expected recipes
+- two versions: pooled expected counts $n_i n_j / R$, and expected counts computed within each country and summed, $\sum_g n_{ig} n_{jg} / R_g$, so that pairs split by cuisine are not counted
+  % src: anti §1 (expected_by_group)
+- null models: country labels permuted (3 seeds) and shuffled recipes (3 seeds)
+  % src: anti §2

@@ -1,0 +1,57 @@
+% Owner: Lucien. Status: bullet draft (2026-12-22). Numbers: "hubs §n" = analysis/hubs.ipynb, section n; the figure is
+% report/figures/hubs_agreement.pdf, written by that notebook (§5, figure cell). Prose follows once the bullets are checked.
+\subsection{Hubs}
+\label{sec:hubs}
+
+% Core claim (OUTLINE 4.2): which ingredients are central, and how the centralities agree.
+% Verdict first: five measures name largely the same few ingredients (garlic, onion), but agree less than popularity alone would make them.
+
+\paragraph{Which ingredients are central.}
+- on the backbone, garlic is the most central ingredient in all five measures (Figure~\ref{fig:hubs}a)
+  % src: hubs §2 (top ten table) and Figure~\ref{fig:hubs}a: garlic is rank 1 in degree, betweenness, eigenvector, closeness and PageRank
+- onion is second or third in degree, eigenvector, closeness and PageRank, fourth in betweenness
+  % src: hubs §2 (onion 2, 4, 2, 3, 2 in the order degree, betweenness, eigenvector, closeness, PageRank; rank table)
+- degree top ten: garlic, onion, scallion, ginger, olive oil, soy sauce, pepper, black pepper, shallot, bay leaf: aromatic bases and seasonings, no staples
+  % src: hubs §2; the same ingredients as Section~\ref{sec:structure}
+- the hubs of the full network (water, salt, sugar, egg, butter, flour) are not the hubs of the backbone: by degree salt is 17th, water 22nd, sugar 24th, butter 15th, egg 39th, flour 65th of 6,516
+  % src: hubs §2 (rank table); full network top 8 FINDINGS "Global structure"; NOTE Jonas writes salt 18 in structure.tex, the degree is 480 and the rank 17 (checked 2026-12-22 with ties by min / first / average)
+- some ingredients are central by one measure only
+  - salt: 17th by degree, 3rd by eigenvector, 2nd by closeness
+  - sugar: 2nd by betweenness but 113th by eigenvector
+  - possible reading (not tested): salt is tied to the central core without many partners of its own; sugar bridges sweet and savoury cooking without belonging to the savoury core. TODO check with the communities (breakdown cell 2b roles) before writing it
+  - betweenness favours bridges such as extra virgin olive oil, sugar and soy sauce
+  % src: hubs §2 (top ten and rank table)
+
+\paragraph{Do the measures agree.}
+- the five measures correlate strongly: Spearman 0.76--0.98, mean 0.89 over the 10 pairs (Figure~\ref{fig:hubs}b)
+  % src: hubs §3
+- two pairs go together: degree and PageRank (0.98), eigenvector and closeness (0.98); betweenness is the odd one out (0.76 with eigenvector, 0.80 with closeness)
+  % src: hubs §3 (matrix)
+- in the top 20, two measures share on average 14.6 ingredients (of 20)
+  % src: hubs §3
+- this agreement is lower than in the configuration model, which keeps the degrees and removes the recipes: mean Spearman 0.89 against 0.95 (5 seeds, std 0.001), top-20 overlap 14.6 against 18.7
+  % src: hubs §4 (summary table)
+- shuffled recipes keep the recipe structure (cliques, recipe sizes, ingredient counts) and make the combinations random; their backbone has the same number of links but more ingredients, so each network is compared with its own configuration model (3 seeds each)
+  % src: hubs §4, section "Each network against its own configuration model"
+- the real restricted backbone agrees less than its own configuration model (0.92 against 0.95, gap $-0.025$, top-20 overlap $-4.6$), shuffled recipes agree slightly more than theirs (0.93 against 0.92, gap $+0.018$, overlap $-0.6$)
+  % src: hubs §4 (gaps table; shuffled recipes mean of 5 seeds)
+- per pair, the real backbone agrees less than its configuration model in all 10 pairs, the restricted backbone in 9 of 10, shuffled recipes more than theirs in 8 of 10 (Figure~\ref{fig:hubs}b)
+  % src: hubs §5 (figure cell, gap table)
+- so recipe structure and popularity do not lower the agreement; it comes from which ingredients are combined, and the hubs are not just the most popular ingredients; measures differ because who is central depends on how (many partners, partners that are themselves central, bridging between communities)
+  % src: interpretation; ties to Section~\ref{sec:universal} (connector hubs, 127 of 207)
+
+\paragraph{Caveats.}
+- shuffled recipes give a backbone of about 6,400 ingredients for the same 62,083 links, the real restricted one has 4,431 (mean degree about 19 against 28), so the agreement values of the two cannot be compared directly, only their gaps to their own configuration models
+  % src: hubs §4 (nodes column of the output)
+- the gaps are small in absolute terms (3 configuration seeds per network); the real network's gap is $-0.025$, the full backbone's $-0.06$
+- Spearman over 6,516 ingredients is dominated by the many ingredients with few links; the top-20 overlap looks at the hubs only
+- betweenness is exact here; the earlier node-level notebook (full network) sampled 500 pivots
+- the measures use the unweighted backbone; the full network with weights is not part of this section
+  % TODO Lucien: decide whether weighted vs unweighted (node-level.ipynb, Barrat) is in the report at all: OUTLINE 3.3 mentions it, 4.2 does not
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hubs_agreement.pdf}
+  \caption{(a)~Rank of the 16 best-ranked ingredients of the backbone under each of the five centralities (1 = most central), ordered by mean rank. (b)~For each pair of measures, the Spearman correlation minus that of the network's own configuration model (mean of 3 seeds): backbone (filled blue), restricted backbone of equal link count to the shuffled recipes (hollow blue), and shuffled recipes (orange, mean of 5 seeds, line = range over seeds). Below 0 the measures agree less than the degrees alone give.}
+  \label{fig:hubs}
+\end{figure}
