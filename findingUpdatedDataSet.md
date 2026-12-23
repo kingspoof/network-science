@@ -103,7 +103,7 @@ ce3a199). Jonas did not change them and has not re-checked them against Roger's 
 numbers quoted in Jonas's sections:
 - `diets.tex`: 5,163 ingredients with an origin (was 4,969; communities, Roger).
 - `universal_roles.tex`: "72 links in at least 40 of the 51 countries with >= 2,000 recipes" (was 54 of 50;
-  links_fusion, Roger). Check that the "255 shuffled" figure in the source comment was also updated.
+  links_fusion, Roger); with shuffled country labels 365 links pass (was 255).
 - `cuisines.tex`: stratified clustering 0.46 against 0.51 (was 0.52), taken from this file.
 - `diets.tex`: NMI with origin region 0.37 (was 0.36; communities cell 48, Roger).
 - Still to verify by Roger: the world-map claim "least in East, Southeast and South Asia" in `universal_roles.tex`
@@ -135,7 +135,7 @@ yet (section 4.7 is Lucien's), so the changed conclusions above must go into it 
    robustness sentence (+0.13 / +0.01 and the 0.65 baseline), the "least meat-free" list. Update the work-split
    agreement "Roger decides ... 500 / 2,000" if the thresholds change.
 6. **Report.** `structure.tex` line 29 (0.46 vs 0.52 -> 0.51); `diets.tex` (NMI 0.36, 4,969 ingredients: after Roger's re-run);
-   `universal_roles.tex` (54 links / 50 countries / 255 shuffled, world-map sentence: after Roger's re-run); `dataset.tex`
+   `universal_roles.tex` (done by Roger: 72 links / 51 countries / 365 shuffled; world-map sentence still to verify); `dataset.tex`
    (country and language coverage, once someone writes the data section). Update the "source of each number" comments
    at the end of the lines. Tables 1-2 and Figures 1-3 stay as they are.
 7. **Hard-coded text in notebooks.** Markdown that quotes numbers must be edited by hand (re-running does not update it):

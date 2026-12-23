@@ -595,10 +595,10 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
 - **Data switch (Roger, 2026-12-23): `recipes.pkl` of 2026-12-20.** Only the recipe metadata changed (country, region,
   language); ingredients, networks and communities are identical. SHA-256 of the new file:
   `3431234fe76f7e3c6701d4a6cd2c1d1ad483a2462dcf311a0f5758d0ac933312`.
-  Re-run on the new data: `communities`, `signatures`, `links_fusion` and their CSVs. **Not re-run yet:** Jonas's
-  `backbone_checks` (stratified backbone), `diets`, `meat_companions`, `meat_replacements`, and any country-based part of
-  Lucien's notebooks. Roger's numbers quoted in Jonas's sections (`universal_roles.tex`, `diets.tex`) and in
-  `REPRODUCE.md` are updated (Jonas: please check).
+  Re-run on the new data: `communities`, `signatures`, `links_fusion` and their CSVs. Jonas's `backbone_checks`,
+  `diets`, `meat_companions` and `meat_replacements` were re-run on the same file (2026-12-23); the conclusion
+  changes are in `findingUpdatedDataSet.md`. **Not re-run yet:** any country-based part of Lucien's notebooks.
+  Roger's numbers quoted in Jonas's sections (`universal_roles.tex`, `diets.tex`) and in `REPRODUCE.md` are updated.
   For languages use the new column `language`, not `detected_language` (31,203 Taiwanese recipes are detected as Korean).
 - (Answered: no single website drives the community structure, except the small West Africa and Americas
   communities; see Communities.)
