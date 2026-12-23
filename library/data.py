@@ -14,7 +14,7 @@ def load_ingredient_info() -> pd.DataFrame:
 
 
 def load_recipes() -> pd.DataFrame:
-    """One row per recipe: id, domain, site_country, site_region, detected_language, num_ingredients."""
+    """One row per recipe: id, domain, site_country, site_region, language, detected_language, num_ingredients."""
     return pd.read_pickle(DATA_DIR / "recipes.pkl")
 
 

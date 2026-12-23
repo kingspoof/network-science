@@ -1,0 +1,31 @@
+% Owner: Roger. Status: prose draft (2026-12-23), drafted with Claude.
+% Numbers from the notebooks; the source of each number is in the comment at the end of its line (see REPRODUCE.md).
+\subsection{Communities and cuisines}
+\label{sec:methods_communities}
+
+% Methods state what was done; reasons and interpretation go to the results (decided 2026-12-16).
+\paragraph{Communities.}
+We detect communities on the backbone with Louvain \citep{blondel2008fast}, Leiden \citep{traag2019louvain} and label propagation \citep{raghavan2007near}, 50 seeds each. % src: communities section 4
+The first two maximise modularity $Q$, while label propagation does not use it.
+Runs differ between seeds, so we merge the 50 Louvain runs into one consensus partition \citep{lancichinetti2012consensus}. % src: communities section 8
+Each backbone link is weighted by the share of runs that place its two ingredients in the same community, and links below 0.5 are dropped unless they are an ingredient's strongest. % src: communities section 8 (consensus_network)
+We rerun Louvain on this weighted network and repeat both steps until all 50 runs agree. % src: communities section 8 (stops when the lowest NMI is 1)
+
+\paragraph{Comparison with known groups.}
+Normalised mutual information (NMI) measures how well the communities match the ingredients' diet, food group and region of origin; 0 means no match and 1 identical partitions. % src: communities section 5
+The region of origin is the region whose recipes use the ingredient most above average, if they use it at least 1.5 times as often and in at least 20 recipes. % src: communities section 5 (origin_labels: min_lift=1.5, min_count=20)
+Many small communities inflate NMI, so we report it next to its value for shuffled labels (mean of 20 shuffles). % src: communities section 5 (compare_with_priors)
+
+\paragraph{Signature profiles and cuisine map.}
+A country's signature profile states how over-represented each of the 1,173 ingredients with at least 500 recipes is in that country. % src: signatures, "Two results to agree on" (co.n >= 500; ingredient counts, not affected by final.db)
+For ingredient $i$ it is $\log\frac{k_i + 1}{R_s f_i + 1}$, where $k_i$ of the $R_s$ sampled recipes contain $i$ and $f_i$ is its share of all recipes. % src: signatures (profile)
+Cuisine similarity is the Pearson correlation of two profiles, each from 500 recipes, averaged over 10 samples. % src: signatures section 7
+We group the countries by average-linkage clustering on one minus this similarity and choose the number of clusters by silhouette. % src: signatures section 7 (coarse cut: best overall; fine cut: best with at least 4 clusters)
+We require 500 recipes per country for a profile and 2,000 for a country's own backbone. % src: signatures section 4
+At these sizes, two samples of one country agree clearly better than samples of two different countries. % src: signatures sections 1 and 4. Holds on the new data (same vs different country: profile r 0.81 vs 0.00 at 500, backbone overlap 0.54 vs 0.08 at 2,000)
+
+\paragraph{Links within countries.}
+Two ingredients can share many recipes only because the same cuisines use both.
+To find the links that also hold within countries, we replace the expected count by $\sum_c n_{i,c}\, n_{j,c} / R_c$, where $n_{i,c}$ of the $R_c$ recipes of country $c$ contain $i$, and repeat the test of Section~\ref{sec:methods_network}. % src: links_fusion Part 1, section 2 (stratified_expected)
+This stratified backbone is compared with the unstratified one from the same recipes, those with a known country. % src: links_fusion Part 1, section 2 (has_country)
+As a control, we stratify by random groups of the same sizes (3 seeds). % src: links_fusion Part 1, section 2
