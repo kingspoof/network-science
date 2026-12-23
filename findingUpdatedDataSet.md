@@ -1,7 +1,13 @@
 # Updated data set (final.db): effect on Jonas's results, and what to do if we switch
 
-Status 2026-12-21. Branch `jonas_dataset_update` (from `origin/main` e61a136). Nothing is committed and no result file,
-FINDINGS.md or report text was changed. The team decides first whether we switch.
+Status 2026-12-23: the team switched (Roger's branch is merged in `main`). Jonas's four notebooks (`backbone_checks`, `diets`,
+`meat_companions`, `meat_replacements`) were re-run in place on branch `jonas_dataset_update` and match the check run in
+`data.nosynch/_update_check/` cell by cell (only DataFrame row-index labels differ in `diets` cells 11 and 12). Changed in
+the working tree, not committed: the four notebooks (outputs and typed findings tables), the result CSVs listed in step 4,
+`FINDINGS.md` (Backbone checks, Dietary profiles, Meat companions and replacements) and the comment in `structure.tex`
+line 28. `meat_replacements` has one new code cell (4.2) that computes "tofu alone" and "legume without tofu", which were
+typed text before. Report text of Jonas's sections needs no number change. Open for others: `dataset.tex` (Lucien).
+The sections below are the original analysis and plan from 2026-12-21.
 
 ## What changed in the data
 
@@ -90,16 +96,22 @@ Finland, Israel 70-75%); Egypt goes 0.60 -> 0.51.
 Not comparable: "tofu alone E 0.97, C 0.90" and "without tofu, 14 pairs" exist only as typed text in `meat_replacements`
 markdown cell 47, with no output behind them.
 
-## Not checked (other people's notebooks)
+## Other people's notebooks and report text
 
-Quoted in Jonas's report sections, but they come from notebooks by others that use region and country. Likely to change,
-not re-run:
-- `diets.tex`: NMI with origin region 0.36 and 4,969 ingredients with an origin (communities, Roger).
-- `universal_roles.tex`: "54 links in at least 40 of the 50 countries with >= 2,000 recipes" and "255 shuffled"
-  (links_fusion, Roger). The country count is now 51, so the sentence is wrong as written.
-- `universal_roles.tex`: world-map claim "least in East, Southeast and South Asia" (communities, Roger).
-- Roger's `signatures` (minimum counts 500 / 2,000, language effect, website effect) and everything else that reads
-  `site_country`, `site_region` or `detected_language` (also Lucien's notebooks). Nobody has looked at these yet.
+Roger updated his own notebooks and report numbers on his branch (`roger_new_metadata`, merged as PR #19, last commit
+ce3a199). Jonas did not change them and has not re-checked them against Roger's notebooks. The report now reads, for the
+numbers quoted in Jonas's sections:
+- `diets.tex`: 5,163 ingredients with an origin (was 4,969; communities, Roger).
+- `universal_roles.tex`: "72 links in at least 40 of the 51 countries with >= 2,000 recipes" (was 54 of 50;
+  links_fusion, Roger). Check that the "255 shuffled" figure in the source comment was also updated.
+- `cuisines.tex`: stratified clustering 0.46 against 0.51 (was 0.52), taken from this file.
+- `diets.tex`: NMI with origin region 0.37 (was 0.36; communities cell 48, Roger).
+- Still to verify by Roger: the world-map claim "least in East, Southeast and South Asia" in `universal_roles.tex`
+  (communities).
+
+Not looked at by anyone: Lucien's notebooks and `dataset.tex` (country and language coverage), and any notebook of his
+that reads `site_country`, `site_region` or `detected_language`. The meat results of Jonas's notebooks have no report text
+yet (section 4.7 is Lucien's), so the changed conclusions above must go into it when it is written.
 
 ## Steps if we switch to the new data
 

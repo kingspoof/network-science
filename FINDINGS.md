@@ -87,32 +87,32 @@ the test means nothing), and each network is compared with its own configuration
 Caveats: shuffled networks span more ingredients (6,400-6,500 vs 4,431), hence the comparison with each network's own
 configuration model.
 
-**Mixed cuisines: the country-stratified backbone.** Recipes with a country (871k). Expected count within countries
+**Mixed cuisines: the country-stratified backbone.** Recipes with a country (922k). Expected count within countries
 (`Cooccurrence.stratified_expected`, moved from `links_fusion.ipynb` into `library/`). Each network against its own
 configuration model (3 seeds: mean, breakdown range).
 
 | backbone | links | clustering (real / config.) | assortativity (real / config.) | degree attack (real / config.) |
 |---|---|---|---|---|
-| pooled | 78,733 | 0.52 / 0.13 | -0.23 / -0.13 | 0.15 / 0.20 |
-| stratified by country | 42,940 | 0.46 / 0.13 | -0.22 / -0.14 | 0.13 / 0.16-0.17 |
-| stratified by region | 52,994 | 0.47 / 0.12 | -0.20 / -0.13 | 0.14 / 0.17 |
-| control: random groups | 78,623 | 0.53 / 0.13 | -0.23 / -0.13 | 0.15 / 0.19-0.20 |
-| control: pooled cut to 42,970 strongest | 42,932 | 0.52 / 0.12 | -0.22 / -0.12 | 0.13 / 0.18 |
+| pooled | 82,987 | 0.53 / 0.13 | -0.23 / -0.13 | 0.15 / 0.20 |
+| stratified by country | 44,924 | 0.46 / 0.13 | -0.22 / -0.15 | 0.12 / 0.16 |
+| stratified by region | 55,496 | 0.47 / 0.12 | -0.20 / -0.14 | 0.14 / 0.17-0.18 |
+| control: random groups | 82,878 | 0.53 / 0.13 | -0.23 / -0.13 | 0.15 / 0.20 |
+| control: pooled cut to 44,956 strongest | 44,917 | 0.51 / 0.12 | -0.23 / -0.13 | 0.13 / 0.18 |
 
 - **The global structure survives without the mixed-cuisine links.** Clustering stays 3.5x the configuration model,
   the backbone stays more disassortative than its degrees predict, and it still breaks down earlier under attack
   (the gap shrinks from 0.05 to 0.03-0.04). Random groups change nothing, so the effect is real stratification.
-- Stratifying lowers clustering a little beyond the size effect (0.46 vs 0.52 at equal size): part of the triangles
+- Stratifying lowers clustering a little beyond the size effect (0.46 vs 0.51 at equal size): part of the triangles
   are "same cuisine" triangles.
 - **National ingredients get their links from their cuisine, universal ones from cooking.** The hubs that lose most
-  links are cuisine markers or national names: sesame salt and perilla oil (Korea), MSG, sweet soy sauce and kecap
-  manis (Indonesia), rice wine, double cream (UK), crème fraîche (France), sea salt, cooking oil (keep 10-23%).
-  Hubs that keep almost all their links are combined on purpose everywhere: bell pepper (100%), ketchup, egg,
-  eggplant, chicken breast, ground meat, sugar, banana, breadcrumb (92-98%).
-- Biggest hubs, pooled: garlic, onion, scallion, olive oil, ginger, soy sauce, pepper, black pepper, bay leaf,
-  shallot, sesame oil, tomato. Stratified by country: garlic, onion, olive oil, black pepper, tomato, carrot, bay
-  leaf, pepper, sugar, salt, scallion, ginger. Soy sauce and sesame oil drop out: much of their degree is "used in East
-  Asian cooking", not "combined with many things".
+  links are cuisine markers or national names: sesame salt and perilla oil (Korea), seasoning powder, mushroom
+  bouillon and MSG, rice wine, double cream (UK), crème fraîche (France), sea salt, cooking oil (keep 10-22%).
+  Hubs that keep almost all their links are combined on purpose everywhere: bell pepper (101%), granulated sugar, egg,
+  ground meat, ketchup, eggplant, banana, cheese, chicken breast, cocoa powder, onion, sugar (91-96%).
+- Biggest hubs, pooled: garlic, onion, scallion, olive oil, ginger, soy sauce, pepper, black pepper, shallot, bay
+  leaf. Stratified by country: onion, garlic, olive oil, black pepper, tomato, bay leaf, carrot, pepper, sugar,
+  ginger. Soy sauce, scallion and shallot drop out: much of their degree is "used in East Asian cooking", not
+  "combined with many things".
 
 ## What holds the backbone together? (owner: Jonas, `analysis/breakdown.ipynb`)
 
@@ -405,13 +405,13 @@ hold equally many):
   products and Indian cooking (cuisine mix). The meat replacements are in the next section.
 - **Meat companions (unmatched)**: lemongrass, kaffir lime leaf, galangal, candlenut, shallot, cooking wines, kecap
   manis, miso, saffron and potato starch lose 60-80% of their links without meat. This is mostly country mix: within
-  Southeast Asia galangal is used as often with as without meat (OR 1.02). The real companions are the braising kit
+  Southeast Asia galangal is only slightly more common with meat (OR 1.18, against a crude 6.0). The real companions are the braising kit
   and grill sauces (see Meat companions and replacements).
 - **Vegan pairings never in omnivore cooking** (3-10x stronger): Turkish/Middle Eastern salads (bulgur, pomegranate
   molasses, scallion, parsley, dill) and Indian vegetables (garam masala + potato, curry leaf + peanut, cauliflower +
   turmeric).
 - **Who cooks without meat** (vegan + vegetarian, countries >= 2,000 recipes): India 89% (43% vegan), Turkey, Algeria,
-  Lebanon 74-75%, Finland, Israel 70-71%. Least: Vietnam 25%, Japan 27%, Indonesia 28%, Philippines 32%. Korea 33% and
+  Lebanon 74-75%, Finland, Israel 70-71%. Least: Thailand 19%, Vietnam 22%, Japan 27%, Indonesia 27%, Philippines and Malaysia 32%. Korea 33% and
   Japan 28% pescatarian.
 
 Caveats: diets differ in cuisine mix, so the unmatched meat companions mostly reflect which cuisines cook with meat
@@ -431,7 +431,7 @@ statistical methods are reported only where a network claim needs them as eviden
 and the notebooks.
 - **Report (network science):**
   - Companions: degree in a backbone mixes how often an ingredient is used with whom it is combined. The first
-    version's degree ratio was 52% usage and only 13% changed pairings (`meat_companions` §1.5). An ingredient keeps its
+    version's degree ratio was 56% usage and only 12% changed pairings (`meat_companions` §1.5). An ingredient keeps its
     pairings without meat (§1.4, one backbone per group). Dish types come from the communities.
   - Replacements: "same neighbours in the network" (structural equivalence: context vectors and reciprocal rank,
     `meat_replacements` §1, §4.3) finds dish partners, not replacements; candidate popularity beats it against what
@@ -462,19 +462,21 @@ and the notebooks.
 
 **Companions**
 - **The braising kit goes with meat**: red wine OR 5.0 (4.6-5.4), cognac 4.9, port 4.9, brandy 4.7, dark beer 4.7,
-  bouquet garni 5.2, juniper berry 3.9, prune 3.4. **Red wine is confirmed in 27 of the 29 countries where it can be
+  bouquet garni 5.2, juniper berry 3.9, prune 3.3. **Red wine is confirmed in 27 of the 29 countries where it can be
   tested**, juniper in 6/6, brandy 7/8, port 5/5.
-- **Grill and fast food**: barbecue sauce 4.4 (10/10 countries), taco seasoning 3.7 (5/5), ketchup 2.4 (32/37), hot
+- **Grill and fast food**: barbecue sauce 4.5 (12/12 countries), taco seasoning 3.6, ketchup 2.4 (33/40), hot
   dog and hamburger buns; Japanese yakiniku and tonkatsu sauce.
-- Cooked instead of meat (OR < 1): nutritional yeast 0.02, jackfruit 0.09, asafetida 0.11, dals, tofu 0.46,
-  chickpea 0.37.
-- **The Southeast Asian "companions" are confounding by country.** Crude OR 4.0-4.7, within countries 1.2-2.0,
-  within Southeast Asia galangal 1.02 (0.90-1.17), candlenut 1.21, kaffir lime leaf 1.22, lemongrass 1.55.
-- **Ingredients keep their pairings without meat**: median change of association strength (log lift) 0.10; the
+- Cooked instead of meat (OR < 1): nutritional yeast 0.02, jackfruit 0.11, asafetida 0.11, dals, tofu 0.44,
+  chickpea 0.36.
+- **The Southeast Asian "companions" are mostly confounding by country.** Crude OR 6.0-7.2, within countries 1.3-2.1,
+  within Southeast Asia galangal 1.18 (1.07-1.31), candlenut 1.38, kaffir lime leaf 1.74, lemongrass 1.95. Galangal is
+  no longer used as often with as without meat (the interval excludes 1), but its association is far weaker than the
+  crude one.
+- **Ingredients keep their pairings without meat**: median change of association strength (log lift) 0.09; the
   companions' pairings even get slightly stronger (red wine +0.10, juniper +0.20). Looser without meat: coconut, mint
   leaf, fenugreek seed.
-- **Correction of the first version** (degree ratio in the backbone): the ratio is explained 52% by how often an
-  ingredient is used in each group and only 13% by changed pairings. "Red wine loses its partners without meat" should
+- **Correction of the first version** (degree ratio in the backbone): the ratio is explained 56% by how often an
+  ingredient is used in each group and only 12% by changed pairings. "Red wine loses its partners without meat" should
   read "red wine is rarely used without meat"; and red wine is confirmed in 27/29 countries, not 5.
 
 **Replacements (second version: `analysis/meat_replacements.ipynb`, code in `library/replacements.py`; replaces the first
@@ -485,31 +487,32 @@ length. Tested against Recipe1MSubs: ingredient substitutions that users reporte
 meat -> meat-free comments can be scored). Percentile: 0.5 is chance, 1 means the true substitute is ranked first;
 intervals are bootstrapped over unique (original, substitute) pairs.
 - **The first lists were dish context, not replacements.** Lime, clove and curry powder are cooked *with* the same
-  meats; once the candidate's own omnivore context is subtracted they rank 361, 441 and 325 of 465 for chicken. The
+  meats; once the candidate's own omnivore context is subtracted they rank 409, 458 and 254 of 469 for chicken. The
   first backbone method found the meat in the candidate's reciprocal top 10 for only 9 of 90 pairs. Neither first method
   had been tested against external data.
-- **Overall, popularity of the candidate beats the context methods.** Popularity alone 0.71 [0.68, 0.75]; context-vector
-  gain 0.53 [0.45, 0.61]; paired control 0.51 [0.43, 0.60]; shuffled labels 0.50. People replace meat with common
+- **Overall, popularity of the candidate beats the context methods.** Popularity alone 0.72 [0.68, 0.76]; context-vector
+  gain 0.54 [0.46, 0.62]; paired control 0.52 [0.42, 0.61]; shuffled labels 0.51. People replace meat with common
   things.
 - **Post-hoc split by the food group of the substitute: tofu is recovered.** Legume substitutes (tofu, beans, meat
-  analogues; 84 comments, 28 unique pairs, 52 of the comments are tofu): paired control 0.87 [0.72, 0.94], context
-  vectors 0.77 [0.54, 0.91]; tofu alone 0.97 and 0.90; without tofu (14 pairs) the intervals include 0.5. Fat, seasoning,
-  dairy and grain swaps are below chance (0.37 and 0.43). Stocks -> vegetable stock / broth work (positive control).
+  analogues; 86 comments, 30 unique pairs, 52 of the comments are tofu): paired control 0.87 [0.73, 0.94], context
+  vectors 0.77 [0.54, 0.90]; tofu alone 0.97 and 0.90; without tofu (34 comments, 16 pairs) context vectors 0.57
+  [0.32, 0.79] include 0.5, the paired control 0.71 [0.53, 0.84] does not (suggestive only). Fat, seasoning,
+  dairy and grain swaps are below chance (0.36 and 0.43). Stocks -> vegetable stock / broth work (positive control).
 - **Reciprocal rank carries a modest signal beyond popularity, but its lists are not usable.** The meat is the omnivore
-  ingredient whose contexts the candidate occupies; against equally popular candidates 0.62 [0.57, 0.67] (popularity
-  alone 0.47), for every kind of substitute. But its top five per meat are dish partners (chicken breast: cucumber, red
+  ingredient whose contexts the candidate occupies; against equally popular candidates 0.63 [0.57, 0.68] (popularity
+  alone 0.51), for every kind of substitute. But its top five per meat are dish partners (chicken breast: cucumber, red
   onion, lemon juice; beef: carrot, vinegar; lamb: mint, parsley), and over 9 named meats only 8 of 45 top-five slots
   are substitutes reported in Recipe1MSubs, against 12 for the five most popular candidates (notebook section 4.3).
   Tofu and stocks are the only clear recoveries.
-  The advantage holds on the 282 comments of section 6 (candidates with a nutrition score): +0.17 [0.06, 0.30] over
-  popularity with the deciles of all 465 candidates (rules-only matching: +0.17 [0.05, 0.29]). Deciles recomputed on
-  the scored candidates only (about 29 per decile) give +0.13 [0.06, 0.20] with the rules-only matching, but +0.01
-  with the manual matching. There popularity alone scores 0.65 (rules only 0.51), while the reciprocal rank stays at
-  0.65 (0.64): it is the baseline that moves, not the reciprocal rank.
-- **Few confident replacements.** Context vectors pass the null-calibrated filter for 30 (meat, candidate) cells in 17 of
-  86 meats (chicken breast -> tofu; chicken breast fillet and beef steak -> silken tofu). The paired control returns what
+  The advantage holds on the 282 comments of section 6 (candidates with a nutrition score): +0.13 [0.03, 0.24] over
+  popularity with the deciles of all 469 candidates (rules-only matching: +0.11 [0.00, 0.21]). Deciles recomputed on
+  the scored candidates only (about 29 per decile) give +0.18 [0.08, 0.29] with the manual matching but +0.06
+  [-0.01, 0.15] with the rules-only matching. There the reciprocal rank scores 0.64 in both, and it is the baseline
+  that moves: popularity alone scores 0.47 with the manual matching and 0.58 rules only.
+- **Few confident replacements.** Context vectors pass the null-calibrated filter for 28 (meat, candidate) cells in 17 of
+  87 meats (chicken breast -> tofu; beef steak -> silken tofu). The paired control returns what
   meat-free cooking uses in general (olive oil, zucchini, eggplant, egg) for every meat. The two methods barely agree
-  (Spearman 0.09 per meat).
+  (Spearman 0.08 per meat).
 - **Minimal pairs are not usable**: only 0.2% of omnivore recipes have a meat-free twin in the same country that
   differs only by the meat.
 - Choices made before the evaluation, not tuned on Recipe1MSubs: candidates are thinned to equal recipe counts in both
@@ -522,27 +525,27 @@ intervals are bootstrapped over unique (original, substitute) pairs.
 the meat in protein share, fat share and protein per 100 g (USDA), with no recipes and no protein cut-off. All methods
 are compared on the 282 comments (178 unique pairs) that every one of them can score. The main comparison was fixed
 before the run; four matching corrections and the second popularity-matched measure came from a code review after it.
-- **Nutrition similarity does not beat popularity:** 0.58 [0.49, 0.67] against 0.73 [0.70, 0.77], difference
-  -0.16 [-0.24, -0.07]. Without the four post-review corrections the same (-0.16); without any manual matching
-  correction -0.13 [-0.21, -0.05] (267 comments).
+- **Nutrition similarity does not beat popularity:** 0.58 [0.50, 0.67] against 0.74 [0.70, 0.77], difference
+  -0.16 [-0.24, -0.08]. Without the four post-review corrections the same (-0.16); without any manual matching
+  correction -0.13 [-0.21, -0.06] (268 comments).
 - **No method beats popularity here:** reciprocal rank ties it (+0.01 [-0.04, 0.05]), context-vector gain -0.19, paired
-  control -0.20. Against equally popular candidates (deciles of all 465) the reciprocal rank keeps its advantage
-  (+0.17, see above).
+  control -0.20. Against equally popular candidates (deciles of all 469) the reciprocal rank keeps its advantage
+  (+0.13, see above).
 - **Its lists are mostly cheese and egg**, which resemble meat in protein and fat. For nine named meats, 3 of 45
-  top-five foods are a reported substitute (tofu each time; popularity: 9). Names that map to the same USDA food
+  top-five foods are a reported substitute (tofu each time; popularity: 11). Names that map to the same USDA food
   (mozzarella / mozzarella cheese / pizza cheese) are counted as one food; counted by name it is 1 of 45.
-- **Legume substitutes (tofu, beans; 78 comments, 25 pairs):** nutrition 0.89 [0.78, 0.95], paired control 0.88
-  [0.73, 0.95], reciprocal rank 0.80 [0.62, 0.87], C gain 0.78, popularity 0.74; against equally popular candidates (deciles of all 465)
-  nutrition 0.89, paired control 0.86, popularity 0.26. A nutrient table finds them about as well as the network.
+- **Legume substitutes (tofu, beans; 80 comments, 27 pairs):** nutrition 0.89 [0.79, 0.95], paired control 0.87
+  [0.72, 0.95], reciprocal rank 0.80 [0.63, 0.88], C gain 0.78, popularity 0.74; against equally popular candidates (deciles of all 469)
+  nutrition 0.90, paired control 0.87, popularity 0.41. A nutrient table finds them about as well as the network.
   This split was added after the fact, with no paired test, and the intervals overlap.
-- Caveats: 69 of 86 meats and 290 of 465 candidates have a score. 61 and 135 of them were matched by hand
+- Caveats: 69 of 87 meats and 290 of 469 candidates have a score. 60 and 132 of them were matched by hand
   (AI-assisted), and no person has checked the matching yet. The USDA categories "Spices and Herbs" and "Fats and
   Oils" get no score (oils, lard, margarine); butter, cream, sugars and sauces are scored, because USDA files them
   elsewhere. Known limits of the rules, not corrected (second review): cooked entries can enter a "raw" median (apple;
   pork sausage, a reference meat), and a median can pool related foods (onion with spring onion, butter with ghee,
   salami with turkey salami). The conclusion is the same with the rules alone and with the manual matching.
 
-Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 18/20 companions; without drink-like
+Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 17/20 companions; without drink-like
 recipes 20/20; length bins 17-20 of 20; the pairing change is stable across thresholds.
 
 Limitations: structural replacements, checked against what cooks reported (Recipe1MSubs, mostly US); country is not

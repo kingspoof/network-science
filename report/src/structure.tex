@@ -25,7 +25,7 @@ Whatever clustering shuffled recipes also show comes from recipe size and popula
 We compare with shuffled recipes on the restricted backbone, which keeps only the pairs expected in at least one recipe (Section~\ref{sec:methods_nulls}).
 Real recipes are 2.8 times as clustered as their configuration model, and shuffled recipes 1.7 times (Figure~\ref{fig:structure_nulls}). % src: backbone_checks section 1: ratios 2.80 (real) and 1.69--1.74 (shuffled, 5 seeds)
 Measured as this ratio minus 1, the excess is 1.8 for real and 0.7 for shuffled recipes, so shuffled recipes account for about 40\% of it. % src: 0.72 / 1.80 = 0.40
-The other 60\% comes from which ingredients are combined beyond chance, within dishes or within cuisines (Section~\ref{sec:cuisines}). % src: backbone_checks section 3 (stratified by country: clustering 0.46 vs 0.52 pooled at equal size)
+The other 60\% comes from which ingredients are combined beyond chance, within dishes or within cuisines (Section~\ref{sec:cuisines}). % src: backbone_checks section 3 (stratified by country: clustering 0.46 vs 0.51 pooled at equal size)
 With the recipe-length correction, shuffled recipes account for about 25\%. % src: backbone_checks section 2: ratios 3.06 (real) and 1.44--1.55 (shuffled); 0.50 / 2.06 = 0.24
 This value is less reliable, since almost no shuffled pair is then significant, but it also leaves most of the excess to real combinations. % src: 11--13 significant pairs per shuffle with the correction (methods_nulls)
 
