@@ -28,6 +28,16 @@ notebook cell named.
 | Restricted backbone: 62,083 of 84,102 pairs, 4,431 ingredients; length-corrected 58,240 and 4,372 | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison) and §2 (length-corrected comparison) |
 | Degree-matched random removal (9 degree bins, 20 draws) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3 |
 
+## 3.4 Communities and cuisines
+
+| Claim | Notebook, section |
+|---|---|
+| Louvain, Leiden and label propagation (50 seeds each); consensus partition of the Louvain runs | [`communities.ipynb`](analysis/communities.ipynb) §4 and §8 |
+| Region of origin (1.5 times, 20 recipes); NMI and its value for shuffled labels | [`communities.ipynb`](analysis/communities.ipynb) §5 |
+| Signature profile over 1,173 ingredients; minimums of 500 and 2,000 recipes | [`signatures.ipynb`](analysis/signatures.ipynb), Two results to agree on, §1 and §4 |
+| Cuisine similarity (500 recipes, 10 samples) and clustering | [`signatures.ipynb`](analysis/signatures.ipynb) §7 |
+| Expected count within countries; control with random groups (3 seeds) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §2 |
+
 ## 4.1 Structure beyond popularity
 
 | Claim | Notebook, section |
@@ -39,6 +49,28 @@ notebook cell named.
 | Higher clustering holds for a stricter level (0.53 vs 0.13) and with the length correction (0.52 vs 0.11) | [`global_structure.ipynb`](analysis/global_structure.ipynb) §4 |
 | **Table 1**: clustering, assortativity, average distance and breakdown of the full network, the backbone, the stricter level and the length correction, each with its configuration model | [`global_structure.ipynb`](analysis/global_structure.ipynb) §2 (table), §3 (breakdown table), §4 (sensitivity table); typed into [`report/src/structure.tex`](report/src/structure.tex) by hand |
 | **Figure 1**: clustering and assortativity, real vs shuffled recipes, without and with the length correction | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §2, figure cell after the length-corrected comparison → [`report/figures/backbone_checks_nulls.pdf`](report/figures/backbone_checks_nulls.pdf) |
+
+## 4.3 Regional communities
+
+Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the comments in the `.tex` files give the old value where it differs.
+
+| Claim | Notebook, section |
+|---|---|
+| Consensus partition: 22 communities, 7 with at least 10 ingredients; sizes and top ingredients; NMI with origin, food group, diet; membership score | [`communities.ipynb`](analysis/communities.ipynb) §8 |
+| Use of each community per region; **Figure**: community map | [`communities.ipynb`](analysis/communities.ipynb) §8, report figure cell → [`report/figures/communities_map.pdf`](report/figures/communities_map.pdf) |
+| Stability of Louvain, Leiden, label propagation; Girvan-Newman; rewired networks, significance levels | [`communities.ipynb`](analysis/communities.ipynb) §4, §6, §7 |
+| Removing single websites | [`communities.ipynb`](analysis/communities.ipynb) §9 |
+
+## 4.4 Regional cuisines
+
+| Claim | Notebook, section |
+|---|---|
+| Signature ingredients; signature triangles, mirepoix | [`signatures.ipynb`](analysis/signatures.ipynb) §5 and §6; `analysis/results/signature_ingredients.csv`, `signature_triangles.csv` |
+| Region and language against profile correlation | [`signatures.ipynb`](analysis/signatures.ipynb) §3 |
+| Clusters, silhouette, NMI; **Figure**: cuisine map | [`signatures.ipynb`](analysis/signatures.ipynb) §7, report figure cell → [`report/figures/signatures_cuisine_map.pdf`](report/figures/signatures_cuisine_map.pdf) |
+| Links lost within countries and regions; communities of the stratified backbone | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §2 |
+| Clustering of the stratified backbone (0.46 vs 0.51) | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §3 (Jonas) |
+| Fusion recipes | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 2, §4 and §5 |
 
 ## 4.5 Shared hubs and robustness
 

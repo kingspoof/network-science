@@ -1,0 +1,66 @@
+% Owner: Roger (uses Jonas's stratified backbone; he checks that line). Status: prose draft (2026-12-23), drafted with Claude.
+% Numbers from the notebooks run on the NEW recipes.pkl (final.db); "old:" gives the value on the old data where it differs. See REPRODUCE.md.
+\subsection{Regional cuisines}
+\label{sec:cuisines}
+
+Countries have recognisable signatures, and these are most alike among neighbours.
+Apart from a split between Asia and the rest, however, cuisines shade into each other rather than form separate blocks.
+Half of the backbone's links are no longer significant when recipes are compared only within countries, yet its main communities remain without them.
+
+\paragraph{Signatures.}
+We call an ingredient a signature of a country if it is significantly over-represented there, at least twice as common as elsewhere and used in at least 2\% of the country's recipes. % src: signatures section 5 (Poisson, Bonferroni over countries x ingredients, level 0.01)
+The 69 countries with at least 500 recipes have 2,515 such country--ingredient pairs. % src: signatures section 5. old: 68 countries, 2,492 pairs
+The strongest ones are familiar: asafoetida, curry leaf and urad dal in India, Shaoxing wine in China, crayfish and palm oil in Nigeria, sake, mirin and dashi in Japan, and \emph{aj\'i} pastes in Peru. % src: results/signature_ingredients.csv, among the top 5 by score
+They are not just the habits of one website.
+In the 40 countries with several large websites, 82\% of the five strongest signatures are over-represented on at least two of them. % src: signatures section 5 (cookpad.com counted as one website per country). old: 39 countries, 82%
+
+Countries also differ in which ingredients they combine.
+For every triangle in a country's backbone we ask how much more often its three ingredients meet than their popularity in the country and the habits elsewhere predict. % src: signatures section 6 (cohesion ratio)
+Of 63,687 triangles in 51 countries, 1,245 are significantly more cohesive than elsewhere. % src: signatures section 6. old: 58,098 triangles in 50 countries, 1,129
+Bay leaf, soy sauce and vinegar, the base of adobo, meet 15.9 times as often as predicted in the Philippines. % src: results/signature_triangles.csv
+Carrot, celery and onion, which we expected to mark France as its \emph{mirepoix}, are most cohesive in Italy (5.5 times, against 2.4 in France), where they form the \emph{soffritto}. % src: signatures section 6 (cell 38)
+
+\paragraph{Cuisine map.}
+Neighbouring countries cook alike.
+Two countries of the same region have a median profile correlation of 0.34 if their languages differ, against 0.12 for countries that share neither region nor language. % src: signatures section 3 (1,000 recipes per country, 60 countries). old: 0.34, 0.13
+A shared language raises the correlation as well, to 0.50 within a region and 0.25 across regions, so distant countries with one language are less alike than neighbours with two. % src: signatures section 3 (language = column language, not detected_language). old: 0.46, 0.26
+Part of the language effect may be vocabulary, since ingredient names such as ``kosher salt'' depend on the language of the website. % src: signatures, caveats of part 2
+
+The clearest grouping of the 69 countries has only two clusters, Asia and the rest. % src: signatures section 7 (silhouette 0.26, stability 1.00)
+The best finer grouping has 11 clusters (Figure~\ref{fig:cuisine_map}). % src: signatures section 7 (best cut with at least 4 clusters). old: 10 clusters
+Most of them are regional: Spain and Portugal join Latin America, and there are separate clusters for Central and Eastern Europe, the Mediterranean, the Middle East and mainland and maritime Southeast Asia. % src: signatures section 7 (cell 44): SEA = ID, VN, MY, TH; PH with CN
+Their NMI with region is 0.71, against 0.25 for shuffled labels. % src: signatures section 7. old: 0.70, 0.23
+Two clusters cross regions and consist mainly of countries with English-language recipes, one with the United States and Nigeria and one with South Africa, the United Kingdom and Australia. % src: signatures section 7 (US, CM, NG, TT; ZA, GB, AU)
+The boundaries are soft, however.
+The silhouette, which would be 1 for perfectly separated clusters, is 0.26 for two clusters and 0.18 for 11. % src: signatures section 7 (0.255, 0.175). old: 0.26, 0.17
+Beyond Asia and the rest, we therefore read the map as a continuum.
+The number of clusters in particular should not be taken literally, since 10 and 12 clusters score almost the same. % src: signatures section 7 (0.171, 0.175, 0.171)
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/signatures_cuisine_map.pdf}
+  \caption{Cuisine map: 69 countries in 11 clusters by the similarity of their signature profiles (500 recipes per country, mean of 10 samples). Clusters are listed by size with up to nine country codes; light grey: fewer than 500 recipes. From \texttt{signatures.ipynb}, Section~7.}
+  \label{fig:cuisine_map}
+\end{figure}
+
+\paragraph{Links that come from mixing cuisines.}
+A backbone link does not always mean that cooks combine two ingredients.
+Garlic and water, for example, share significantly more recipes than expected in the whole dataset, but within countries they meet only as often as chance predicts (1.01 times). % src: links_fusion Part 1 section 2 (cell 13: pooled 1.06, within countries 1.01)
+The link arises because the same cuisines use both a lot, a case of Simpson's paradox.
+Such links are common.
+When the expected count is computed within countries (Section~\ref{sec:methods_communities}), 50\% of the links are no longer significant, against 0.3\% when the groups are random. % src: links_fusion Part 1 section 2 (49.8%). old: 49% (49.4%)
+Computed within regions, the loss is 38\%, so most of the effect already appears between regions. % src: links_fusion Part 1 section 2 (37.9%). old: 37%
+
+The structure survives without these links, but less sharply.
+The stratified backbone keeps most of its clustering (0.46, against 0.51 for a backbone of the same size without stratification), % src: backbone_checks section 3 (Jonas), new-data value from findingUpdatedDataSet.md. old: 0.46 vs 0.52
+and its modularity is 0.48 instead of 0.52. % src: links_fusion Part 1 section 2 (Leiden, 5 seeds)
+The savoury, sweet and East Asian communities remain, while South and Southeast Asia merge into one. % src: links_fusion Part 1 section 2 (cell 17)
+The partitions with and without stratification match only partly (NMI 0.53). % src: links_fusion Part 1 section 2 (range 0.49--0.56)
+Regional communities therefore mean two things at once: ingredients that are cooked together, and ingredients that are cooked in the same places.
+
+\paragraph{Fusion.}
+Few recipes cross regional borders.
+We give each region a set of marker ingredients, at least five times as common there as in the other regions, and count a recipe as fusion if it contains at least two markers from each of two regions. % src: links_fusion Part 2 sections 4 and 5 (259 markers; also >= 1% of recipes, significant, on >= 2 websites, marker of one region only). old: 268 markers
+Only 1.6\% of recipes qualify, while 21.6\% use the markers of their own region alone. % src: links_fusion Part 2 section 5. old: 1.1%, 20.7%
+Another 72.7\% do not use two markers of any region, so most recipes are built from ingredients that no region owns. % src: links_fusion Part 2 section 5. old: 73.9%
+% Not stated on purpose: which regions or countries fuse most. The ranking depends on one marker (oyster sauce) and changes between old and new data.
