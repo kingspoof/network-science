@@ -28,6 +28,16 @@ notebook cell named.
 | Restricted backbone: 62,083 of 84,102 pairs, 4,431 ingredients; length-corrected 58,240 and 4,372 | [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison) and §2 (length-corrected comparison) |
 | Degree-matched random removal (9 degree bins, 20 draws) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3 |
 
+## 3.4 Communities and cuisines
+
+| Claim | Notebook, section |
+|---|---|
+| Louvain, Leiden and label propagation (50 seeds each); consensus partition of the Louvain runs | [`communities.ipynb`](analysis/communities.ipynb) §4 and §8 |
+| Region of origin (1.5 times, 20 recipes); NMI and its value for shuffled labels | [`communities.ipynb`](analysis/communities.ipynb) §5 |
+| Signature profile over 1,173 ingredients; minimums of 500 and 2,000 recipes | [`signatures.ipynb`](analysis/signatures.ipynb), Two results to agree on, §1 and §4 |
+| Cuisine similarity (500 recipes, 10 samples) and clustering | [`signatures.ipynb`](analysis/signatures.ipynb) §7 |
+| Expected count within countries; control with random groups (3 seeds) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §2 |
+
 ## 4.1 Structure beyond popularity
 
 | Claim | Notebook, section |
