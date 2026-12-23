@@ -78,7 +78,7 @@ Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the
 |---|---|
 | 22 consensus communities, 7 with at least 10 ingredients; savoury Western and sweet hold 58% and are used across regions | [`communities.ipynb`](analysis/communities.ipynb) §8 (consensus partition, world map); [`breakdown.ipynb`](analysis/breakdown.ipynb), community sizes |
 | Modularity 0.52 vs 0.14 (10 rewired networks) | [`communities.ipynb`](analysis/communities.ipynb) §7 and §8 |
-| 54 universal links (255 with shuffled country labels) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §1 |
+| 72 universal links in 51 countries (365 with shuffled country labels) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §1 |
 | Roles (hub z ≥ 2.5; connector 0.30 < P ≤ 0.75; provincial P ≤ 0.30): 127 connector, 79 provincial, 1 kinless hub | [`breakdown.ipynb`](analysis/breakdown.ipynb) §2b |
 | Breakdown at 15%: component of 2,665, pieces of at most 8, 2,372 single ingredients; satellites 43% vs 31–32% in the configuration model; each of the five largest communities about half in the largest component at 15%; restricted backbone: shuffled recipes also break early (0.02 vs 0.10) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §1 (community table, satellite check); [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison, degree attack columns) |
 | Allergen and animal-product removal against random (column `random draws >= observed`); 9 degree bins, top bin 65–926 (printed in §3) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3–4 |
@@ -88,7 +88,7 @@ Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the
 
 | Claim | Notebook, section |
 |---|---|
-| NMI with diet 0.09 vs origin region 0.36 (consensus partition; chance 0.004 / 0.006) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
+| NMI with diet 0.09 vs origin region 0.37 (consensus partition; chance 0.004 / 0.005) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
 | **Table 2**: diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, assortativity, average distance, breakdown, each with its configuration model | [`diets.ipynb`](analysis/diets.ipynb) §1 (structure table); typed into [`report/src/diets.tex`](report/src/diets.tex) by hand |
 | Dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2 |
 | Ingredients nearly absent from the omnivore backbone, degree 30–48 in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |

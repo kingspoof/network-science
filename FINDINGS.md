@@ -332,7 +332,8 @@ these recipes (sizes kept, 3 seeds), so every "country" is a sample of one mixed
 - Link counts are comparable between links, not between countries (the US confirms 9.7k links, Latvia 144). Per
   country, at an equal 2,000 recipes (5 samples, majority): 1,029 of 1,487 links belong to one country's backbone only,
   69% confirmed on two websites. They are mostly dish-level pairings (green chutney + sev in India, corn husk + lard in
-  Mexico, okra + sinigang mix in the Philippines) and sometimes a website's taste for foreign food.
+  Mexico, okra + sinigang mix in the Philippines) and sometimes a website's taste for foreign food
+  (Cameroon's own links look American; only 14 of 86 are confirmed on a second website).
 
 **Half of the backbone comes from mixing cuisines.** Backbone of the recipes with a country, once with the usual
 expected count `n_a n_b / R` (pooled) and once summed within groups, `sum_c n_a,c n_b,c / R_c` (stratified).
@@ -593,8 +594,8 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   `3431234fe76f7e3c6701d4a6cd2c1d1ad483a2462dcf311a0f5758d0ac933312`.
   Re-run on the new data: `communities`, `signatures`, `links_fusion` and their CSVs. **Not re-run yet:** Jonas's
   `backbone_checks` (stratified backbone), `diets`, `meat_companions`, `meat_replacements`, and any country-based part of
-  Lucien's notebooks. The report still quotes old numbers of Roger's: `universal_roles.tex` (54 links in 50 countries,
-  now 72 in 51; 255, now 365) and `diets.tex` (NMI 0.36, now 0.37; 4,969 ingredients, now 5,163), also in `REPRODUCE.md`.
+  Lucien's notebooks. Roger's numbers quoted in Jonas's sections (`universal_roles.tex`, `diets.tex`) and in
+  `REPRODUCE.md` are updated (Jonas: please check).
   For languages use the new column `language`, not `detected_language` (31,203 Taiwanese recipes are detected as Korean).
 - (Answered: no single website drives the community structure, except the small West Africa and Americas
   communities; see Communities.)
@@ -685,7 +686,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   (Owner: team, decision: team, still open) Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
   number. Agree before anyone writes, so all three parts follow the same scheme.
 - **Report: NMI overlap (owner: Jonas and Roger, decision: both).** Section 4.6 (Diets) reports the NMI of the consensus
-  communities with ingredient diet (0.09) and origin region (0.36). If Roger's 4.3 reports it too, keep it in one place
+  communities with ingredient diet (0.09) and origin region (0.37). If Roger's 4.3 reports it too, keep it in one place
   and point to it from the other.
 - **TODO for the final review: section titles (decision: team).** Jonas renamed 4.5 to "Shared hubs and robustness" and
   4.6 to "Diets" (also in `report/OUTLINE.md`). Check all titles together at the end: no colons ("Regional:
