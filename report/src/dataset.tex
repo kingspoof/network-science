@@ -1,29 +1,67 @@
 \section{Dataset and its origin}
-- presentation of dataset
-- method of collection
-- limitation on dataset imposed by collection mechanism
--
+% Bullet draft (Lucien). Data: final.db (2026-12-20). Every number has a source comment; "stats §n" means
+% analysis/dataset_stats.ipynb, section n.
 
+\subsection{Collection}
+- web-scraped recipe websites that embed the schema.org \texttt{Recipe} markup (JSON-LD), which Google requires for its recipe search results; one generic extractor works for every site, no per-site parser
+- candidate sites: the Web Data Commons list of domains with schema.org \texttt{Recipe} data, plus external links found on crawled pages; per country the most popular sites were chosen by hand and tested before crawling (28 October 2026)
+  % src: recipies-crawler/src/recipe_crawler/scout.py docstring; config.toml seed-site comment
+- crawled 28--31 October 2026 % src: stats §1
+- polite crawling: robots.txt respected (no crawling where it disallows it), recipe pages found via the sitemaps listed in robots.txt, 2 s between requests to the same site (1 s for a few large sites such as food.com and cookpad.com), back-off after ``too many requests'', a contact e-mail in the User-Agent
+  % src: config.toml [crawler] default_delay = 2.0; README
+- caps against imbalance: at most 80,000 recipes per site (cookpad.com 140,000, set per site) and 200,000 per region (target 1 million in total); the region cap is checked while many sites run in parallel, so Europe (257,226) and East Asia (210,314) overshoot it
+  % src: config.toml max_recipes_per_site, max_recipes_per_region, target_total; raw counts per region: stats §1
+- result: 956,688 recipes with 9,386,193 ingredient lines from 253 websites in 88 countries % src: stats §1
+- recipes without ingredients were not kept
+- country and region are set per website, not per recipe: each site's entry in the crawler configuration gives its country (the cuisine the site mainly covers, \texttt{site\_country}) and region; so the country is that of the website, not the origin of the dish
+- the country was entered by hand or taken from the site scout's guess, which uses the country-code domain (\texttt{.jp}, \texttt{.br}) or a language spoken in only one country; e.g.\ food.com and tasteofhome.com $\to$ US by hand; 43\% of recipes come from \texttt{.com} sites
+- the region is looked up from the country; sites without a country get their region by hand
+  % src: recipies-crawler config.toml [[sites]] country / region; scout.py guess() and COUNTRY_REGION; stats §3
+- exceptions: cookpad.com covers seven countries, and each of its recipes gets the country of its page (Indonesia, Vietnam, Malaysia, Thailand, Egypt, Saudi Arabia, Bangladesh); the Arabic sites supermama.me and elwasfa.com are assigned to Egypt
+  % TODO Lucien: confirm how cookpad's country is set (from the country part of the page URL, /id/, /vn/, ...?)
+- 14,076 recipes (1.5\%) have no country: multinational sites, mostly kitchenstories.com (10,823); they form the region ``Global'' (12,496 recipes)
+  % src: stats §3
+- 11 regions, our own grouping for balancing the crawl (not part of the schema.org format, which only has a free-text \texttt{recipeCuisine}); close to the World Bank regions but with East Asia / Southeast Asia and Europe / Central Asia split: Europe, East Asia, Middle East \& North Africa, Latin America, North America, Southeast Asia, South Asia, Sub-Saharan Africa, Oceania, Central Asia, Global
+  % src: scout.py COUNTRY_REGION
+- language: a recipe's language is the language configured for its site; only on multilingual sites (configured without a language, e.g.\ cookpad.com, kitchenstories.com) it is the page's own label (JSON-LD \texttt{inLanguage} or \texttt{<html lang>}), cut to its primary subtag (\texttt{pt-BR} $\to$ \texttt{pt})
+- a second language was detected with the Python package \texttt{langdetect} from the recipe's description, ingredients and other text. Detection gave a result for every recipe; the two agree for 93.3\%. The largest mismatch, 31,203 recipes of language Chinese detected as Korean, is a detection error: they all come from the Taiwanese sites ytower.com.tw (20,564) and icook.tw (10,639), whose recipes are in Traditional Chinese; so the configured language is the more reliable one
+  % src: stats §3 (language)
 
+\subsection{Processing}
+- the raw ingredient lines are free text in the site's language, e.g.\ ``200\,g frische weiße Brühwurst''
+- three steps with Gemini 3.5 Flash-Lite (thinking level ``minimal''), each with a fixed prompt and a JSON schema for the answer; prompts in the appendix % TODO: add appendix with the three prompts
+  % src: recipies-crawler config.toml [ingredients]; prompts in gemini.py (PROMPT), ingredients.py (NAMES_PROMPT), classify.py (PROMPT)
+- step 1, parse and translate (29--31 October 2026): each of the 2,960,333 distinct ingredient lines (1,562 could not be processed) becomes English name, amount and unit; quantities, brands, sizes and preparation words (fresh, chopped, ground, \dots) are dropped, words that make a different ingredient are kept (brown sugar, egg white); a line with several ingredients (``salt and pepper'') is split; headings and equipment are removed
+  % src: stats §2
+- step 2, standard names: synonyms, regional names and spellings get one name (spring onion / green onion $\to$ scallion, icing sugar $\to$ powdered sugar); names that can mean different ingredients stay unchanged (``pepper'', ``coriander''); 71,119 names $\to$ 62,468 standard names
+  % src: stats §2
+- the merging is not perfect: ``7-up'' and ``7up'' remain separate ingredients
+- human check: informal; 100 translations were compared by hand with DeepL, all of them correct
+- filtering (\texttt{conversion.ipynb}): repeated ingredients within a recipe are dropped; recipes need at least 3 ingredients (most 2-ingredient recipes were drinks); ingredients need at least 15 recipes, to remove rare names (typos, one-site specialities) whose co-occurrence counts are not reliable; both filters are repeated until neither removes anything
+- after filtering: 936,212 recipes, 8,612 ingredients, 8,879,680 ingredient mentions % src: stats §3
+- recipes have a median of 9 ingredients (IQR 7--12, max 69) % src: stats §3
+- ingredient frequency is very skewed: median 53 recipes per ingredient, salt in 489,502; the most frequent 1\% of ingredients account for 60\% of all mentions % src: stats §3
+- recipes per country are uneven: Japan alone has 15\%, the median country 3,770 recipes; 69 countries have at least 500 recipes and 51 at least 2,000 (the thresholds used for signatures and backbones) % src: stats §3; thresholds FINDINGS.md
+- 32 of 88 countries rest on a single website (stats §3); the website effect was measured and is about a third of the country effect (FINDINGS.md, website bias)
+- no duplicate detection: 2.0\% of recipes with at least 8 ingredients have the same ingredient set as an earlier one, mostly reposts within one website (FINDINGS.md)
 
-\subsection{Origin \& Processing}
-- webscraped
-- using the google recipies format 
-- originally almost 1 million recipies
-- considering 10 million non distrinct ingredients
-- problematic was the processig for it to be uniform
-- multi-step processing
-- each recipe gives a list of its ingredients, in the language corresponding to its origin
-- in a first step, the ingredients are translated into english and are cleaned of any unnecessary identifiers and regions as well as and specification of amounts
-- this is done using gemini 3.5 flash, with periodic human quality controll
-- there are two different languages available for the model, one which the recipie claims it is written in and one which uses that one python pacakge to find out about the real language
-- these match almost perfectly, with some few exceptions where the recipie claimed it was published in the language of origin of the website but was written in a different one
+\subsection{Labels: diet, food group, allergens}
+- a separate Gemini 3.5 Flash-Lite call per batch of standard names (9 November 2026), with the allowed values in the prompt and the answer schema: 5 diets, 17 food groups, the 14 EU allergens; judged on ``the usual store-bought version'' of the ingredient; 2 labels were set by hand
+  % src: classify.py PROMPT, SCHEMA; stats §2, §4
+- diet ``unknown'' only where the usual versions differ (unspecified stock, bouillon, mixes): 116 of 8,612 ingredients
+% NOTE: add to the recipe rule below: an ingredient with diet "unknown" makes the recipe "unknown" unless it already
+%       contains meat (library/diet.py), so the vegan and vegetarian subsets contain no recipe that might use chicken stock.
+% NOTE: the bib entry Using_A_Different_2026_europa has a broken author ("Using A Different"); use
+%       author = {{European Commission}} and the page title.
+% src (paragraph below): stats §4. Sample: 0/200 diet and food-group errors (95% CI 0-1.8%), 1/200 allergen errors
+%       (0-2.8%), 3 debatable; judged by Claude (results/label_check_claude.csv), the human check is still open.
+%       Consistency checks: 26 ingredients (18,749 mentions; dark chocolate alone 14,958, vegan with a milk allergen).
+%       Systematic gaps: celery leaf / root / celeriac without the celery allergen; fish in East Asian condiments.
+% NOTE: \footnote{} after ponzu is empty.
+- Lastly, the diet as well as any allergens are added to each recipe. This is furthermore done using Gemini 3.5 Flash-Lite. The recipies are considered to belong to the most restrictive diet until a single ingredient breaks the rules of which. I.e. a cake recipe would be considered vegan until the addition of butter. 
+The information on the allergens follow the 14 allergend groups which must be defined as mandated by the european union food comission website \cite{Using_A_Different_2026_europa}. In a random sample of 200 ingredients (ingredients \textgreater 30 recipies, covering 99.4\% of mentions) we found no diet or food.group errors (95\% upper bound 1.8\%) and one allergend error (upper bound 2.8\%). COnsistency checks over all 8,612 ingredients flagged 26 ingredients with contradicting labels, mostly allergens missing from East Asian condiments that contain fish or seafood (e.g. ponzu\footnote{Ponzu is a mixture of citrus juicey. In the authentic preparation method, tuna flakes are used for the texture of the final condiment.} labelled as vegan)
 
-\subsection{additional properties}
-- beyond the already reported ingredients, additionaly using the ingredient, its diet, its food group as well as its allergens are loaded. this is done using the open 
-- here lie again about how this is done to not say -> hey we are using an llm again :)
-- these informations can then be used to investiage the communities detected within the graph
-
+% NOTE (Claude): the döner example fits under limitations as one line: country of the website is not the origin of the dish.
 \subsection{origin and individualism}
 - the origin of a recipie as well as ingredients is generally a topic up for debate
 - with many cultures claiming certain ingredients and recipies
@@ -31,6 +69,8 @@
 - this would mean that in our dataset, we would classify the recipie as german with a european origin. this is a known limitation as historical influences do not shape the origin of a recipe.
 - there is not real point in considering the origin of an ingredient but more of a most used cusine, this is done by defining an ingredients most used region as that region which holds it in the most recipies across all of its mentions. The effect to which this approach is valid will be discussed in a further section 
 
+% NOTE (Claude): the dominant origin is computed in preprocessing/community_creation.ipynb (MIN_GAP = 0.1, i.e. 10 percentage points
+%       of share, not XX%). Its results change with final.db (1,130 of 8,612 origins); quote the numbers from the new data.
 \subsubsection{origin and usage of ingredients}
 - a simple ingredient such as flour is used to some extent all around the globe
 - and yet many ingredients have a fixed cuisine associated with them
@@ -43,6 +83,7 @@
 
 TODO: This needs to be discussed somewhere, to show that this approach is valid. E.g. what we want to show here would be that that each ingredient can be classified specifically to a single region, where this region hold lets say more than 50% of mentions, with the second highest region count not going beyond something like 35
 
+% NOTE (Claude): reference partitions (diet, allergens, region, language) are method, used for the NMI comparisons: move to 3.4.
 \subsection{hand ordered communities}
 - there are a couple of communities we can consider by simply looking at the data
 - we have for example the following possibilities
