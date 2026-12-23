@@ -52,7 +52,7 @@ notebook cell named.
 
 ## 4.3 Regional communities
 
-Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the comments in the `.tex` files give the old value where it differs.
+Numbers of 4.3 and 4.4 come from the new `recipes.pkl` (from `final.db`); the comments in the `.tex` files give the old value where it differs.
 
 | Claim | Notebook, section |
 |---|---|
