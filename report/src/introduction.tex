@@ -1,1 +1,13 @@
 \section{Introduction}
+% Owner: Lucien. Status: bullet draft (2026-12-28). About 500 words in prose. One bullet = one or two sentences.
+
+- cooks do not combine ingredients at random: a recipe is a choice of ingredients, and a million recipes record which ingredients go together; projecting recipes onto their ingredients gives a co-occurrence network (two ingredients linked if they share a recipe)
+- \citet{ahn2011flavor} built such a network from about 56,000 recipes of three websites and asked whether shared flavour compounds explain the pairings; their recipes are mostly North American, Western European and Korean
+  % TODO Lucien: check the recipe count and the sites in the paper before quoting them
+- we ask a broader question with global data: \emph{to what extent is a global ingredient co-occurrence network organised around regional cuisines versus universal functional roles, such as baking, and dietary categories?}
+  % src: OUTLINE research question. Flavour profiles dropped: no flavour-compound data (one clause here, or leave out)
+- data: 936,212 recipes from 253 websites in 88 countries, with ingredient names translated into English and labelled with diet, food group and allergens (Section~\ref{sec:dataset})
+- the obstacle: a co-occurrence network mostly reflects how common each ingredient is (salt meets everything), so every result is compared with null models that keep popularity and remove the combinations (Section~\ref{sec:methods_nulls})
+- we first show that the backbone of significant links has structure beyond popularity, then look at hubs, regional communities and cuisines, the layer that all cuisines share, diets and substitutes (Sections~\ref{sec:structure}--\ref{sec:substitutes})
+- answer in short: the network is mainly regional, on top of a thin universal layer (baking, aromatic bases, connector hubs); diet hardly organises it; and an ingredient's network role describes the context it is cooked in, not what can replace it
+  % src: OUTLINE "Answer our results point to"; check against the discussion (Roger) once written

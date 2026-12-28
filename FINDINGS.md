@@ -211,9 +211,18 @@ Caveats:
   Degree top ten: garlic, onion, scallion, ginger, olive oil, soy sauce, pepper, black pepper, shallot, bay leaf.
 - The hubs of the full network are not the hubs of the backbone: by degree salt is 17th, water 22nd, sugar 24th,
   butter 15th, egg 39th, flour 65th. (Jonas's `structure.tex` says salt 18; the degree is 480, rank 17, ties checked.)
-- Some ingredients are central by one measure only: salt 17th by degree but 3rd by eigenvector and 2nd by closeness;
-  sugar 2nd by betweenness but 113th by eigenvector. Explanation (a bridge between sweet and savoury, tied to the core)
-  is not tested yet.
+- Some ingredients are central by one measure only (`hubs.ipynb` §6, tested 2026-12-28):
+  - salt, 17th by degree but 3rd by eigenvector and 2nd by closeness, has fewer partners than the top hubs but the
+    best-connected ones: it links to 63 of the 100 best-connected ingredients (40 peers closest in degree, 341-618:
+    median 40.5, max 58), mean partner degree 129 (peers median 96, max 116).
+  - sugar, 2nd by betweenness but 113th by eigenvector, sits in the sweet community (308 of 438 links) and links it to
+    East Asia (58), Southeast Asia (55) and South Asia (14), hardly to savoury Western (3). 76% of its betweenness comes
+    from paths between sweet and East Asian (46%) or Southeast Asian (30%) ingredients, 5% from sweet / savoury Western.
+    The sweet community has the lowest mean eigenvector of the large communities (0.015, savoury Western 0.046), hence
+    sugar's low eigenvector rank. So sugar bridges baking and Asian cooking (sugar in savoury Asian dishes), **not**
+    sweet and savoury in general.
+  - In the configuration model (5 seeds) both rank close to their degree rank (salt 13-20, sugar 16-27 in every
+    measure), so both patterns come from the combinations.
 - The measures agree (Spearman 0.76-0.98, mean 0.89 over the 10 pairs; top-20 overlap 14.6 of 20), degree with PageRank
   (0.98) and eigenvector with closeness (0.98) most, betweenness least (0.76 with eigenvector).
 - **Against the configuration model the agreement is clearly lower:** 0.89 against 0.95 (5 seeds, top-20 overlap 14.6
