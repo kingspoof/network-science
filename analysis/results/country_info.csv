@@ -7,9 +7,9 @@ BG,bg,Europe,1,4396
 BO,es,Latin America,2,2123
 BR,pt,Latin America,4,78910
 CA,fr,North America,2,3499
-CH,fr,Europe,2,5491
+CH,de,Europe,2,5491
 CL,es,Latin America,2,1779
-CM,fr,Sub-Saharan Africa,2,2314
+CM,en,Sub-Saharan Africa,2,2314
 CN,en,East Asia,3,2316
 CO,en,Latin America,1,1369
 CZ,cs,Europe,4,17615
@@ -17,19 +17,19 @@ DE,de,Europe,5,22280
 DK,da,Europe,3,8678
 DZ,fr,Middle East & North Africa,2,4442
 EE,et,Europe,4,1422
-EG,en,Middle East & North Africa,3,2143
+EG,ar,Middle East & North Africa,6,15617
 ES,es,Europe,4,12593
 FI,fi,Europe,3,8334
 FR,fr,Europe,3,15908
 GB,en,Europe,3,14940
 GR,el,Europe,3,8059
 HU,hu,Europe,2,7009
-ID,id,Southeast Asia,6,24091
+ID,id,Southeast Asia,7,36310
 IE,en,Europe,3,1877
 IL,he,Middle East & North Africa,2,13186
 IN,en,South Asia,29,32176
 IR,en,Middle East & North Africa,2,1189
-IS,no,Europe,2,2082
+IS,is,Europe,2,2082
 IT,it,Europe,6,22614
 JP,ja,East Asia,7,139985
 KR,ko,East Asia,3,29320
@@ -37,7 +37,7 @@ LB,en,Middle East & North Africa,5,3094
 LT,lt,Europe,1,4893
 LV,lv,Europe,2,2289
 MX,es,Latin America,4,10954
-MY,id,Southeast Asia,4,2399
+MY,ms,Southeast Asia,5,9545
 NG,en,Sub-Saharan Africa,7,1389
 NL,nl,Europe,2,4457
 NO,no,Europe,5,12376
@@ -46,15 +46,16 @@ PH,en,Southeast Asia,7,5364
 PL,pl,Europe,3,9910
 PT,pt,Europe,1,5296
 RO,ro,Europe,1,4730
-RS,hr,Europe,1,5220
+RS,sr,Europe,1,5220
 RU,ru,Europe,4,7143
-SA,ar,Middle East & North Africa,1,24128
+SA,ar,Middle East & North Africa,2,26018
 SE,sv,Europe,2,8842
 SI,sl,Europe,1,1865
 SK,sk,Europe,4,11007
+TH,th,Southeast Asia,6,7830
 TR,tr,Middle East & North Africa,3,87000
-TW,ko,East Asia,2,32449
+TW,zh,East Asia,2,32449
 UA,uk,Europe,1,4541
 US,en,North America,6,64975
-VN,vi,Southeast Asia,6,5918
+VN,vi,Southeast Asia,7,14205
 ZA,en,Sub-Saharan Africa,6,15356

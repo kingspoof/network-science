@@ -21,7 +21,6 @@ chicken drumstick,meat,manual,True,"Chicken, broilers or fryers, drumstick, meat
 chicken fillet,meat,manual,True,"Chicken, broilers or fryers, light meat, meat only, raw",1,23.2,81.4,13.0,"Chicken, broilers or fryers, light meat, meat only, raw"
 chicken leg,meat,manual,True,"Chicken, broilers or fryers, leg, meat and skin, raw",1,16.4,30.6,67.1,"Chicken, broilers or fryers, leg, meat and skin, raw"
 chicken liver,meat,manual,True,"Chicken, liver, all classes, raw",1,16.9,56.9,36.5,"Chicken, liver, all classes, raw"
-chicken mince,meat,manual,True,"Chicken, ground, raw",1,17.4,48.8,51.0,"Chicken, ground, raw"
 chicken seasoning,meat,unmatched,False,,0,,,,
 chicken stock,meat,manual,True,"Soup, stock, chicken, home-prepared",1,2.5,28.0,30.0,"Soup, stock, chicken, home-prepared"
 chicken stock powder,meat,unmatched,False,,0,,,,
@@ -45,6 +44,7 @@ ham,meat,manual,True,"Ham, sliced, regular (approximately 11% fat)",1,16.6,40.5,
 lamb,meat,manual,True,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw",1,16.9,25.3,72.8,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw"
 lamb chop,meat,manual,True,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw",1,16.9,25.3,72.8,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw"
 lamb leg,meat,manual,True,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw",1,16.9,25.3,72.8,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw"
+lamb shank,meat,tokens,True,"Lamb, New Zealand, imported, fore-shank, separable lean only, raw",1,22.0,72.3,27.8,"Lamb, New Zealand, imported, fore-shank, separable lean only, raw"
 lamb shoulder,meat,manual,True,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw",1,16.9,25.3,72.8,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw"
 lard,meat,tokens,False,Lard,1,0.0,0.0,99.8,Lard
 meat,meat,manual,True,"Beef, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/8"" fat, all grades, raw",1,20.0,37.2,60.4,"Beef, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/8"" fat, all grades, raw"
@@ -85,6 +85,7 @@ turkey,meat,manual,True,"Turkey, whole, meat and skin, raw",1,21.6,60.1,35.2,"Tu
 turkey breast,meat,manual,True,"Turkey, whole, breast, meat only, raw",1,23.7,83.0,11.7,"Turkey, whole, breast, meat only, raw"
 veal,meat,manual,True,"Veal, composite of trimmed retail cuts, separable lean and fat, raw",1,19.4,53.8,42.3,"Veal, composite of trimmed retail cuts, separable lean and fat, raw"
 veal stock,meat,manual,True,"Soup, stock, beef, home-prepared",1,2.0,60.6,6.2,"Soup, stock, beef, home-prepared"
+wiener sausage,meat,dropped words,False,"Sausage, turkey, fresh, raw",4,14.9,27.9,64.5,"Sausage, Italian, pork, mild, raw | Sausage, pork, chorizo, link or ground, raw | Sausage, turkey, breakfast links, mild, raw | Sausage, turkey, fresh, raw"
 all-purpose flour,candidate,tokens,True,"Wheat flour, white, all-purpose, unenriched",1,10.3,11.4,2.4,"Wheat flour, white, all-purpose, unenriched"
 allspice,candidate,tokens,False,"Spices, allspice, ground",1,6.1,9.3,29.7,"Spices, allspice, ground"
 almond,candidate,tokens,True,"Nuts, almonds",1,21.2,14.6,77.6,"Nuts, almonds"
@@ -119,7 +120,6 @@ black bean,candidate,tokens,True,"Beans, black, mature seeds, cooked, boiled, wi
 black olive,candidate,manual,True,"Olives, ripe, canned (small-extra large)",1,0.8,2.9,84.6,"Olives, ripe, canned (small-extra large)"
 black pepper,candidate,tokens,False,"Spices, pepper, black",1,10.4,16.6,11.7,"Spices, pepper, black"
 black peppercorn,candidate,dropped words,False,"Salad dressing, peppercorn dressing, commercial, regular",1,1.2,0.9,98.0,"Salad dressing, peppercorn dressing, commercial, regular"
-black vinegar,candidate,dropped words,False,"Vinegar, cider",4,0.0,0.4,0.0,"Vinegar, balsamic | Vinegar, cider | Vinegar, distilled | Vinegar, red wine"
 blue cheese,candidate,tokens,True,"Cheese, blue",1,21.4,24.2,73.3,"Cheese, blue"
 boiled egg,candidate,tokens,True,"Egg, whole, cooked, hard-boiled",1,12.6,32.5,61.6,"Egg, whole, cooked, hard-boiled"
 bok choy,candidate,manual,True,"Cabbage, chinese (pak-choi), raw",1,1.5,46.2,13.8,"Cabbage, chinese (pak-choi), raw"
@@ -204,7 +204,6 @@ cornmeal,candidate,tokens,True,"Cornmeal, whole-grain, white",10,8.1,9.0,4.4,"Co
 cornstarch,candidate,tokens,True,Cornstarch,1,0.3,0.3,0.1,Cornstarch
 cottage cheese,candidate,manual,True,"Cheese, cottage, creamed, large or small curd",1,11.1,45.4,39.5,"Cheese, cottage, creamed, large or small curd"
 couscous,candidate,tokens,True,"Couscous, cooked",1,3.8,13.5,1.3,"Couscous, cooked"
-cracker,candidate,tokens,True,"Cracker, meal",36,9.6,9.3,27.8,"Cracker, meal | Crackers, cheese, regular | Crackers, cheese, sandwich-type with cheese filling | Crackers, cheese, sandwich-type with peanut butter filling | Crackers, cheese, whole grain | Crackers, cream, Gamesa Sabrosas | Crackers, cream, La Moderna Rikis Cream Crackers | Crackers, crispbread, rye | Crackers, matzo, egg | Crackers, matzo, egg and onion | Crackers, matzo, plain | Crackers, matzo, whole-wheat | Crackers, melba toast, plain | Crackers, melba toast, plain, without salt | Crackers, melba toast, rye (includes pumpernickel) | Crackers, melba toast, wheat | Crackers, milk | Crackers, multigrain | Crackers, rusk toast | Crackers, rye, sandwich-type with cheese filling | Crackers, rye, wafers, plain | Crackers, rye, wafers, seasoned | Crackers, saltines (includes oyster, soda, soup) | Crackers, saltines, unsalted tops (includes oyster, soda, soup) | Crackers, saltines, whole wheat (includes multi-grain) | Crackers, snack, Goya Crackers | Crackers, standard snack-type, regular | Crackers, standard snack-type, sandwich, with cheese filling | Crackers, standard snack-type, sandwich, with peanut butter filling | Crackers, standard snack-type, with whole wheat | Crackers, water biscuits | Crackers, wheat, regular | Crackers, wheat, sandwich, with cheese filling | Crackers, wheat, sandwich, with peanut butter filling | Crackers, whole grain, sandwich-type, with peanut butter filling | Crackers, whole-wheat"
 cranberry,candidate,manual,True,"Cranberries, raw",1,0.5,4.0,2.5,"Cranberries, raw"
 cream,candidate,manual,True,"Cream, fluid, light (coffee cream or table cream)",1,3.0,6.1,88.2,"Cream, fluid, light (coffee cream or table cream)"
 cream cheese,candidate,tokens,True,"Cheese, cream",1,6.2,7.0,88.6,"Cheese, cream"
@@ -220,6 +219,7 @@ curry leaf,candidate,dropped words,False,"Spices, bay leaf",1,7.6,9.7,24.0,"Spic
 curry powder,candidate,tokens,False,"Spices, curry powder",1,14.3,17.6,38.8,"Spices, curry powder"
 daikon,candidate,manual,True,"Radishes, oriental, raw",1,0.6,13.3,5.0,"Radishes, oriental, raw"
 daikon radish,candidate,manual,True,"Radishes, oriental, raw",1,0.6,13.3,5.0,"Radishes, oriental, raw"
+dark soy sauce,candidate,dropped words,False,"Sauce, peanut, made from peanut butter, water, soy sauce",1,6.3,9.8,56.1,"Sauce, peanut, made from peanut butter, water, soy sauce"
 diced tomato,candidate,manual,True,"Tomatoes, red, ripe, canned, packed in tomato juice",1,0.8,19.8,14.1,"Tomatoes, red, ripe, canned, packed in tomato juice"
 dijon mustard,candidate,dropped words,False,"Mustard, prepared, yellow",1,3.7,24.9,50.1,"Mustard, prepared, yellow"
 dill,candidate,tokens,False,"Dill weed, fresh",1,3.5,32.2,23.4,"Dill weed, fresh"
@@ -241,13 +241,14 @@ feta,candidate,tokens,True,"Cheese, feta",1,14.2,21.4,73.0,"Cheese, feta"
 feta cheese,candidate,tokens,True,"Cheese, feta",1,14.2,21.4,73.0,"Cheese, feta"
 fig,candidate,tokens,True,"Figs, raw",1,0.8,4.1,3.6,"Figs, raw"
 fine bulgur,candidate,dropped words,False,"Bulgur, cooked",1,3.1,14.8,2.6,"Bulgur, cooked"
+flat leaf parsley,candidate,dropped words,False,"Spices, parsley, dried",1,26.6,36.5,16.9,"Spices, parsley, dried"
 flat-leaf parsley,candidate,dropped words,False,"Spices, parsley, dried",1,26.6,36.5,16.9,"Spices, parsley, dried"
 flatbread,candidate,tokens,True,"Focaccia, Italian flatbread, plain",1,8.8,14.1,28.5,"Focaccia, Italian flatbread, plain"
 flour,candidate,manual,True,"Wheat flour, white, all-purpose, enriched, bleached",1,10.3,11.4,2.4,"Wheat flour, white, all-purpose, enriched, bleached"
 french bread,candidate,manual,True,"Bread, french or vienna (includes sourdough)",1,10.8,15.8,8.0,"Bread, french or vienna (includes sourdough)"
+fried tofu,candidate,tokens,True,"Tofu, fried",1,18.8,27.9,67.3,"Tofu, fried"
 galangal,candidate,unmatched,False,,0,,,,
 garam masala,candidate,unmatched,False,,0,,,,
-garland chrysanthemum,candidate,tokens,True,"Chrysanthemum, garland, raw",1,3.4,56.0,21.0,"Chrysanthemum, garland, raw"
 garlic,candidate,tokens,True,"Garlic, raw",1,6.4,17.1,3.0,"Garlic, raw"
 garlic chive,candidate,dropped words,False,"Chives, raw",1,3.3,43.6,21.9,"Chives, raw"
 garlic clove,candidate,manual,True,"Garlic, raw",1,6.4,17.1,3.0,"Garlic, raw"
@@ -261,7 +262,6 @@ ginger,candidate,tokens,False,"Spices, ginger, ground",1,9.0,10.7,11.4,"Spices, 
 ginger powder,candidate,unmatched,False,,0,,,,
 goat cheese,candidate,manual,True,"Cheese, goat, soft type",1,18.5,28.1,71.9,"Cheese, goat, soft type"
 gochujang,candidate,unmatched,False,,0,,,,
-gorgonzola,candidate,manual,True,"Cheese, blue",1,21.4,24.2,73.3,"Cheese, blue"
 gouda cheese,candidate,tokens,True,"Cheese, gouda",1,24.9,28.0,69.4,"Cheese, gouda"
 grana padano,candidate,manual,True,"Cheese, parmesan, hard",1,35.8,36.5,57.4,"Cheese, parmesan, hard"
 grape leaf,candidate,manual,True,"Grape leaves, raw",1,5.6,24.1,20.5,"Grape leaves, raw"
@@ -295,13 +295,13 @@ italian seasoning,candidate,unmatched,False,,0,,,,
 jalapeno,candidate,tokens,True,"Peppers, jalapeno, raw",1,0.9,12.6,11.5,"Peppers, jalapeno, raw"
 jalapeno pepper,candidate,tokens,True,"Peppers, jalapeno, raw",1,0.9,12.6,11.5,"Peppers, jalapeno, raw"
 kaffir lime leaf,candidate,dropped words,False,"Spices, bay leaf",1,7.6,9.7,24.0,"Spices, bay leaf"
-kalamata olive,candidate,manual,True,"Olives, ripe, canned (small-extra large)",1,0.8,2.9,84.6,"Olives, ripe, canned (small-extra large)"
 kale,candidate,tokens,True,"Kale, raw",1,2.9,33.4,38.3,"Kale, raw"
 kasar cheese,candidate,dropped words,False,"Cheese, blue",54,22.2,26.4,71.1,"Cheese, Mexican blend | Cheese, blue | Cheese, brick | Cheese, brie | Cheese, camembert | Cheese, caraway | Cheese, cheddar (Includes foods for USDA's Food Distribution Program) | Cheese, cheddar, sharp, sliced | Cheese, cheshire | Cheese, colby | Cheese, cottage, creamed, large or small curd | Cheese, cottage, creamed, with fruit | Cheese, cottage, lowfat, 1% milkfat | Cheese, cottage, lowfat, 1% milkfat, no sodium added | Cheese, cottage, lowfat, 1% milkfat, with vegetables | Cheese, cottage, lowfat, 2% milkfat | Cheese, cottage, with vegetables | Cheese, cream | Cheese, dry white, queso seco | Cheese, edam | Cheese, feta | Cheese, fontina | Cheese, fresh, queso fresco | Cheese, gjetost | Cheese, goat, hard type | Cheese, goat, semisoft type | Cheese, goat, soft type | Cheese, gouda | Cheese, gruyere | Cheese, limburger | Cheese, mexican, queso anejo | Cheese, mexican, queso asadero | Cheese, mexican, queso chihuahua | Cheese, mexican, queso cotija | Cheese, monterey | Cheese, mozzarella, part skim milk | Cheese, mozzarella, whole milk | Cheese, muenster | Cheese, neufchatel | Cheese, parmesan, grated | Cheese, parmesan, hard | Cheese, parmesan, shredded | Cheese, pasteurized process, American, without added vitamin D | Cheese, pasteurized process, pimento | Cheese, pasteurized process, swiss | Cheese, port de salut | Cheese, provolone | Cheese, ricotta, part skim milk | Cheese, ricotta, whole milk | Cheese, romano | Cheese, roquefort | Cheese, swiss | Cheese, tilsit | Cheese, white, queso blanco"
 kashar cheese,candidate,dropped words,False,"Cheese, blue",54,22.2,26.4,71.1,"Cheese, Mexican blend | Cheese, blue | Cheese, brick | Cheese, brie | Cheese, camembert | Cheese, caraway | Cheese, cheddar (Includes foods for USDA's Food Distribution Program) | Cheese, cheddar, sharp, sliced | Cheese, cheshire | Cheese, colby | Cheese, cottage, creamed, large or small curd | Cheese, cottage, creamed, with fruit | Cheese, cottage, lowfat, 1% milkfat | Cheese, cottage, lowfat, 1% milkfat, no sodium added | Cheese, cottage, lowfat, 1% milkfat, with vegetables | Cheese, cottage, lowfat, 2% milkfat | Cheese, cottage, with vegetables | Cheese, cream | Cheese, dry white, queso seco | Cheese, edam | Cheese, feta | Cheese, fontina | Cheese, fresh, queso fresco | Cheese, gjetost | Cheese, goat, hard type | Cheese, goat, semisoft type | Cheese, goat, soft type | Cheese, gouda | Cheese, gruyere | Cheese, limburger | Cheese, mexican, queso anejo | Cheese, mexican, queso asadero | Cheese, mexican, queso chihuahua | Cheese, mexican, queso cotija | Cheese, monterey | Cheese, mozzarella, part skim milk | Cheese, mozzarella, whole milk | Cheese, muenster | Cheese, neufchatel | Cheese, parmesan, grated | Cheese, parmesan, hard | Cheese, parmesan, shredded | Cheese, pasteurized process, American, without added vitamin D | Cheese, pasteurized process, pimento | Cheese, pasteurized process, swiss | Cheese, port de salut | Cheese, provolone | Cheese, ricotta, part skim milk | Cheese, ricotta, whole milk | Cheese, romano | Cheese, roquefort | Cheese, swiss | Cheese, tilsit | Cheese, white, queso blanco"
 kashkaval,candidate,unmatched,False,,0,,,,
 kashmiri chili powder,candidate,dropped words,False,"Spices, chili powder",1,13.5,19.1,45.6,"Spices, chili powder"
 kaşar cheese,candidate,dropped words,False,"Cheese, blue",54,22.2,26.4,71.1,"Cheese, Mexican blend | Cheese, blue | Cheese, brick | Cheese, brie | Cheese, camembert | Cheese, caraway | Cheese, cheddar (Includes foods for USDA's Food Distribution Program) | Cheese, cheddar, sharp, sliced | Cheese, cheshire | Cheese, colby | Cheese, cottage, creamed, large or small curd | Cheese, cottage, creamed, with fruit | Cheese, cottage, lowfat, 1% milkfat | Cheese, cottage, lowfat, 1% milkfat, no sodium added | Cheese, cottage, lowfat, 1% milkfat, with vegetables | Cheese, cottage, lowfat, 2% milkfat | Cheese, cottage, with vegetables | Cheese, cream | Cheese, dry white, queso seco | Cheese, edam | Cheese, feta | Cheese, fontina | Cheese, fresh, queso fresco | Cheese, gjetost | Cheese, goat, hard type | Cheese, goat, semisoft type | Cheese, goat, soft type | Cheese, gouda | Cheese, gruyere | Cheese, limburger | Cheese, mexican, queso anejo | Cheese, mexican, queso asadero | Cheese, mexican, queso chihuahua | Cheese, mexican, queso cotija | Cheese, monterey | Cheese, mozzarella, part skim milk | Cheese, mozzarella, whole milk | Cheese, muenster | Cheese, neufchatel | Cheese, parmesan, grated | Cheese, parmesan, hard | Cheese, parmesan, shredded | Cheese, pasteurized process, American, without added vitamin D | Cheese, pasteurized process, pimento | Cheese, pasteurized process, swiss | Cheese, port de salut | Cheese, provolone | Cheese, ricotta, part skim milk | Cheese, ricotta, whole milk | Cheese, romano | Cheese, roquefort | Cheese, swiss | Cheese, tilsit | Cheese, white, queso blanco"
+kecap manis,candidate,unmatched,False,,0,,,,
 kelp,candidate,tokens,True,"Seaweed, kelp, raw",1,1.7,15.6,11.7,"Seaweed, kelp, raw"
 ketchup,candidate,manual,True,Catsup,1,1.0,4.1,0.9,Catsup
 kidney bean,candidate,tokens,True,"Beans, kidney, red, mature seeds, cooked, boiled, with salt",1,8.7,27.3,3.5,"Beans, kidney, red, mature seeds, cooked, boiled, with salt"
@@ -328,7 +328,6 @@ mango,candidate,tokens,True,"Mangos, raw",1,0.8,5.5,5.7,"Mangos, raw"
 maple syrup,candidate,tokens,True,"Syrups, maple",1,0.0,0.1,0.2,"Syrups, maple"
 margarine,candidate,tokens,False,"Margarine,spread, 35-39% fat, tub",14,0.2,0.1,100.0,"Margarine, 80% fat, stick, includes regular and hydrogenated corn and soybean oils | Margarine, industrial, non-dairy, cottonseed, soy oil (partially hydrogenated ), for flaky pastries | Margarine, industrial, soy and partially hydrogenated soy oil, use for baking, sauces and candy | Margarine, margarine-like vegetable oil spread, 67-70% fat, tub | Margarine, margarine-type vegetable oil spread, 70% fat, soybean and partially hydrogenated soybean, stick | Margarine, regular, 80% fat, composite, stick, with salt | Margarine, regular, 80% fat, composite, stick, with salt, with added vitamin D | Margarine, regular, 80% fat, composite, stick, without salt | Margarine, regular, 80% fat, composite, stick, without salt, with added vitamin D | Margarine, regular, 80% fat, composite, tub, with salt | Margarine, regular, 80% fat, composite, tub, with salt, with added vitamin D | Margarine, regular, 80% fat, composite, tub, without salt | Margarine, regular, hard, soybean (hydrogenated) | Margarine,spread, 35-39% fat, tub"
 marjoram,candidate,tokens,False,"Spices, marjoram, dried",1,12.7,18.7,23.4,"Spices, marjoram, dried"
-mascarpone,candidate,unmatched,False,,0,,,,
 mashed potato,candidate,manual,True,"Potatoes, mashed, home-prepared, whole milk and butter added",1,1.9,6.6,33.6,"Potatoes, mashed, home-prepared, whole milk and butter added"
 mayonnaise,candidate,unmatched,False,,0,,,,
 milk,candidate,manual,True,"Milk, whole, 3.25% milkfat, with added vitamin D",1,3.2,20.7,48.0,"Milk, whole, 3.25% milkfat, with added vitamin D"
@@ -355,6 +354,7 @@ nigella seed,candidate,dropped words,False,"Spices, dill seed",1,16.0,21.0,42.9,
 noodle,candidate,tokens,True,"Noodles, egg, enriched, cooked",6,4.5,13.2,13.5,"Noodles, egg, cooked, enriched, with added salt | Noodles, egg, cooked, unenriched, with added salt | Noodles, egg, enriched, cooked | Noodles, egg, unenriched, cooked, without added salt | Noodles, japanese, soba, cooked | Noodles, japanese, somen, cooked"
 nori,candidate,manual,True,"Seaweed, laver, raw",1,5.8,66.4,7.2,"Seaweed, laver, raw"
 nutmeg,candidate,tokens,False,"Spices, nutmeg, ground",1,5.8,4.4,62.2,"Spices, nutmeg, ground"
+oat,candidate,tokens,True,"Oat bran, cooked",1,3.2,32.1,19.4,"Oat bran, cooked"
 oil,candidate,tokens,False,"Oil, oat",64,0.0,0.0,100.0,"Oil, almond | Oil, apricot kernel | Oil, avocado | Oil, babassu | Oil, canola | Oil, cocoa butter | Oil, coconut | Oil, corn and canola | Oil, corn, industrial and retail, all purpose salad or cooking | Oil, corn, peanut, and olive | Oil, cottonseed, salad or cooking | Oil, cupu assu | Oil, flaxseed, cold pressed | Oil, flaxseed, contains added sliced flaxseed | Oil, grapeseed | Oil, hazelnut | Oil, industrial, canola (partially hydrogenated) oil for deep fat frying | Oil, industrial, canola for salads, woks and light frying | Oil, industrial, canola with antifoaming agent, principal uses salads, woks and light frying | Oil, industrial, canola, high oleic | Oil, industrial, coconut, confection fat, typical basis for ice cream coatings | Oil, industrial, coconut, principal uses candy coatings, oil sprays, roasting nuts | Oil, industrial, cottonseed, fully hydrogenated | Oil, industrial, mid-oleic, sunflower | Oil, industrial, palm and palm kernel, filling fat (non-hydrogenated) | Oil, industrial, palm kernel (hydrogenated), confection fat, intermediate grade product | Oil, industrial, palm kernel (hydrogenated), confection fat, uses similar to 95 degree hard butter | Oil, industrial, palm kernel (hydrogenated), filling fat | Oil, industrial, palm kernel, confection fat, uses similar to high quality cocoa butter | Oil, industrial, soy ( partially hydrogenated), all purpose | Oil, industrial, soy (partially hydrogenated ) and soy (winterized), pourable clear fry | Oil, industrial, soy (partially hydrogenated ), palm, principal uses icings and fillings | Oil, industrial, soy (partially hydrogenated)  and cottonseed, principal use as a tortilla shortening | Oil, industrial, soy (partially hydrogenated), multiuse for non-dairy butter flavor | Oil, industrial, soy (partially hydrogenated), principal uses popcorn and flavoring vegetables | Oil, industrial, soy, fully hydrogenated | Oil, industrial, soy, refined, for woks and light frying | Oil, mustard | Oil, nutmeg butter | Oil, oat | Oil, olive, salad or cooking | Oil, palm | Oil, peanut, salad or cooking | Oil, poppyseed | Oil, rice bran | Oil, safflower, salad or cooking, high oleic (primary safflower oil of commerce) | Oil, safflower, salad or cooking, linoleic, (over 70%) | Oil, sesame, salad or cooking | Oil, sheanut | Oil, soybean lecithin | Oil, soybean, salad or cooking | Oil, soybean, salad or cooking, (partially hydrogenated) | Oil, soybean, salad or cooking, (partially hydrogenated) and cottonseed | Oil, sunflower, high oleic (70% and over) | Oil, sunflower, linoleic (less than 60%) | Oil, sunflower, linoleic, (approx. 65%) | Oil, sunflower, linoleic, (partially hydrogenated) | Oil, teaseed | Oil, tomatoseed | Oil, ucuhuba butter | Oil, vegetable, Natreon canola, high stability, non trans, high oleic (70%) | Oil, vegetable, soybean, refined | Oil, walnut | Oil, wheat germ"
 okra,candidate,tokens,True,"Okra, raw",1,1.9,23.4,5.2,"Okra, raw"
 olive,candidate,manual,True,"Olives, ripe, canned (small-extra large)",1,0.8,2.9,84.6,"Olives, ripe, canned (small-extra large)"
@@ -381,6 +381,7 @@ parsnip,candidate,tokens,True,"Parsnips, raw",1,1.2,6.4,3.6,"Parsnips, raw"
 passata,candidate,manual,True,"Tomato products, canned, puree, with salt added",1,1.6,17.4,5.0,"Tomato products, canned, puree, with salt added"
 pasta,candidate,manual,True,"Pasta, cooked, enriched, without added salt",1,5.8,14.7,5.3,"Pasta, cooked, enriched, without added salt"
 pea,candidate,manual,True,"Peas, green, raw",1,5.4,26.8,4.4,"Peas, green, raw"
+peach,candidate,tokens,True,"Peaches, yellow, raw",1,0.9,9.3,5.8,"Peaches, yellow, raw"
 peanut,candidate,manual,True,"Peanuts, all types, raw",1,25.8,18.2,78.2,"Peanuts, all types, raw"
 peanut butter,candidate,manual,True,"Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",1,22.2,14.9,77.3,"Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)"
 peanut oil,candidate,tokens,False,"Oil, corn, peanut, and olive",1,0.0,0.0,100.0,"Oil, corn, peanut, and olive"
@@ -410,6 +411,7 @@ plum tomato,candidate,manual,True,"Tomatoes, red, ripe, raw, year round average"
 polenta,candidate,unmatched,False,,0,,,,
 pomegranate,candidate,tokens,True,"Pomegranates, raw",1,1.7,8.0,12.7,"Pomegranates, raw"
 pomegranate molasses,candidate,dropped words,False,Molasses,1,0.0,0.0,0.3,Molasses
+pomegranate seed,candidate,dropped words,False,"Radish seeds, sprouted, raw",2,3.9,52.4,40.0,"Alfalfa seeds, sprouted, raw | Radish seeds, sprouted, raw"
 poppy seed,candidate,tokens,False,"Spices, poppy seed",1,18.0,13.7,71.2,"Spices, poppy seed"
 porcini mushroom,candidate,dropped words,False,"Mushrooms, morel, raw",12,2.5,39.2,13.4,"Mushroom, white, exposed to ultraviolet light, raw | Mushrooms, Chanterelle, raw | Mushrooms, brown, italian, or crimini, exposed to ultraviolet light, raw | Mushrooms, brown, italian, or crimini, raw | Mushrooms, enoki, raw | Mushrooms, maitake, raw | Mushrooms, morel, raw | Mushrooms, oyster, raw | Mushrooms, portabella, exposed to ultraviolet light, raw | Mushrooms, portabella, raw | Mushrooms, shiitake, raw | Mushrooms, white, raw"
 potato,candidate,manual,True,"Potatoes, flesh and skin, raw",1,2.0,10.6,1.1,"Potatoes, flesh and skin, raw"
@@ -444,7 +446,6 @@ ricotta,candidate,tokens,True,"Cheese, ricotta, whole milk",1,7.5,20.1,61.1,"Che
 ricotta cheese,candidate,tokens,True,"Cheese, ricotta, whole milk",1,7.5,20.1,61.1,"Cheese, ricotta, whole milk"
 risotto rice,candidate,manual,True,"Rice, white, short-grain, enriched, cooked",1,2.4,7.3,1.3,"Rice, white, short-grain, enriched, cooked"
 rock sugar,candidate,manual,True,"Sugars, granulated",1,0.0,0.0,0.0,"Sugars, granulated"
-roma tomato,candidate,manual,True,"Tomatoes, red, ripe, raw, year round average",1,0.9,19.6,10.0,"Tomatoes, red, ripe, raw, year round average"
 romaine lettuce,candidate,tokens,True,"Lettuce, cos or romaine, raw",1,1.2,28.9,15.9,"Lettuce, cos or romaine, raw"
 rosemary,candidate,tokens,False,"Rosemary, fresh",1,3.3,10.1,40.3,"Rosemary, fresh"
 saffron,candidate,tokens,False,"Spices, saffron",1,11.4,14.7,17.0,"Spices, saffron"
@@ -475,9 +476,11 @@ silken tofu,candidate,manual,True,"Tofu, raw, regular, prepared with calcium sul
 smoked paprika,candidate,dropped words,False,"Spices, paprika",1,14.1,20.1,41.1,"Spices, paprika"
 snow pea,candidate,manual,True,"Peas, edible-podded, raw",1,2.8,26.7,4.3,"Peas, edible-podded, raw"
 sour cream,candidate,manual,True,"Cream, sour, cultured",1,2.4,4.9,88.0,"Cream, sour, cultured"
+sourdough bread,candidate,tokens,True,"Bread, french or vienna (includes sourdough)",1,10.8,15.8,8.0,"Bread, french or vienna (includes sourdough)"
 soy sauce,candidate,manual,True,Soy sauce made from soy and wheat (shoyu),1,8.1,61.4,9.7,Soy sauce made from soy and wheat (shoyu)
 spaghetti,candidate,manual,True,"Pasta, cooked, enriched, without added salt",1,5.8,14.7,5.3,"Pasta, cooked, enriched, without added salt"
 spice,candidate,tokens,False,"Spices, saffron",28,10.7,13.9,37.6,"Spices, allspice, ground | Spices, anise seed | Spices, bay leaf | Spices, caraway seed | Spices, cardamom | Spices, celery seed | Spices, cinnamon, ground | Spices, cloves, ground | Spices, coriander seed | Spices, cumin seed | Spices, dill seed | Spices, fennel seed | Spices, fenugreek seed | Spices, ginger, ground | Spices, mace, ground | Spices, mustard seed, ground | Spices, nutmeg, ground | Spices, paprika | Spices, pepper, black | Spices, pepper, red or cayenne | Spices, pepper, white | Spices, poppy seed | Spices, poultry seasoning | Spices, pumpkin pie spice | Spices, saffron | Spices, sage, ground | Spices, savory, ground | Spices, turmeric, ground"
+spice mix,candidate,dropped words,False,"Seasoning mix, dry, taco, original",3,4.5,9.3,9.8,"Seasoning mix, dry, chili, original | Seasoning mix, dry, sazon, coriander & annatto | Seasoning mix, dry, taco, original"
 spinach,candidate,tokens,True,"Spinach, raw",1,2.9,49.7,15.3,"Spinach, raw"
 spring roll wrapper,candidate,dropped words,False,Wonton wrappers (includes egg roll wrappers),1,9.8,13.5,4.6,Wonton wrappers (includes egg roll wrappers)
 star anise,candidate,dropped words,False,"Spices, anise seed",1,17.6,20.9,42.5,"Spices, anise seed"
@@ -494,6 +497,7 @@ sweet corn,candidate,tokens,True,"Corn, sweet, white, raw",1,3.2,15.0,12.3,"Corn
 sweet paprika,candidate,dropped words,False,"Spices, paprika",1,14.1,20.1,41.1,"Spices, paprika"
 sweet potato,candidate,tokens,True,"Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",1,1.6,7.3,0.5,"Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)"
 sweet red pepper,candidate,tokens,True,"Peppers, sweet, red, raw",1,1.0,15.2,10.4,"Peppers, sweet, red, raw"
+sweet soy sauce,candidate,dropped words,False,"Sauce, peanut, made from peanut butter, water, soy sauce",1,6.3,9.8,56.1,"Sauce, peanut, made from peanut butter, water, soy sauce"
 tabasco sauce,candidate,dropped words,False,"Sauce, barbecue",32,1.9,8.9,24.2,"Sauce, alfredo mix, dry | Sauce, barbecue | Sauce, cheese sauce mix, dry | Sauce, cheese, ready-to-serve | Sauce, cocktail, ready-to-serve | Sauce, duck, ready-to-serve | Sauce, enchilada, red, mild, ready to serve | Sauce, fish, ready-to-serve | Sauce, hoisin, ready-to-serve | Sauce, homemade, white, medium | Sauce, homemade, white, thick | Sauce, horseradish | Sauce, hot chile, sriracha | Sauce, oyster, ready-to-serve | Sauce, pasta, spaghetti/marinara, ready-to-serve | Sauce, peanut, made from coconut, water, sugar, peanuts | Sauce, peanut, made from peanut butter, water, soy sauce | Sauce, pesto, ready-to-serve, refrigerated | Sauce, pesto, ready-to-serve, shelf stable | Sauce, plum, ready-to-serve | Sauce, ready-to-serve, pepper or hot | Sauce, salsa, ready-to-serve | Sauce, salsa, verde, ready-to-serve | Sauce, sofrito, prepared from recipe | Sauce, steak, tomato based | Sauce, sweet and sour, prepared-from-recipe | Sauce, sweet and sour, ready-to-serve | Sauce, tartar, ready-to-serve | Sauce, teriyaki, ready-to-serve | Sauce, tomato chili sauce, bottled, with salt | Sauce, white, thin, prepared-from-recipe, with butter | Sauce, worcestershire"
 tagliatelle,candidate,manual,True,"Pasta, cooked, enriched, without added salt",1,5.8,14.7,5.3,"Pasta, cooked, enriched, without added salt"
 tahini,candidate,manual,True,"Seeds, sesame butter, tahini, from raw and stone ground kernels",1,17.8,12.5,75.8,"Seeds, sesame butter, tahini, from raw and stone ground kernels"
@@ -516,7 +520,6 @@ turnip,candidate,tokens,True,"Turnips, raw",1,0.9,12.9,3.2,"Turnips, raw"
 unsalted butter,candidate,manual,True,"Butter, without salt",1,0.8,0.5,100.0,"Butter, without salt"
 vegetable,candidate,tokens,True,"Vegetables, mixed, frozen, unprepared",6,2.7,18.0,4.7,"Vegetables, mixed (corn, lima beans, peas, green beans, carrots) canned, no salt added | Vegetables, mixed, canned, drained solids | Vegetables, mixed, canned, solids and liquids | Vegetables, mixed, frozen, cooked, boiled, drained, with salt | Vegetables, mixed, frozen, cooked, boiled, drained, without salt | Vegetables, mixed, frozen, unprepared"
 vegetable bouillon,candidate,unmatched,False,,0,,,,
-vegetable bouillon cube,candidate,unmatched,False,,0,,,,
 vegetable broth,candidate,manual,True,"Soup, vegetable broth, ready to serve",1,0.2,19.2,12.6,"Soup, vegetable broth, ready to serve"
 vegetable oil,candidate,tokens,False,"Vegetable oil, palm kernel",1,0.0,0.0,100.0,"Vegetable oil, palm kernel"
 vegetable seasoning,candidate,unmatched,False,,0,,,,
@@ -532,6 +535,7 @@ whipping cream,candidate,tokens,True,"Cream, fluid, light whipping",1,2.2,3.0,95
 white bean,candidate,tokens,True,"Beans, white, mature seeds, cooked, boiled, with salt",1,9.7,28.0,2.3,"Beans, white, mature seeds, cooked, boiled, with salt"
 white bread,candidate,tokens,True,"Bread, white wheat",1,10.7,17.9,8.1,"Bread, white wheat"
 white cabbage,candidate,manual,True,"Cabbage, raw",1,1.3,20.5,3.6,"Cabbage, raw"
+white mushroom,candidate,tokens,True,"Mushrooms, white, raw",1,3.1,56.2,13.9,"Mushrooms, white, raw"
 white onion,candidate,manual,True,"Onions, raw",1,1.1,11.0,2.2,"Onions, raw"
 white pepper,candidate,tokens,False,"Spices, pepper, white",1,10.4,14.1,6.4,"Spices, pepper, white"
 white rice,candidate,manual,True,"Rice, white, long-grain, regular, enriched, cooked",1,2.7,8.3,1.9,"Rice, white, long-grain, regular, enriched, cooked"
@@ -541,6 +545,7 @@ white wine,candidate,tokens,True,"Alcoholic beverage, wine, table, white",1,0.1,
 white wine vinegar,candidate,dropped words,False,"Vinegar, red wine",1,0.0,0.8,0.0,"Vinegar, red wine"
 whole grain mustard,candidate,dropped words,False,"Mustard, prepared, yellow",1,3.7,24.9,50.1,"Mustard, prepared, yellow"
 whole milk,candidate,manual,True,"Milk, whole, 3.25% milkfat, with added vitamin D",1,3.2,20.7,48.0,"Milk, whole, 3.25% milkfat, with added vitamin D"
+wholegrain mustard,candidate,dropped words,False,"Mustard, prepared, yellow",1,3.7,24.9,50.1,"Mustard, prepared, yellow"
 wine vinegar,candidate,tokens,False,"Vinegar, red wine",1,0.0,0.8,0.0,"Vinegar, red wine"
 yam,candidate,tokens,True,"Yam, raw",1,1.5,5.2,1.3,"Yam, raw"
 yeast,candidate,unmatched,False,,0,,,,

@@ -18,7 +18,7 @@ python download_data.py
 ```
 
 Run `python download_data.py` again whenever the data in the bucket is updated:
-it only fetches files that changed. Use `--all` to also get the raw `recipes.db` (~9.6 GB).
+it only fetches files that changed. Use `--all` to also get the databases `recipes.db` (raw, ~9.6 GB) and `final.db` (~3.4 GB).
 
 ## Data
 
@@ -28,11 +28,12 @@ Hosted in the Hugging Face bucket [thasprinkly/recipies](https://huggingface.co/
 | File | Content |
 |---|---|
 | `ingredient_graph.gml` | Ingredient co-occurrence graph (undirected, edge weight = number of shared recipes) |
-| `recipes.pkl` | Recipe metadata: domain, country, region, language |
+| `recipes.pkl` | Recipe metadata: domain, country, region, `language` (the website's configured language, use this one), `detected_language` (language detector, wrong for whole websites) |
 | `ingredients.pkl` | Recipe → ingredient mapping |
 | `ingredient_info.pkl` | Diet, food group, allergens per ingredient |
 | `ingredient_embeddings.pkl` | Embedding per ingredient (columns `name`, `embedding`), made by `preprocessing/embedding.ipynb` with a local EmbeddingGemma model |
 | `recipes.db` | Raw scraped SQLite database (only with `--all`) |
+| `final.db` | SQLite database behind the current files (only with `--all`) |
 | `usda/` | External: USDA FoodData Central, SR Legacy (April 2018, CSV zip; US government data, public domain), downloaded from fdc.nal.usda.gov and checked by SHA-256; protein, fat and energy per 100 g for the meat replacements. Read from the zip, not extracted |
 | `recipe1msubs/` | External: Recipe1MSubs ingredient substitution pairs from user comments (Fatemi et al. 2023, CC BY-NC 4.0), downloaded from Meta's server and checked by SHA-256; ground truth for the meat replacements |
 

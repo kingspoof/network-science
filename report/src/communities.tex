@@ -1,0 +1,46 @@
+% Owner: Roger. Status: prose draft (2026-12-23), drafted with Claude.
+% Numbers from the notebooks run on the NEW recipes.pkl (final.db); "old:" gives the value on the old data where it differs. See REPRODUCE.md.
+\subsection{Regional communities}
+\label{sec:communities}
+
+The communities of the backbone follow regional cuisines more than food groups or diets.
+Of the seven communities with at least 10 ingredients, five belong to a region and two are used almost everywhere. % src: communities section 8 (consensus: 22 communities, 7 of size >= 10)
+
+The two shared communities are the largest (Figure~\ref{fig:communities_map}).
+The savoury Western community (1,992 ingredients) holds salt, garlic, onion and olive oil, and the sweet community (1,810) holds sugar, egg, butter and flour. % src: communities section 8 (describe)
+Their use varies little between regions, from about half to 1.5 times the expected level, and is lowest in East, Southeast and South Asia. % src: communities section 8, report figure cell (0.64--1.25 savoury, 0.50--1.45 sweet)
+The regional communities are far more concentrated.
+Recipes from South Asia use the community of cumin, coriander and turmeric 7.0 times as often as expected, those from Southeast Asia use the community of ginger, shallot and coconut milk 4.0 times, and those from East Asia use the community of soy sauce, scallion and sesame oil 3.2 times. % src: communities, report figure cell (6.99, 4.04, 3.19)
+A fourth community, with avocado, jalape\~no and tortilla, belongs to the Americas (3.8 times in Latin America, 2.5 times in North America). % src: communities, report figure cell (3.78, 2.53)
+The fifth, with palm oil, crayfish and scotch bonnet, is West African and has only 42 ingredients. % src: communities section 8; use 19.9 in Sub-Saharan Africa
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/communities_map.pdf}
+  \caption{Use of the seven largest consensus communities by region (number of ingredients in brackets): share of a region's ingredient uses that fall in the community, relative to the share expected if all regions used it equally. Every country has the colour of its region; grey: no data or too few recipes. From \texttt{communities.ipynb}, Section~8.}
+  \label{fig:communities_map}
+\end{figure}
+
+The comparison with known groups gives the same order.
+The NMI of the consensus partition is 0.37 with the region of origin, 0.15 with food group and 0.09 with diet, against at most 0.01 for shuffled labels. % src: communities section 8 (0.373 / 0.153 / 0.092; chance 0.005 / 0.009 / 0.004). old: 0.36 (0.359)
+Louvain, Leiden and label propagation all rank the three groups in this order. % src: communities section 5 (Louvain 0.367/0.153/0.091, Leiden 0.360/0.154/0.090, label propagation 0.232/0.158/0.091)
+The region of origin has an advantage, because we derive it from the same recipes that build the network, whereas food group and diet are separate labels.
+An NMI of 0.37 is also far from a perfect match, and the two shared communities are one reason: they bring together ingredients of many origins.
+
+The communities are not an artefact of the degrees or of one algorithm.
+Modularity is 0.52, against 0.14 in networks rewired with the same degrees. % src: communities sections 7 and 8 (0.523 vs 0.139 +- 0.001, 10 networks)
+Louvain and Leiden reach nearly the same modularity in all 50 runs and find similar partitions, with a mean NMI between runs of 0.81 and 0.89. % src: communities section 4 (Q 0.520 +- 0.003, 0.523 +- 0.001)
+Label propagation is unstable: its runs agree at only 0.56, and some put nearly all ingredients into one community. % src: communities section 4 (mean 0.559, min 0.082)
+Edge betweenness (Girvan--Newman) on the full backbone also finds seven large communities, but leaves about half of the ingredients alone, because it cuts off weakly connected ingredients first. % src: communities section 6 (Q = 0.421, 3,259 single ingredients of 6,516)
+The partition also survives changes to the backbone.
+Between 7,690 and 220,474 links, depending on the significance level, the backbone keeps five to eight large communities, and their NMI with the region of origin stays between 0.35 and 0.39. % src: communities section 7 (0.352--0.387). old: 0.33--0.37
+
+Some ingredients sit between communities.
+For 79\% of the ingredients the membership is firm, meaning that on average at least 90\% of their consensus community stays with them across the Louvain runs. % src: communities section 8 (membership score >= 0.9)
+Among the 300 most used ingredients, the least firm include white vinegar, ketchup, garlic, shrimp, carrot, cumin and ginger, which several cuisines share. % src: communities section 8 (scores 0.45--0.68)
+
+Two of the regional communities are tentative.
+Removing any one of the 13 largest or most concentrated websites leaves the partition as a whole nearly unchanged (NMI 0.84--0.88, against 0.87 with nothing removed). % src: communities section 9
+The West African community, however, disappears without either of two websites. % src: communities section 9 (best match 0.04 without afrifoodnetwork.com, 0.06 without cookpad.com, 0.97 with nothing removed)
+The American one is weak from the start: Leiden recovers it only partly even with all recipes (overlap 0.26, against at least 0.86 for the other six). % src: communities section 9 (nothing removed: 0.255; others 0.857--0.981)
+The two shared communities and those of East and South Asia do not depend on any single website, while the Southeast Asian one weakens without its largest source but remains. % src: communities section 9 (Southeast Asia without cookpad.com 0.70 vs 0.88)

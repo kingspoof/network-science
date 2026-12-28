@@ -12,11 +12,11 @@ We average 3 seeds for the global measures and use 1 seed for the attack curves,
 
 \paragraph{Shuffled recipes.}
 Shuffled recipes keep every recipe's size and every ingredient's number of recipes but assign ingredients to recipes at random (5 seeds). % src: library.shuffled_cooccurrences; backbone_checks section 1
-Shuffled recipes yield far fewer significant pairs than real ones, about 715 per shuffle against 84,102, and 11--13 with the recipe-length correction (2 shuffles). % src: backbone_checks section 2 (715 = mean of 5 shuffles; corrected 13 and 11)
+They yield far fewer significant pairs than real ones, about 715 per shuffle against 84,102, and 11--13 with the recipe-length correction (2 shuffles). % src: backbone_checks section 2 (715 = mean of 5 shuffles; corrected 13 and 11)
 From each set of shuffled recipes we therefore take the pairs with the smallest p-values, as many as the real side has. % src: library/cooccurrence.py (top_links)
 Among rare ingredients a few chance meetings already give a small p-value, so both sides keep only the pairs with an expected count of at least 1. % src: backbone_checks section 1 (markdown before the fair comparison: the unrestricted shuffled backbone spans all 8,612 ingredients)
 This restricted backbone keeps 62,083 of the 84,102 significant pairs and 4,431 ingredients, or 58,240 pairs and 4,372 ingredients with the recipe-length correction. % src: backbone_checks sections 1 and 2
-Each network is compared with its own configuration model.
+We compare each network with its own configuration model.
 
 \paragraph{Group removals.}
-Removing a group of ingredients, such as an allergen or all animal products, is compared with removing as many random ingredients from the same degree decile (9 distinct bins, 20 draws). % src: breakdown section 3 (pd.qcut with duplicates dropped; bins printed there)
+We compare removing a group of ingredients, such as an allergen or all animal products, with removing as many random ingredients from the same degree decile (9 distinct bins, 20 draws). % src: breakdown section 3 (pd.qcut with duplicates dropped; bins printed there)

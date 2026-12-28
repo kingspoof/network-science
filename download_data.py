@@ -2,7 +2,7 @@
 
 Usage (from the repo root):
     python download_data.py          # preprocessed files (~455 MB)
-    python download_data.py --all    # also the raw recipes.db (~9.6 GB)
+    python download_data.py --all    # also the databases recipes.db (raw, ~9.6 GB) and final.db (~3.4 GB)
     python download_data.py --force  # re-download everything
 
 External data (small, always downloaded, checked against fixed SHA-256 sums):
@@ -29,7 +29,7 @@ BUCKET = "thasprinkly/recipies"
 API_URL = f"https://huggingface.co/api/buckets/{BUCKET}/tree"
 FILE_URL = f"https://huggingface.co/buckets/{BUCKET}/resolve/{{path}}"
 
-RAW_FILES = {"recipes.db"}  # large raw data, only downloaded with --all
+RAW_FILES = {"recipes.db", "final.db"}  # large databases, only downloaded with --all
 
 # external files: local path -> (url, sha256)
 GISMO_URL = "https://dl.fbaipublicfiles.com/gismo/{}"
@@ -97,7 +97,7 @@ def download_external(path, url, checksum, force):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--all", action="store_true", help="also download the raw recipes.db (~9.6 GB)")
+    parser.add_argument("--all", action="store_true", help="also download recipes.db (~9.6 GB) and final.db (~3.4 GB)")
     parser.add_argument("--force", action="store_true", help="re-download even if up to date")
     args = parser.parse_args()
 
