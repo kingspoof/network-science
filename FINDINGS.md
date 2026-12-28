@@ -748,6 +748,13 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
   Still open: who checks `label_sample.csv` by hand, and Lucien states the LLM labelling in `dataset.tex` and
   `declarationofai.tex`.
+  *Update (Lucien, 2026-12-28): hand check done* (`analysis/results/label_check_human.xlsx`, `dataset_stats.ipynb` §4):
+  the 200 sampled ingredients have 0 wrong diet, food-group or allergen labels (95% upper bound 1.8% each; food groups are
+  broad on purpose, a mixed product goes by its main ingredient). Of the 26 ingredients flagged by the consistency checks,
+  14 have a wrong allergen label (dark chocolate with milk; five celery products without celery), 11 a wrong diet
+  (ponzu, caesar dressing and kimchi should be pescatarian; egg noodles, tarhonya, ranch seasoning, ... vegetarian) and
+  frog is debatable; 18,694 mentions (0.21%), not corrected. The 9 targeted-search errors are confirmed. Claude's earlier
+  `label_check_claude.csv` was never committed and is lost. `dataset.tex` states the LLM labelling and the hand check.
 - **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** *Update (Jonas, 2026-12-16): the error rate goes in the data section and comes from a hand check of the random samples (`results/label_sample.csv`); who checks is open (not Jonas). The 9 errors of the targeted search are not stated, and the targeted search goes in the code cleanup.* Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
   labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
   (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,

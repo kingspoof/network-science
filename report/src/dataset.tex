@@ -1,6 +1,6 @@
 \section{Dataset and its origin}
 \label{sec:dataset}
-% Owner: Lucien. Status: bullet draft, reworked 2026-12-28 (merged, cut to what later sections need). About 600 words in prose.
+% Owner: Lucien. Status: bullet draft, updated 2026-12-28 with the hand label check. About 600 words in prose (Lucien writes the prose by hand).
 % Data: final.db (2026-12-20). "stats §n" = analysis/dataset_stats.ipynb, section n. One bullet = one or two sentences.
 % Moved out (2026-12-28): the region of origin of an ingredient is defined by Roger in 3.4 (lift >= 1.5, >= 20 recipes),
 % not by the dominant origin of community_creation.ipynb, so the "origin" subsections are dropped here; the reference
@@ -36,17 +36,29 @@
   % src: conversion.ipynb; stats §3
 - a recipe has a median of 9 ingredients (IQR 7--12); popularity is very skewed: the median ingredient is in 53 recipes, salt in 489,502, and the most frequent 1\% of ingredients make up 60\% of all mentions
   % src: stats §3 (max 69 ingredients)
-- countries are uneven: Japan alone has 15\% of the recipes and the median country 3,770; 69 countries have at least 500 recipes and 51 at least 2,000, the sizes later sections require; 32 countries rest on a single website, whose effect is about a third of the country effect
-  % src: stats §3; thresholds methods_communities (Roger); website bias: FINDINGS.md
+- countries are uneven: Japan alone has 15\% of the recipes and the median country 3,770; 69 countries have at least 500 recipes and 51 at least 2,000, the sizes later sections require
+  % src: stats §3; thresholds methods_communities (Roger)
+- removing the Japanese recipes leaves the global results of Section~\ref{sec:structure} unchanged
+  % src: backbone_checks section 4 (Jonas): clustering 0.53, assortativity -0.22, breakdown 0.15 without Japan; FINDINGS open questions (team decided 2026-12-16 to name the Japan share here)
+- 32 countries rest on a single website; a website adds its own style, but the country effect on which ingredients are used is about three times as large
+  % src: stats §3; FINDINGS "Website bias" (signature profiles of 87 websites: 0.87 within a website, 0.70 same country, 0.21 different countries)
 - we did not remove duplicates: 2.0\% of recipes with at least 8 ingredients repeat the ingredient set of an earlier one, mostly reposts on the same site
   % src: FINDINGS.md
 
 \subsection{Labels: diet, food group, allergens}
 - the third Gemini step (9 November 2026) labels every standard name with one of 5 diets, one of 17 food groups and any of the 14 allergens the EU requires to be declared \citep{Using_A_Different_2026_europa}, judged on the usual store-bought version; diet is ``unknown'' only where usual versions differ (stock, bouillon, mixes), for 116 of 8,612 ingredients; 2 labels were set by hand
   % src: classify.py PROMPT, SCHEMA; stats §2, §4
+- each ingredient has one main food group and the groups are broad on purpose, so a mixed product goes by its main ingredient (idli batter, mostly rice, is a grain)
+  % src: classify.py PROMPT ("g: the main group"); stats §4 (note on idli batter)
 - a recipe gets the most permissive diet of its ingredients (one egg makes it vegetarian, one shrimp pescatarian); a recipe with an ingredient of unknown diet is left out of the vegan, vegetarian and pescatarian sets unless it already contains meat, so no vegetarian recipe may hide chicken stock
   % src: library/diet.py (recipe_diets). NOTE: a rule on the ingredient labels, not a Gemini call
-- in a random sample of 200 ingredients with at least 30 recipes (99.4\% of all mentions), no diet or food-group label was wrong (95\% upper bound 1.8\%) and one allergen label was (2.8\%); this check was done by Claude, not by us
-  % src: stats §4; results/label_check_claude.csv; 3 debatable cases. Human check (Jonas, label_sample.csv, column correct) still open: replace "by Claude" once done
-- consistency checks over all ingredients flag 26 with contradicting labels, mostly allergens missing in East Asian condiments that contain fish, such as ponzu\footnote{Ponzu is a citrus sauce; the traditional recipe steeps bonito (dried tuna) flakes in it.}, and the celery allergen missing for celeriac and celery leaf
-  % src: stats §4 (18,749 mentions; dark chocolate alone 14,958, vegan with a milk allergen)
+- checked by hand: a random sample of 200 ingredients with at least 30 recipes (5,922 ingredients, 99.4\% of all mentions) has no wrong diet, food-group or allergen label (95\% upper bound 1.8\% each)
+  % src: stats §4 (100 uniform, 100 weighted by recipes; results/label_check_human.xlsx, checked by Lucien 2026-12-28; Clopper-Pearson)
+- a sample this size misses rare errors: consistency checks over all ingredients flag 26 with contradicting labels; by hand, 14 have a wrong allergen label and 11 a wrong diet, frog is undecided (meat or seafood)
+  % src: stats §4 (sheet "Flagged (26)")
+- wrong allergens: most common dark chocolate (14,958 recipes) with a milk allergen it usually lacks; five celery products (celery leaf, celeriac, ...) without the celery allergen
+  % src: stats §4 (also: salted eggs, takoyaki and tare sauce with fish; tempura flour with egg; turnip cake with crustacean)
+- wrong diets: products labelled vegan or vegetarian that contain fish, egg or milk, e.g.\ ponzu\footnote{Ponzu is a citrus sauce; the traditional recipe steeps bonito (dried tuna) flakes in it.}, kimchi, egg noodles, ranch seasoning
+  % src: stats §4 (ponzu, caesar dressing, radish kimchi, pickled chinese cabbage -> pescatarian; tarhonya, wonton noodle, yi mein, tennis biscuit, mucilon, ranch seasoning, butterscotch schnapps -> vegetarian)
+- we left these labels unchanged; together they occur in 0.21\% of the ingredient mentions
+  % src: stats §4 (25 ingredients, 18,694 mentions). The 9 wrong diets of the targeted search (labels.ipynb) are not stated: team decision 2026-12-16 (FINDINGS)
