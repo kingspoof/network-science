@@ -33,7 +33,7 @@ notebook cell named.
 | Claim | Notebook, section |
 |---|---|
 | Louvain, Leiden and label propagation (50 seeds each); consensus partition of the Louvain runs | [`communities.ipynb`](analysis/communities.ipynb) §4 and §8 |
-| Region of origin (1.5 times, 20 recipes); NMI and its value for shuffled labels | [`communities.ipynb`](analysis/communities.ipynb) §5 |
+| Region of origin (1.5 times, 20 recipes; 5,163 ingredients); NMI and its value for shuffled labels | [`communities.ipynb`](analysis/communities.ipynb) §5 |
 | Signature profile over 1,173 ingredients; minimums of 500 and 2,000 recipes | [`signatures.ipynb`](analysis/signatures.ipynb), Two results to agree on, §1 and §4 |
 | Cuisine similarity (500 recipes, 10 samples) and clustering | [`signatures.ipynb`](analysis/signatures.ipynb) §7 |
 | Expected count within countries; control with random groups (3 seeds) | [`links_fusion.ipynb`](analysis/links_fusion.ipynb) Part 1, §2 |
@@ -52,7 +52,7 @@ notebook cell named.
 
 ## 4.3 Regional communities
 
-Numbers of 4.3 and 4.4 come from the new `recipes.pkl` (from `final.db`); the comments in the `.tex` files give the old value where it differs.
+Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the comments in the `.tex` files give the old value where it differs.
 
 | Claim | Notebook, section |
 |---|---|
@@ -88,7 +88,6 @@ Numbers of 4.3 and 4.4 come from the new `recipes.pkl` (from `final.db`); the co
 
 | Claim | Notebook, section |
 |---|---|
-| NMI with diet 0.09 vs origin region 0.37 (consensus partition; chance 0.004 / 0.005) | [`communities.ipynb`](analysis/communities.ipynb) §8; origin regions §5 |
 | **Table 2**: diet backbones (100,000 recipes, 3 seeds) and a same-size sample of all recipes: clustering, assortativity, average distance, breakdown, each with its configuration model | [`diets.ipynb`](analysis/diets.ipynb) §1 (structure table); typed into [`report/src/diets.tex`](report/src/diets.tex) by hand |
 | Dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2 |
 | Ingredients nearly absent from the omnivore backbone, degree 30–48 in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |
