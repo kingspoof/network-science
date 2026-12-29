@@ -7,23 +7,52 @@
 \label{sec:methods_node}
 
 \paragraph{Centralities.}
-- on the backbone we compute five centralities of every ingredient: degree, betweenness, eigenvector, closeness and PageRank \citep{brin1998anatomy} (damping 0.85)
+We computed five centrality measures on the backbone of the graph. These are degree, betweenness, eigenvector, closeness centrality as well as PageRank \citep{brin1998anatomy} (damping 0.85). We then compute two scores for each of the ten pairs of centralities:
+\begin{itemize}
+  \item the Spearman rank correlation over all ingredients
+  \item how many ingredients the two top-20 lists share
+\end{itemize}
+these values are then averaged over all 10 pairs, giving us a single number per network. We then compare the backbone, the restricted backbone as well as the backbone of shuffled recipes (Section~\ref{sec:methods_nulls}) each against its own configuration model.
+%to the configuration model (3 seeds), the backbone, the restricted backbone as well as the random graph generated from shuffling ingredients within recipes.
+%- on the backbone we compute five centralities of every ingredient: degree, betweenness, eigenvector, closeness and PageRank \citep{brin1998anatomy} (damping 0.85)
   % src: hubs §1 (python-igraph, unweighted; betweenness exact; closeness normalised, in the largest component)
-- two measures agree by their Spearman correlation over all ingredients and by the number of ingredients their top 20 share, averaged over the 10 pairs; we compare this with each network's configuration model (3 seeds), for the backbone, the restricted backbone and shuffled recipes
+%- two measures agree by their Spearman correlation over all ingredients and by the number of ingredients their top 20 share, averaged over the 10 pairs; we compare this with each network's configuration model (3 seeds), for the backbone, the restricted backbone and shuffled recipes
   % src: hubs §3 (agreement), §4 (own configuration model; backbone also 5 seeds, std 0.001)
 
 \paragraph{Substitution scores.}
-- we compare each pair's shared recipes with the mean of 10 shuffled-recipe datasets and use positive pointwise mutual information \citep[PPMI;][]{church1990word}, $\max(0, \log(\text{observed}/\text{expected}))$, set to 0 below 5 shared recipes
+The substitution score is defined as how good an ingredient is at substituting for another. We use positive pointwise mutual information \citep[PPMI;][]{church1990word}, which is the log of the count of the shared recipes divided by the count one would expect from chance (using 10 randomised models where the ingredients have been randomly shuffled). The minimum value for PPMI is 0, and pairs with fewer than 5 shared recipes are set to 0.
+Each ingredient then becomes a vector of PPMI values.
+For an ingredient substituting for another we use 3 scores:
+\begin{itemize}
+  \item \emph{role}, the cosine similarity of the two PPMI vectors
+  \item \emph{name}, the cosine similarity of their name embeddings from EmbeddingGemma \citep{vera2025embeddinggemma}
+  \item \emph{fit}, the mean PPMI with the rest of the recipe
+\end{itemize}
+In order to find a replacement for an ingredient, we only look at those ingredients that occur in at least 50 recipes and do not occur in the one we wish to substitute into. We then add the ranks of role and name of each candidate. The fit is then added with a weight of 0.1 or used to reorder the top 50.
+When completing a recipe we add a \emph{tempered} score which is, averaged over the remaining ingredients, the percentage of their recipes that contain the candidate, divided by the number of recipes of the candidate$^{0.4}$.
+%- we compare each pair's shared recipes with the mean of 10 shuffled-recipe datasets and use positive pointwise mutual information \citep[PPMI;][]{church1990word}, given 
   % src: substitution, cells "N_SHUFFLES = 10" and "positive PMI" (expected at least 1/10)
-- for a candidate replacing an ingredient we use three scores: \emph{role}, the cosine similarity of the two PPMI vectors (similar partners); \emph{name}, the cosine similarity of their name embeddings from EmbeddingGemma \citep{vera2025embeddinggemma}, each name embedded alone; and \emph{fit}, the mean PPMI with the rest of the recipe
+%- for a candidate replacing an ingredient we use three scores: \emph{role}, the cosine similarity of the two PPMI vectors (similar partners); \emph{name}, the cosine similarity of their name embeddings from EmbeddingGemma \citep{vera2025embeddinggemma}, each name embedded alone; and \emph{fit}, the mean PPMI with the rest of the recipe
   % src: preprocessing/embedding.ipynb (embeddinggemma-300m-qat GGUF via LM Studio, prefix "task: sentence similarity | query: ", 768 dim, L2-normalised; computed once 2026-12-16, the cited paper describes the model family)
-- candidates are ingredients in at least 50 recipes not already in the recipe; role and name are combined by adding their ranks, and fit enters with a weight (0.1, chosen on validation data) or reorders the 50 best
+%- candidates are ingredients in at least 50 recipes not already in the recipe; role and name are combined by adding their ranks, and fit enters with a weight (0.1) or reorders the 50 best
   % src: substitution_report.md (Method); substitution, cell "def evaluate" (weights 0.1, 0.25, 0.5, 1 by MRR)
-- to complete a recipe we add a \emph{tempered} score, the mean share of each remaining ingredient's recipes that contain the candidate, divided by the candidate's number of recipes to the power 0.4
+%- to complete a recipe we add a \emph{tempered} score, the mean share of each remaining ingredient's recipes that contain the candidate, divided by the candidate's number of recipes to the power 0.4
   % src: substitution, cell "two more methods" (alpha by hit@10 on validation; random walk with restart, beta 0.1, alpha 0.5, reported only in 4.7)
 
 \paragraph{Evaluation.}
-- substitutes: Recipe1MSubs \citep{fatemi2023substitute}, substitutions users named in recipe comments, matched to our names by exact name or plural (7,761 validation and 7,671 test examples); completing a recipe: one ingredient removed from each of 2,000 validation and 2,000 test recipes with at least 5 ingredients, taken out of the counts first
-  % src: substitution, Benchmark (cell "prepare"; of 10,729 / 10,747); Predicting a removed ingredient (N_TEST = 2000, seed 42; shuffle expectation only rescaled)
-- we rank all candidates and report hit@$k$ (the true ingredient among the first $k$) and mean reciprocal rank on the test data, with popularity as the baseline and 95\% intervals from 2,000 bootstrap resamples of recipes
+The evaluation is done using two different tasks:
+For the first, we use recipes with known substitutions. This data comes from Recipe1MSubs \citep{fatemi2023substitute}, which presents recipes with user-named substitutions. This gives us a list of direct substitutions between known ingredients. After matching the ingredients to our data, 7,671 test examples of substitutions remained. Here we compare at which position in the proposed substitutions the real substitution appears.
+The second task is the task of completing a recipe.
+For this we took 2,000 recipes with at least 5 ingredients and removed one ingredient from each. The rest of the recipe is then used to predict which ingredient was removed. These test recipes are taken out of the counts before the scores are computed, to not leak this information into the scores. Next to the question on how well the graph can be used for substitutions, it also gives us a hint on how well it can be used to find ingredients completing or complementing an already given list of ingredients. 
+For both tasks, the settings (the weight 0.1 and the exponent 0.4) are chosen on separate validation data and all results come from the test data.
+Each discussed method ranks all candidates and we read off the position of the true answer.
+\begin{itemize}
+  \item hit@$k$ is the share of examples where the true ingredient is among the first $k$
+  \item Mean reciprocal rank (MRR) is the average of 1/rank
+  \item The popularity baseline ranks candidates by how many recipes they appear in, as any proposed method needs to beat the simple act of predicting the most popular ingredient
+  \item The 95\% intervals come from 2,000 bootstrap resamples of recipes
+\end{itemize}
+%- substitutes: Recipe1MSubs \citep{fatemi2023substitute}, substitutions users named in recipe comments, matched to our names by exact name or plural (7,671 test examples); completing a recipe: one ingredient removed from each of 2,000 test recipes with at least 5 ingredients, taken out of the counts first; settings are chosen on separate validation data, all results are on the test data
+  % src: substitution, Benchmark (cell "prepare"; test 7,671 of 10,747, validation 7,761 of 10,729, the benchmark's own split); Predicting a removed ingredient (N_TEST = 2000 each for validation and test, seed 42; shuffle expectation only rescaled)
+%- we rank all candidates and report hit@$k$ (the true ingredient among the first $k$) and mean reciprocal rank, with popularity as the baseline and 95\% intervals from 2,000 bootstrap resamples of recipes
   % src: substitution, cell "test_ranks" (resampling by recipe, a recipe can have several examples)

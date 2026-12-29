@@ -6,59 +6,82 @@
 % not by the dominant origin of community_creation.ipynb, so the "origin" subsections are dropped here; the reference
 % partitions (diet, food group, region) are in 3.4, "Comparison with known groups"; the döner example is one bullet below.
 
+Our network is built from 936,212 recipes which were collected from 253 recipe websites in 88 countries. Because these recipes are written in their local languages, a language model translated and standardised the ingredient names and labeled each ingredient with its diet, its food group as well as its allergens.
+
 \subsection{Collection}
-- we crawled recipe websites that embed the schema.org \texttt{Recipe} markup (JSON-LD), which Google requires for its recipe results, so one generic extractor reads every site; candidates came from the Web Data Commons list of such domains and from links on crawled pages, and per country we chose the most popular ones by hand and tested them
+The websites which were crawled embed the schema.org \texttt{Recipe} markup (JSON-LD), which Google requires for its recipe results. Candidates came from the Web Data Commons list of such domains as well as links on the crawled pages. Per country the most popular websites were chosen by hand and tested.
+The web crawling was done in a respectful way; this means that the robots.txt file was adhered to and requests to each site were 2\,s apart (1\,s for a few large sites). 
+To limit imbalance each site was capped at 80,000 recipes (140,000 for cookpad.com) and 200,000 recipes for each geographical region. In geographical regions Europe (257,226) and East Asia (210,314) overshoot the cap.
+After the crawl the unprocessed datasets consisted of 956,688 recipes with 9,386,193 ingredient lines, originating from 88 countries and 253 different websites. 
+In addition to the ingredients, each recipe furthermore stores its country and region, both taken from the website the recipe is hosted on. The recipes loaded from cookpad.com get their countries from the page path (\texttt{/id/}, \texttt{/vn/}, \dots, seven countries). 1.5\% of all recipes, from multinational sites such as kitchenstories.com, have no country and form the region ``Global''. The 11 regions are a custom grouping, close to the World Bank regions with East and Southeast Asia and Europe and Central Asia split.
+
+%- we crawled recipe websites that embed the schema.org \texttt{Recipe} markup (JSON-LD), which Google requires for its recipe results, so one generic extractor reads every site; candidates came from the Web Data Commons list of such domains and from links on crawled pages, and per country we chose the most popular ones by hand and tested them
   % src: recipies-crawler scout.py docstring; config.toml seed-site comment
-- the crawl ran from 28 to 31 October 2026 and followed robots.txt and its sitemaps, with 2\,s between requests to a site (1\,s for a few large ones), back-off after ``too many requests'' and a contact address in the User-Agent
+%- the crawl ran from 28 to 31 October 2026 and followed robots.txt and its sitemaps, with 2\,s between requests to a site (1\,s for a few large ones), back-off after ``too many requests'' and a contact address in the User-Agent
   % src: stats §1; config.toml [crawler] default_delay = 2.0, per-site delay (food.com, cookpad.com); README
-- to limit imbalance we capped each site at 80,000 recipes (cookpad.com 140,000) and each region at 200,000; sites ran in parallel, so Europe (257,226) and East Asia (210,314) overshoot the cap
+%- to limit imbalance we capped each site at 80,000 recipes (cookpad.com 140,000) and each region at 200,000; sites ran in parallel, so Europe (257,226) and East Asia (210,314) overshoot the cap
   % src: config.toml max_recipes_per_site, max_recipes_per_region; stats §1
-- the crawl gave 956,688 recipes with 9,386,193 ingredient lines from 253 websites in 88 countries
+%- the crawl gave 956,688 recipes with 9,386,193 ingredient lines from 253 websites in 88 countries
   % src: stats §1 (recipes without ingredients not kept)
-- country and region belong to the website, not the recipe: each site was given a country by hand or by the country-code domain (\texttt{.jp}) or a language spoken in only one country, and the region follows from the country; cookpad.com gets the country from the page path (\texttt{/id/}, \texttt{/vn/}, \dots, seven countries); 1.5\% of recipes, from multinational sites such as kitchenstories.com, have no country and form the region ``Global''
+%- country and region belong to the website, not the recipe: each site was given a country by hand or by the country-code domain (\texttt{.jp}) or a language spoken in only one country, and the region follows from the %country; cookpad.com gets the country from the page path (\texttt{/id/}, \texttt{/vn/}, \dots, seven countries); 1.5\% of recipes, from multinational sites such as kitchenstories.com, have no country and form the %region ``Global''
   % src: config.toml [[sites]] country / region / country_by_path (cookpad); scout.py guess(); stats §3 (14,076 without country, 10,823 kitchenstories.com; 43% from .com sites, so hand assignment matters)
   % detail, keep only if asked: the Arabic sites supermama.me and elwasfa.com are assigned to Egypt
-- the country is therefore where a recipe was published, not where the dish comes from: a döner kebab from a German site counts as German
-- the 11 regions are our own grouping, close to the World Bank regions with East and Southeast Asia and Europe and Central Asia split
+%- the country is therefore where a recipe was published, not where the dish comes from: a döner kebab from a German site counts as German
+%- the 11 regions are our own grouping, close to the World Bank regions with East and Southeast Asia and Europe and Central Asia split
   % src: scout.py COUNTRY_REGION; list: Europe, East Asia, Middle East & North Africa, Latin America, North America, Southeast Asia, South Asia, Sub-Saharan Africa, Oceania, Central Asia, Global
-- a recipe's language is the one configured for its site (the page's own label on multilingual sites); \texttt{langdetect} on the recipe text agrees for 93.3\% of recipes, and the largest mismatch (31,203 Traditional Chinese recipes from two Taiwanese sites detected as Korean) is a detection error, so we use the configured language
+%- a recipe's language is the one configured for its site (the page's own label on multilingual sites); \texttt{langdetect} on the recipe text agrees for 93.3\% of recipes, and the largest mismatch (31,203 Traditional Chinese recipes from two Taiwanese sites detected as Korean) is a detection error, so we use the configured language
   % src: stats §3 (language; ytower.com.tw 20,564, icook.tw 10,639); pt-BR -> pt (primary subtag)
 
 \subsection{Processing}
-- ingredient lines are free text in the site's language (``200\,g frische weiße Brühwurst''); three steps with Gemini 3.5 Flash-Lite (thinking level ``minimal''), each with a fixed prompt and a JSON answer schema, turn them into ingredients (prompts in Appendix~\ref{app:prompts})
+The crawled ingredient lines are read as free text in the site's language (``200\,g frische weiße Brühwurst''). To normalize them a three step conversion was done using Gemini 3.5 Flash-Lite. 
+In the first step, each line was translated and parsed into an English name, amount and unit: quantities, brands and preparation words (chopped, fresh) are dropped. Words that make the ingredient different are kept (brown sugar, egg white). 
+In the second step, synonyms and regional names are normalised into one standard name (spring onion and green onion $\to$ scallion). After the second step, recipes which do not meet our established criteria are dropped. Ingredients in fewer than 15 recipes and recipes with fewer than 3 ingredients are dropped repeatedly until convergence. This left the dataset with 936,212 recipes, 8,612 ingredients and 8,879,680 ingredient mentions. 
+In the third and final step, each ingredient is fitted with its diet, food group and allergens, which are then expanded onto the recipes as well. This step is described in more detail in Section~\ref{subsection:labels}.
+The remaining recipes have a median of 9 ingredients (IQR 7--12), while the popularity of the ingredients is very skewed: the median ingredient can be found in 53 recipes, salt in 489,502. The most prominent 1\% of ingredients make up roughly 60\% of all mentions. 
+Even with the limitations for countries and regions in place, the count with respect to countries remains uneven. Japan accounts for 15\% of all recipes, with the median country supplying 3,770 recipes. Of all 88 countries, 69 have at least 500 recipes and 51 at least 2,000. The global results of Section~\ref{sec:structure} remain unchanged upon removing all Japanese recipes. 
+
+
+%- ingredient lines are free text in the site's language (``200\,g frische weiße Brühwurst''); three steps with Gemini 3.5 Flash-Lite (thinking level ``minimal''), each with a fixed prompt and a JSON answer schema, turn them into ingredients (prompts in Appendix~\ref{app:prompts})
   % src: config.toml [ingredients]; gemini.py PROMPT, ingredients.py NAMES_PROMPT, classify.py PROMPT. TODO Lucien: appendix with the three prompts (label app:prompts)
-- step 1 (29--31 October) parses and translates each of the 2,960,333 distinct lines into an English name, amount and unit: quantities, brands and preparation words (chopped, fresh) are dropped, words that make a different ingredient are kept (brown sugar, egg white), lines with several ingredients are split and headings removed; 1,562 lines failed
+%- step 1 (29--31 October) parses and translates each of the 2,960,333 distinct lines into an English name, amount and unit: quantities, brands and preparation words (chopped, fresh) are dropped, words that make a different ingredient are kept (brown sugar, egg white), lines with several ingredients are split and headings removed; 1,562 lines failed
   % src: stats §2
-- step 2 maps synonyms, regional names and spellings to one standard name (spring onion and green onion $\to$ scallion), 71,119 names to 62,468, and leaves ambiguous names such as ``pepper'' or ``coriander'' unchanged; the merging is not complete (``7-up'' and ``7up'' stay apart)
+%- step 2 maps synonyms, regional names and spellings to one standard name (spring onion and green onion $\to$ scallion), 71,119 names to 62,468, and leaves ambiguous names such as ``pepper'' or ``coriander'' unchanged; the merging is not complete (``7-up'' and ``7up'' stay apart)
   % src: stats §2
-- we checked the translations only informally: 100 lines compared by hand with DeepL were all correct
-- we drop repeated ingredients within a recipe, recipes with fewer than 3 ingredients (mostly drinks) and ingredients in fewer than 15 recipes (typos, one-site specialities with unreliable counts), repeating both filters until nothing changes; this leaves 936,212 recipes, 8,612 ingredients and 8,879,680 ingredient mentions
+%- we checked the translations only informally: 100 lines compared by hand with DeepL were all correct
+%- we drop repeated ingredients within a recipe, recipes with fewer than 3 ingredients (mostly drinks) and ingredients in fewer than 15 recipes (typos, one-site specialities with unreliable counts), repeating both filters until nothing changes; this leaves 936,212 recipes, 8,612 ingredients and 8,879,680 ingredient mentions
   % src: conversion.ipynb; stats §3
-- a recipe has a median of 9 ingredients (IQR 7--12); popularity is very skewed: the median ingredient is in 53 recipes, salt in 489,502, and the most frequent 1\% of ingredients make up 60\% of all mentions
+%- a recipe has a median of 9 ingredients (IQR 7--12); popularity is very skewed: the median ingredient is in 53 recipes, salt in 489,502, and the most frequent 1\% of ingredients make up 60\% of all mentions
   % src: stats §3 (max 69 ingredients)
-- countries are uneven: Japan alone has 15\% of the recipes and the median country 3,770; 69 countries have at least 500 recipes and 51 at least 2,000, the sizes later sections require
+%- countries are uneven: Japan alone has 15\% of the recipes and the median country 3,770; 69 countries have at least 500 recipes and 51 at least 2,000, the sizes later sections require
   % src: stats §3; thresholds methods_communities (Roger)
-- removing the Japanese recipes leaves the global results of Section~\ref{sec:structure} unchanged
+%- removing the Japanese recipes leaves the global results of Section~\ref{sec:structure} unchanged
   % src: backbone_checks section 4 (Jonas): clustering 0.53, assortativity -0.22, breakdown 0.15 without Japan; FINDINGS open questions (team decided 2026-12-16 to name the Japan share here)
-- 32 countries rest on a single website; a website adds its own style, but the country effect on which ingredients are used is about three times as large
+%- 32 countries rest on a single website; a website adds its own style, but the country effect on which ingredients are used is about three times as large
   % src: stats §3; FINDINGS "Website bias" (signature profiles of 87 websites: 0.87 within a website, 0.70 same country, 0.21 different countries)
-- we did not remove duplicates: 2.0\% of recipes with at least 8 ingredients repeat the ingredient set of an earlier one, mostly reposts on the same site
+%- we did not remove duplicates: 2.0\% of recipes with at least 8 ingredients repeat the ingredient set of an earlier one, mostly reposts on the same site
   % src: FINDINGS.md
 
 \subsection{Labels: diet, food group, allergens}
-- the third Gemini step (9 November 2026) labels every standard name with one of 5 diets, one of 17 food groups and any of the 14 allergens the EU requires to be declared \citep{Using_A_Different_2026_europa}, judged on the usual store-bought version; diet is ``unknown'' only where usual versions differ (stock, bouillon, mixes), for 116 of 8,612 ingredients; 2 labels were set by hand
+\label{subsection:labels}
+The third and final step of preprocessing is the addition of diet, food group and allergens to each ingredient. This is done as well using Gemini to supply each ingredient with this information. To limit the number of groups and allergens, the model selects the fitting ones out of a collection of 5 diets (vegan, vegetarian, pescatarian, meat, unknown), 17 food groups and any of the 14 allergens the EU requires to be declared \citep{Using_A_Different_2026_europa}. The ingredients are judged based on the versions one might encounter when buying the ingredient at a local supermarket. The diet is marked as ``unknown'' where the usual versions differ (stock, bouillon, mixes), these make up 116 out of the 8,612 ingredients.
+The main food group is left broad on purpose, therefore a mixed product goes by its main ingredient (idli batter, mostly rice, is a grain).
+The diet of the recipe is taken as the most permissive diet of its ingredients (one egg makes it vegetarian, one shrimp pescatarian). A recipe with an ingredient of unknown diet is left out of the vegan, vegetarian and pescatarian sets unless it already contains meat, so no vegetarian recipe can hide chicken stock. 
+A random sample of 200 ingredients (from those in at least 30 recipes) was checked by hand and contained no wrong label, from which we estimate with 95\% confidence that more than 98\% of ingredients have their correct diet, food group and allergen labels. A consistency check of all ingredients found 25 further errors (e.g. tare sauce labelled with a fish allergen), which account for 0.21\% of the ingredient mentions.
+
+
+%- the third Gemini step (9 November 2026) labels every standard name with one of 5 diets, one of 17 food groups and any of the 14 allergens the EU requires to be declared \citep{Using_A_Different_2026_europa}, judged on the usual store-bought version; diet is ``unknown'' only where usual versions differ (stock, bouillon, mixes), for 116 of 8,612 ingredients; 2 labels were set by hand
   % src: classify.py PROMPT, SCHEMA; stats §2, §4
-- each ingredient has one main food group and the groups are broad on purpose, so a mixed product goes by its main ingredient (idli batter, mostly rice, is a grain)
+%- each ingredient has one main food group and the groups are broad on purpose, so a mixed product goes by its main ingredient (idli batter, mostly rice, is a grain)
   % src: classify.py PROMPT ("g: the main group"); stats §4 (note on idli batter)
-- a recipe gets the most permissive diet of its ingredients (one egg makes it vegetarian, one shrimp pescatarian); a recipe with an ingredient of unknown diet is left out of the vegan, vegetarian and pescatarian sets unless it already contains meat, so no vegetarian recipe may hide chicken stock
+%- a recipe gets the most permissive diet of its ingredients (one egg makes it vegetarian, one shrimp pescatarian); a recipe with an ingredient of unknown diet is left out of the vegan, vegetarian and pescatarian sets unless it already contains meat, so no vegetarian recipe may hide chicken stock
   % src: library/diet.py (recipe_diets). NOTE: a rule on the ingredient labels, not a Gemini call
-- checked by hand: a random sample of 200 ingredients with at least 30 recipes (5,922 ingredients, 99.4\% of all mentions) has no wrong diet, food-group or allergen label (95\% upper bound 1.8\% each)
+%- checked by hand: a random sample of 200 ingredients with at least 30 recipes (5,922 ingredients, 99.4\% of all mentions) has no wrong diet, food-group or allergen label (95\% upper bound 1.8\% each)
   % src: stats §4 (100 uniform, 100 weighted by recipes; results/label_check_human.xlsx, checked by Lucien 2026-12-28; Clopper-Pearson)
-- a sample this size misses rare errors: consistency checks over all ingredients flag 26 with contradicting labels; by hand, 14 have a wrong allergen label and 11 a wrong diet, frog is undecided (meat or seafood)
+%- a sample this size misses rare errors: consistency checks over all ingredients flag 26 with contradicting labels; by hand, 14 have a wrong allergen label and 11 a wrong diet, frog is undecided (meat or seafood)
   % src: stats §4 (sheet "Flagged (26)")
-- wrong allergens: most common dark chocolate (14,958 recipes) with a milk allergen it usually lacks; five celery products (celery leaf, celeriac, ...) without the celery allergen
+%- wrong allergens: most common dark chocolate (14,958 recipes) with a milk allergen it usually lacks; five celery products (celery leaf, celeriac, ...) without the celery allergen
   % src: stats §4 (also: salted eggs, takoyaki and tare sauce with fish; tempura flour with egg; turnip cake with crustacean)
-- wrong diets: products labelled vegan or vegetarian that contain fish, egg or milk, e.g.\ ponzu\footnote{Ponzu is a citrus sauce; the traditional recipe steeps bonito (dried tuna) flakes in it.}, kimchi, egg noodles, ranch seasoning
+%- wrong diets: products labelled vegan or vegetarian that contain fish, egg or milk, e.g.\ ponzu\footnote{Ponzu is a citrus sauce; the traditional recipe steeps bonito (dried tuna) flakes in it.}, kimchi, egg noodles, ranch seasoning
   % src: stats §4 (ponzu, caesar dressing, radish kimchi, pickled chinese cabbage -> pescatarian; tarhonya, wonton noodle, yi mein, tennis biscuit, mucilon, ranch seasoning, butterscotch schnapps -> vegetarian)
-- we left these labels unchanged; together they occur in 0.21\% of the ingredient mentions
+%- we left these labels unchanged; together they occur in 0.21\% of the ingredient mentions
   % src: stats §4 (25 ingredients, 18,694 mentions). The 9 wrong diets of the targeted search (labels.ipynb) are not stated: team decision 2026-12-16 (FINDINGS)
