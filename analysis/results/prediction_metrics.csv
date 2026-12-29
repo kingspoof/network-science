@@ -1,0 +1,7 @@
+method,hit@1,hit@10,median rank,tests
+tempered,0.166,0.489,11.0,2000
+walk,0.165,0.484,11.0,2000
+conditional,0.14,0.441,16.0,2000
+popularity,0.074,0.328,36.0,2000
+PPMI,0.012,0.081,317.0,2000
+embedding,0.004,0.026,426.0,2000
