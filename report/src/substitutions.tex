@@ -1,0 +1,100 @@
+% Owner: Lucien (Jonas: own paragraph and file for meat, included below). Status: bullet draft, reworked 2026-12-28.
+% "checks §n" = analysis/substitution_checks.ipynb, section n; "substitution" = analysis/substitution.ipynb (section named),
+% results also in analysis/results/substitution_report.md; "anti" = analysis/anti_network.ipynb.
+% Scores and benchmark are defined once, in 3.3; the avoided-pairs test only here. OUTLINE allows 600 words; these
+% bullets give about 700 (with avoided pairs, a table and a figure): agree with Roger and Jonas, or cut the figure.
+\subsection{Substitutes}
+\label{sec:substitutes}
+
+%\paragraph{Neighbours are companions, not replacements.}
+The links in the network do not help with substitutions. In the full network, after removing an ingredient from a recipe, 98.5\% of all replacement candidates are linked to at least one of the remaining ingredients. This is reduced to 31\% in the backbone, although candidates as frequent as the true substitute are still connected at 61\% to the recipe and among the true substitutes, it is still 82\%. 
+Additionally, the known substitutes don't avoid each other. We would have expected that ingredients which can substitute each other don't appear in recipes together often (lemon or lime, never lemon and lime). Within the network, true substitutes are significant partners of the ingredient they replace in 30\% of cases, whereas comparison candidates as frequent as the true substitute are significant partners in only 16\% of cases. 
+% Verdict first: a network role describes the context an ingredient is cooked in, not what replaces it; two tests on two
+% sets of substitutions agree. The network is good at completing a recipe instead.
+%\paragraph{Neighbours are companions, not replacements.}
+%- the network cannot narrow the candidates down: after removing one ingredient from a recipe, 98.5\% of all candidates are still linked to a remaining ingredient in the full network, and in the backbone 31\%, including 61\% of the candidates as frequent as the true substitute and 82\% of the true substitutes
+  % src: checks §1 (2,000 random recipes, >= 5 ingredients, seed 42; median 100%) and §3 (5% of candidates closest in number of recipes); largest hub linked to 8,458 of 8,612 (node-level.ipynb)
+%- substitutes are not ingredients that avoid each other: a true substitute is a significant partner of the ingredient it replaces twice as often as an equally frequent candidate (30\% against 16\%)
+  % src: checks §2 and §3 (7,671 test examples; full network 90.5% vs 77.2% share a recipe)
+
+
+\paragraph{All substitutions.}
+On the 7,671 test substitutions of Recipe1MSubs (Section~\ref{sec:methods_node}), similar partners alone don't really beat popularity (hit@10 9.8\% against 9.1\%), name similarity reaches 13.5\% and both together 24.7\%. Therefore the two complement each other, this is visualised in Table~\ref{tab:substitutes} and Figure~\ref{fig:substitutes}.
+%- on the 7,671 test substitutions of Recipe1MSubs (Section~\ref{sec:methods_node}), similar partners alone barely beat popularity (hit@10 9.8\% against 9.1\%), name similarity reaches 13.5\% and both together 24.7\%, so the two complement each other (Table~\ref{tab:substitutes}, Figure~\ref{fig:substitutes})
+  % src: substitution, Benchmark (test; MRR 0.046 vs 0.028; role + name 0.107)
+Sorting the shortlist of the 50 best replacements by fit lowers the hit@10 by 3.8 points as the fit measurement rewards what goes with the recipe (e.g. for the replacement of fish sauce it ranks tom yum paste above shrimp paste).
+%- sorting the shortlist by fit lowers hit@10 by 3.8 points (95\% interval 2.7--4.8), because fit rewards what goes with the dish: for fish sauce it ranks tom yum paste above shrimp paste
+  % src: substitution, Benchmark (shortlist by fit minus role + name, -0.038 [-0.048, -0.027]); example: substitution_report.md, Limitations
+Adding the fit with a small weight (0.1) or sorting the shortlist by the tempered score helps (+2.2 and +3.0 points hit@10), which means the context can sharpen the list of possible substitutes, but it cannot produce a good one. 
+%- a small weight on fit or the tempered score helps (+2.2 and +3.0 points hit@10), so context sharpens a list of substitutes but cannot produce one
+  % src: substitution, Benchmark (role + name + 0.1 fit: [1.6, 2.8], best hit@1 6.9%; shortlist by tempered score 27.8%: [2.0, 4.1])
+
+\begin{table}[t]
+\caption{Recipe1MSubs test examples (7,671): the ingredient the user named, among all candidates.}
+\label{tab:substitutes}
+\centering
+\begin{tabular}{l rrrr}
+\hline
+ranking & hit@1 & hit@3 & hit@10 & MRR \\
+\hline
+popularity (baseline) & 0.3 & 1.6 & 9.1 & 0.028 \\
+role (similar partners) & 1.8 & 3.9 & 9.8 & 0.046 \\
+name (embeddings) & 0.7 & 3.9 & 13.5 & 0.051 \\
+role + name & 3.4 & 12.0 & 24.7 & 0.107 \\
+role + name, shortlist sorted by fit & 3.8 & 9.2 & 21.0 & 0.092 \\
+role + name, shortlist sorted by tempered score & 5.1 & 12.7 & 27.8 & 0.120 \\
+role + name + 0.1 fit & 6.9 & 14.7 & 26.9 & 0.136 \\
+\hline
+\end{tabular}
+\end{table}
+% src (table): substitution, Benchmark against published substitutions, test examples; hit@k in per cent. Typed by hand.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/substitution_hit_at_k.pdf}
+  \caption{Share of the 7,671 test substitutions in which the ingredient the user named is among the first $k$ suggestions, for five orderings of all candidates; hit@10 in brackets. Similar partners (role) follow the popularity baseline, name similarity and its combination with role lift the curve.}
+  \label{fig:substitutes}
+\end{figure}
+% src (figure): substitution.ipynb, cell "Figure for the report: benchmark hit@k" (writes report/figures/substitution_hit_at_k.pdf)
+
+\paragraph{The same holds for meat.}
+% Jonas: own paragraph, own file, e.g. \input{src/substitutes_meat}. Numbers are his (meat_replacements.ipynb, FINDINGS "Meat companions and replacements").
+% TODO: Pull jonas information here
+%- context methods rank the true meat replacement below popularity (0.53 against 0.71, 0.5 = chance) and return dish partners; tofu is the exception
+  % src: FINDINGS, Substitutes note from Jonas. TODO Jonas: wording of the measure (percentile among meat-free candidates), confirm numbers
+%- two methods on two sets of substitutions reach the same conclusion, which is stronger than either alone; only the conclusion is comparable, not the numbers, since popularity is a strong baseline for meat (meat-free candidates only) and a weak one for all substitutions (all ingredients ranked)
+
+\paragraph{What the network is good for: completing a recipe.}
+What the network can help with on the other hand is completing a recipe. After removing an ingredient, the tempered score presents the original ingredient within the top 10 candidates in 48.9\% of test recipes. Popularity finds the original ingredient in 32.8\% of recipes, PPMI in 8.1\% and the name embeddings in 2.6\%.
+%- removing one ingredient and ranking all others from what is left, the tempered score finds it among the first ten in 48.9\% of the test recipes, popularity in 32.8\%, PPMI fit in 8.1\% and name embeddings in 2.6\%; a random walk with restart adds nothing (48.4\%)
+  % src: substitution, Predicting a removed ingredient (hit@10 table; median rank 11; walk beta 0.1, alpha 0.5)
+%- what works depends on frequency: popularity already finds common ingredients (96.1\%), the tempered score does best for medium ones (42.7\%) and only PPMI helps for rare ones (18.4\%)
+While the ingredient is found in roughly half of test recipes, the success depends on the popularity of the removed ingredient. Common ingredients are found by popularity alone in 96.1\% of test recipes, on medium common ingredients, the tempered score performs the best with 42.7\% of cases and for rare ingredients, the PPMI achieved the best result with 18.4\% of test recipes. Which also explains why the tempered score performs the best over all ingredients, as it sits between raw shares, which favour popular ingredients, and PPMI, which favours rare ones.
+  % src: same section (three frequency groups, hit@10; medium: popularity 2.6%)
+%- this task asks what belongs in a recipe, and the network answers it well; the substitute task asks what can take an ingredient's place, and there the network's answer is again its companions
+We can therefore conclude that the network answers well what belongs in a recipe, but asked what can take an ingredient's place, it again answers with companions. 
+
+\paragraph{Avoided pairs.}
+Next to popular combinations of ingredients, the network also stores information on repulsive combinations (such as chicken and vanilla), these are ingredient combinations which appear far less often than what chance would predict. 
+To find these repulsive combinations, we consider the backbone test run on the lower tail, over all 669,903 pairs of the 1,158 ingredients in at least 500 recipes. Here we include ingredient combinations which have also never met in a recipe as well. We count an ingredient pair as avoided if it's significant and the observed count is at most 10\% of its expected recipes. To separate different cuisines from repulsive combinations, the same test is repeated with expected counts computed within each country and summed, \[\sum_c n_{i,c} n_{j,c} / R_c\] (Section~\ref{sec:methods_communities}). An ingredient pair which is then still avoided is marked as repulsive and not just the result of a cuisine split. 
+We have found that 20,433 pairs (3.0\%) are avoided, of which 7,294 have never met at all. The shuffled recipes don't give any avoided pairs, therefore we view this as an effect of the recipe combinations. Out of those 20,433 pairs, 59\% are cuisine splits. The other 41\% are repulsive combinations. 
+One of the largest splits found among the avoided pairs is the split between baking and savoury cooking: powdered sugar, vanilla extract and cocoa powder have the most avoided partners, to which we count garlic, onion as well as olive oil.
+
+% Short part (decided 2026-12-22). csv: analysis/results/anti_network_pairs.csv.
+%- the other end of the network are pairs of common ingredients that meet far less often than their popularity predicts: chicken and vanilla extract share 3 recipes where 767 are expected
+  % src: anti, cell "chicken in baking" (expected within countries; cocoa powder 5 vs 526; baking powder not avoided, 402 vs 1,656, batters)
+%- we use the backbone test with the lower tail on all 669,903 pairs of the 1,158 ingredients in at least 500 recipes, including pairs that never meet, and call a pair avoided if it is significant and shares at most 10\% of its expected recipes, since with 922,136 recipes tiny deviations are already significant; to separate cuisines, we repeat it with expected counts summed within countries, $\sum_c n_{i,c} n_{j,c} / R_c$ (Section~\ref{sec:methods_communities})
+  % src: anti §1 (Bonferroni over all pairs of the 8,612 ingredients, level 0.01; library tests only pairs that share a recipe; the 10% is a choice, no sensitivity check)
+%- 20,433 pairs (3.0\%) are avoided, 7,294 of them never meet, while shuffled recipes give none; 41\% stay avoided within countries (dish clashes), the other 59\% are cuisine splits such as butter and sesame oil
+  % src: anti §2 (pooled; shuffled recipes 3 seeds; 8,460 within countries; permuted country labels: 20,435, unchanged)
+%- the anti-network sets sweet baking against savoury cooking: powdered sugar, vanilla extract and cocoa powder have the most avoided partners (512, 474, 407), among them garlic, onion and olive oil; avoidance means the two belong to different dishes, not that a rule forbids them
+  % src: anti §3 and §4 (garlic and vanilla extract 15 vs 7,706 expected). No figure (decided: only if room)
+
+\paragraph{Limitations.}
+There are certain limitations with this approach, which are presented here:
+The benchmark names one substitute per comment and therefore dismisses any other possible replacements. Next to that, it consists mostly of US recipes, many of the replacements swap fats or seasonings, with 29\% of its examples not being matched to our list of ingredients. Additionally, the most universal ingredients, such as salt or water, have very few distinctive partners. Therefore, their role says little about them. We have furthermore found that the used embeddings will follow shared words within the ingredient name, such as milkfish and fish sauce. Lastly, the network is built without any knowledge about any quantities or preparation methods. An increase in substitution quality would be expected by extending the data with taste, texture or further information about the ingredient.
+
+%- the benchmark names one substitute per comment, so other valid choices count as misses; it is mostly US recipes, many swaps are fats or seasonings, and 29\% of its examples could not be matched to our ingredients
+  % src: substitution, Limitations (7,671 of 10,747); FINDINGS, Jonas (354 of 771 meat comments scored)
+%- universal ingredients such as salt or water have few distinctive partners, embeddings can follow shared words (milkfish for fish sauce), and the network knows nothing of quantities, preparation, taste or texture
+  % src: substitution, Limitations; examples in substitution.ipynb

@@ -206,11 +206,125 @@ Caveats:
   local links). Without them South and Southeast Asia merge, so the
   regional communities mean "used in the same cuisines" more than "combined in the same recipes".
 
-## Anti-network / taboos (owner: Lucien)
-_Not started._ Use `significant_links(..., tail="under")`; restrict to ingredients above a recipe-count threshold.
+## Hubs and node level (owner: Lucien, `analysis/hubs.ipynb`, `analysis/node-level.ipynb`)
 
-## Substitutes (owner: Lucien)
-_Not started._ Idea: high neighbourhood overlap in the full network but low direct co-occurrence; check against `food_group`.
+**Hubs of the backbone** (6,516 ingredients, 84,089 links; exact betweenness, `hubs.ipynb`; report 4.2):
+- Garlic is rank 1 in all five centralities (degree, betweenness, eigenvector, closeness, PageRank), onion rank 2-4.
+  Degree top ten: garlic, onion, scallion, ginger, olive oil, soy sauce, pepper, black pepper, shallot, bay leaf.
+- The hubs of the full network are not the hubs of the backbone: by degree salt is 17th, water 22nd, sugar 24th,
+  butter 15th, egg 39th, flour 65th. (Jonas's `structure.tex` says salt 18; the degree is 480, rank 17, ties checked.)
+- Some ingredients are central by one measure only (`hubs.ipynb` §6, tested 2026-12-28):
+  - salt, 17th by degree but 3rd by eigenvector and 2nd by closeness, has fewer partners than the top hubs but the
+    best-connected ones: it links to 63 of the 100 best-connected ingredients (40 peers closest in degree, 341-618:
+    median 40.5, max 58), mean partner degree 129 (peers median 96, max 116).
+  - sugar, 2nd by betweenness but 113th by eigenvector, sits in the sweet community (308 of 438 links) and links it to
+    East Asia (58), Southeast Asia (55) and South Asia (14), hardly to savoury Western (3). 76% of its betweenness comes
+    from paths between sweet and East Asian (46%) or Southeast Asian (30%) ingredients, 5% from sweet / savoury Western.
+    The sweet community has the lowest mean eigenvector of the large communities (0.015, savoury Western 0.046), hence
+    sugar's low eigenvector rank. So sugar bridges baking and Asian cooking (sugar in savoury Asian dishes), **not**
+    sweet and savoury in general.
+  - In the configuration model (5 seeds) both rank close to their degree rank (salt 13-20, sugar 16-27 in every
+    measure), so both patterns come from the combinations.
+- The measures agree (Spearman 0.76-0.98, mean 0.89 over the 10 pairs; top-20 overlap 14.6 of 20), degree with PageRank
+  (0.98) and eigenvector with closeness (0.98) most, betweenness least (0.76 with eigenvector).
+- **Against the configuration model the agreement is clearly lower:** 0.89 against 0.95 (5 seeds, top-20 overlap 14.6
+  against 18.7). The backbone's hubs are not simply its most popular ingredients.
+- **Shuffled recipes** (keep recipe sizes, ingredient counts and the cliques; random combinations) give a backbone with the
+  same number of links (62,083) but more ingredients (about 6,400 against 4,431, mean degree 19 against 28), so raw
+  agreement values are not comparable. Each network is therefore compared with its own configuration model (3 seeds each):
+
+  | | agreement | own configuration model | gap | top-20 overlap gap |
+  |---|---|---|---|---|
+  | restricted backbone | 0.924 | 0.949 | -0.025 | -4.6 |
+  | shuffled recipes (mean of 5) | 0.933 | 0.915 | +0.018 | -0.6 |
+
+  Recipe structure and popularity alone do not lower the agreement (shuffled recipes agree slightly more than their
+  configuration model); the real network agrees less. The lower agreement comes from which ingredients are combined.
+  Per pair of measures (`hubs_agreement.pdf` b): the full backbone is below its configuration model in all 10 pairs (largest
+  gap betweenness / eigenvector -0.14), the restricted backbone in 9 of 10, shuffled recipes above theirs in 8 of 10.
+  Seed noise (std of the mean agreement over seeds 0.001-0.002) is far below these gaps, so more seeds are not needed.
+- Caveats: the gaps are small in absolute terms (the full backbone's gap to its configuration model is -0.06); only 3
+  configuration seeds per network; Spearman is dominated by the many low-degree ingredients, the top-20 overlap looks at
+  hubs only. Raw comparison of the restricted backbone with shuffled recipes (0.92 against 0.93; real higher in 3 of 10
+  pairs, lower in 7) is not size-matched and should not be quoted.
+- The old centrality figures in `report/figures/` (`centrality_*.pdf`, `clustering_betweenness.pdf`) are skeleton
+  placeholders (a 51-node toy graph), not results; `hubs_agreement.pdf` replaces them.
+
+**Full network** (`node-level.ipynb`, 8,612 nodes, 1,748,421 links; null models: degree-preserving edge swap, 5 graphs,
+and shuffled recipes, 3 graphs):
+- Degree assortativity -0.36 (log-log slope of the average neighbour degree -0.33). Both nulls reproduce it (-0.36 and
+  -0.39), so the disassortativity of the full network follows from the heavy-tailed degrees: the largest hub is linked to
+  8,458 of the 8,612 ingredients. Weighted, the slope is flat (0.02), as it is for shuffled recipes (0.00): the strongest
+  ties go to the most frequent ingredients (salt, water, sugar).
+- Real ingredients form about a third fewer distinct pairs than shuffled recipes (1.75M against about 2.65M links).
+- Clustering (mean local C / weighted C^w / global C): real 0.73 / 0.88 / 0.22; edge swap 0.66 / 0.66 / 0.20; shuffled
+  recipes 0.81 / 0.93 / 0.26. C falls with degree, from about 1 for rare ingredients to 0.05 for the largest hubs, which the
+  nulls reproduce, so it is no evidence of hierarchy. The real network is *less* clustered than shuffled recipes: ingredients
+  are spread over more groups (cuisines, dish types) that are not all linked.
+- Caveat: betweenness in this notebook uses 500 sampled pivots; the full-network comparison is not part of the report.
+
+## Anti-network / taboos (owner: Lucien, `analysis/anti_network.ipynb`)
+
+Pairs of common ingredients (at least 500 recipes: 1,158 ingredients, 669,903 pairs; 922,136 recipes with a country) that
+share far fewer recipes than their popularity predicts. Same Poisson test and Bonferroni threshold as the backbone, lower
+tail, over **all** pairs: `significant_links(tail="under")` only tests pairs that share at least one recipe, so it misses
+pairs that never meet (significant once the expected count is above about 22). Avoided = significant and at most 10% of
+the expected shared recipes (with this many recipes small deviations are significant: butter and scallion 5,515 against
+17,780 expected).
+- 20,433 pairs (3.0%) are avoided, 7,294 of them never share a recipe. **Shuffled recipes (3 seeds): 0**, so it is no
+  artefact of recipe sizes and popularity. Country labels permuted: 20,435 (the stratification then changes nothing).
+- Within countries (expected counts computed inside each country, as `stratified_expected`): 10,680 avoided (1.6%), 3,284
+  never together. 41% of the pooled pairs (8,460) stay avoided: dish clashes. The other 11,973 are cuisine splits (butter
+  with sesame oil, baking powder with soy sauce).
+- The anti-network is sweet baking against savoury cooking. Most avoided partners: powdered sugar 512, vanilla extract 474,
+  cocoa powder 407, vanilla sugar, dark chocolate, vanilla, condensed milk, strawberry. They avoid garlic, onion, pepper,
+  olive oil: garlic and vanilla extract share 15 recipes where 7,706 are expected. Chicken and vanilla extract 3 against
+  767, chicken and cocoa powder 5 against 526; baking powder is not avoided with chicken (batters).
+- Caveats: the 10% cut is a choice and has no sensitivity check; the country is that of the website, so "within a
+  country" still mixes dish types and means "not explained by cuisine"; near-synonyms (vanilla, vanilla extract, vanilla
+  sugar) inflate the hub counts; avoidance means different kinds of dishes, not a rule. 300 strongest pairs:
+  `analysis/results/anti_network_pairs.csv`. Report: short paragraph in 4.7.
+
+## Substitutes (owner: Lucien, `analysis/substitution.ipynb`, `analysis/substitution_checks.ipynb`)
+
+Full write-up with method and limitations: `analysis/results/substitution_report.md`. Report 4.7.
+
+**The network alone cannot name substitutes** (`substitution_checks.ipynb`; Jonas agrees from the meat side):
+- Remove one ingredient from a random recipe (2,000 recipes): 98.5% of the candidates (ingredients in at least 50 recipes)
+  are still linked to a remaining ingredient in the full network (median 100%), 30.8% in the backbone.
+- 7,671 Recipe1MSubs test examples: the true substitute is linked to the rest of the recipe in 99.6% (full) and 82.3%
+  (backbone), equally frequent candidates in 98.5% and 61.3%. The true substitute shares a recipe with the original in
+  90.5% (full) / 29.9% (backbone) against 77.2% / 16.3% for equally frequent candidates. Substitutes are not ingredients
+  that never meet; they are about twice as often significant partners of the original. Neighbours are companions and
+  context at least as much as replacements.
+
+**Scores:** role (cosine of PPMI vectors against the shuffle null model, min 5 shared recipes), name (EmbeddingGemma
+300M cosine), fit (mean PPMI with the rest of the recipe). Candidates in at least 50 recipes.
+
+**Benchmark** (Recipe1MSubs, Fatemi et al. 2023; 7,671 of 10,747 test examples usable, one random split, weights chosen
+on 7,761 validation examples):
+
+| Ordering | hit@1 | hit@3 | hit@10 | MRR |
+|---|---|---|---|---|
+| popularity (baseline) | 0.3% | 1.6% | 9.1% | 0.028 |
+| role | 1.8% | 3.9% | 9.8% | 0.046 |
+| name | 0.7% | 3.9% | 13.5% | 0.051 |
+| role + name | 3.4% | 12.0% | 24.7% | 0.107 |
+| shortlist (role + name) sorted by fit | 3.8% | 9.2% | 21.0% | 0.092 |
+| shortlist sorted by tempered score | 5.1% | 12.7% | 27.8% | 0.120 |
+| role + name + 0.1 fit | 6.9% | 14.7% | 26.9% | 0.136 |
+
+- Role alone barely beats popularity; name helps; role and name complement each other. Sorting by fit *hurts* (hit@10 -3.8
+  points, 95% bootstrap over recipes 2.7 to 4.8), a small weight on fit helps (+2.2, 1.6 to 2.8), tempered sorting +3.0
+  (2.0 to 4.1). Fit rewards companions (tom yum paste ahead of shrimp paste for fish sauce).
+- **Finishing a recipe** (remove one ingredient, rank all others with the rest; 2,000 test recipes, taken out of the
+  counts): tempered (conditional / popularity^0.4) hit@10 48.9% (median rank 11), random walk 48.4%, conditional 44.1%,
+  popularity 32.8%, PPMI fit 8.1%, name embeddings 2.6%. Depends on frequency: common ingredients popularity already 96.1%,
+  medium tempered 42.7% against 2.6%, rare PPMI 18.4%. This measures what belongs in a recipe, not what replaces it.
+- Caveats: one named substitute per comment (other valid ones count as misses); 29% of the examples cannot be matched;
+  Recipe1M is mostly US recipes and many swaps are fats or seasonings; universal ingredients (salt, water) get weak
+  suggestions; no quantities or taste. The numbers are not comparable with Jonas's meat test (percentile against equally
+  frequent meat-free candidates, popularity 0.71), only the conclusion is.
 
 Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case it is useful:
 - **Neighbourhood overlap finds dish context.** My first replacement method was close to your idea (overlap of
@@ -656,6 +770,13 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   vegetarian), sundae, fish tofu. Whether to correct them is a separate decision (next item).
   Still open: who checks `label_sample.csv` by hand, and Lucien states the LLM labelling in `dataset.tex` and
   `declarationofai.tex`.
+  *Update (Lucien, 2026-12-28): hand check done* (`analysis/results/label_check_human.xlsx`, `dataset_stats.ipynb` §4):
+  the 200 sampled ingredients have 0 wrong diet, food-group or allergen labels (95% upper bound 1.8% each; food groups are
+  broad on purpose, a mixed product goes by its main ingredient). Of the 26 ingredients flagged by the consistency checks,
+  14 have a wrong allergen label (dark chocolate with milk; five celery products without celery), 11 a wrong diet
+  (ponzu, caesar dressing and kimchi should be pescatarian; egg noodles, tarhonya, ranch seasoning, ... vegetarian) and
+  frog is debatable; 18,694 mentions (0.21%), not corrected. The 9 targeted-search errors are confirmed. Claude's earlier
+  `label_check_claude.csv` was never committed and is lost. `dataset.tex` states the LLM labelling and the hand check.
 - **Decided (2026-12-16): (b) leave the labels and state the error rate in the report.** *Update (Jonas, 2026-12-16): the error rate goes in the data section and comes from a hand check of the random samples (`results/label_sample.csv`); who checks is open (not Jonas). The 9 errors of the targeted search are not stated, and the targeted search goes in the code cleanup.* Correct the nine known wrong diet labels? The targeted search in `labels.ipynb` found 9 wrong
   labels (gelatin variants, Korean sundae, fish tofu; about 1,450 mentions, under 1% of the recipes). Options:
   (a) correct them where `ingredient_info` is loaded (`library/data.py`), so all notebooks agree, then re-run `diets`,

@@ -1,1 +1,26 @@
 \section{Introduction}
+% Owner: Lucien. Status: bullet draft (2026-12-28). About 500 words in prose. One bullet = one or two sentences.
+Recipes combine specific ingredients, following an underlying structure. By considering millions of recipes, we can record which of these ingredients build useful combinations. Projecting recipes onto their ingredients gives us a co-occurrence network, in which two ingredients are linked if they share a recipe. 
+\citet{ahn2011flavor} built such a network from about 56,000 recipes of three websites and asked whether the shared flavour compounds explain the found pairings.
+We aim to extend this research onto a global scale with a different question: to what extent a global ingredient co-occurrence network is organised around regional cuisines versus universal functional roles, such as baking, and dietary categories.
+We build our analysis on a self-collected dataset (Section~\ref{sec:dataset}) of 936,212 recipes from 253 websites in 88 countries. The ingredient names were translated into English and labelled with their respective diet, food group and allergens. 
+We have found that the co-occurrence network broadly follows the popularity of each ingredient (e.g.\ salt occurs with everything), which means the raw links carry little information. Every result is therefore compared to two different null models (Section~\ref{sec:methods_nulls}) that keep popularity and remove combinations. 
+In the first part of the analysis, we will show that the backbone of the co-occurrence graph has structure beyond the popularity of the ingredients (Section~\ref{sec:structure}). Following this, we will present the hubs (Section~\ref{sec:hubs}), the regional communities and cuisines (Sections~\ref{sec:communities} and~\ref{sec:cuisines}), the layer all cuisines share (Section~\ref{sec:universal}), diets (Section~\ref{sec:diets}) and finally considering ingredient substitutions and repulsive pairings (Section~\ref{sec:substitutes}). 
+
+We have found that the network follows regional structures with a common global layer, consisting of baking, aromatic bases and the hubs that connect the communities. The presented diets hardly organise the network. An ingredient's role in the graph furthermore describes the context it is cooked in rather than what can replace it; it can rather be used to find good extensions of a recipe. 
+
+
+
+
+
+
+%- cooks do not combine ingredients at random: a recipe is a choice of ingredients, and a million recipes record which ingredients go together; projecting recipes onto their ingredients gives a co-occurrence network (two ingredients linked if they share a recipe)
+%- \citet{ahn2011flavor} built such a network from about 56,000 recipes of three websites and asked whether shared flavour compounds explain the pairings; their recipes are mostly North American, Western European and Korean
+  % TODO Lucien: check the recipe count and the sites in the paper before quoting them
+%- we ask a broader question with global data: \emph{to what extent is a global ingredient co-occurrence network organised around regional cuisines versus universal functional roles, such as baking, and dietary categories?}
+  % src: OUTLINE research question. Flavour profiles dropped: no flavour-compound data (one clause here, or leave out)
+%- data: 936,212 recipes from 253 websites in 88 countries, with ingredient names translated into English and labelled with diet, food group and allergens (Section~\ref{sec:dataset})
+%- the obstacle: a co-occurrence network mostly reflects how common each ingredient is (salt meets everything), so every result is compared with null models that keep popularity and remove the combinations (Section~\ref{sec:methods_nulls})
+%- we first show that the backbone of significant links has structure beyond popularity, then look at hubs, regional communities and cuisines, the layer that all cuisines share, diets and substitutes (Sections~\ref{sec:structure}--\ref{sec:substitutes})
+%- answer in short: the network is mainly regional, on top of a thin universal layer (baking, aromatic bases, connector hubs); diet hardly organises it; and an ingredient's network role describes the context it is cooked in, not what can replace it
+  % src: OUTLINE "Answer our results point to"; check against the discussion (Roger) once written

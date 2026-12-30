@@ -1,1 +1,59 @@
-claude did everything :)
+% Draft from report/OUTLINE.md (section owners) and the commit history (2026-12-30). Check with Jonas and Roger before
+% submitting: global_structure.ipynb has commits from Lucien and Jonas, communities.ipynb one from Lucien.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\hline
+ & \textbf{Lucien} & \textbf{Jonas} & \textbf{Roger} \\
+\hline
+\textbf{Data} &
+  recipe crawler \newline
+  parsing, translation and labels with Gemini \newline
+  conversion into the shared data files \newline
+  dataset statistics \newline
+  hand check of the labels &
+  label consistency checks \newline
+  data download &
+  recipe diet rule \\
+\hline
+\textbf{Shared code} &
+  data loading &
+  co-occurrence and backbone \newline
+  null models \newline
+  measures and robustness \newline
+  dishes, nutrition, replacements &
+  -- \\
+\hline
+\textbf{Analyses} &
+  centralities and hubs \newline
+  substitution benchmark and checks \newline
+  avoided pairs \newline
+  name embeddings \newline
+  graph building &
+  backbone and null-model checks \newline
+  robustness and attacks \newline
+  diets \newline
+  meat companions and replacements &
+  communities and consensus partition \newline
+  signatures and cuisine map \\
+\hline
+\textbf{Report} &
+  \S1 Introduction \newline
+  \S2 Data \newline
+  \S3.3 Node level and substitution \newline
+  \S4.2 Hubs \newline
+  \S4.7 Substitutes &
+  \S3.1 Network and backbone \newline
+  \S3.2 Null models \newline
+  \S4.1 Structure \newline
+  \S4.5 Shared hubs and robustness \newline
+  \S4.6 Diets \newline
+  meat paragraph in \S4.7 &
+  \S3.4 Communities and cuisines \newline
+  \S4.3 Communities \newline
+  \S4.4 Cuisines (with Jonas) \newline
+  \S5 Discussion \\
+\hline
+\end{tabular}
+\end{center}

@@ -1,0 +1,67 @@
+% Owner: Lucien. Status: bullet draft, reworked 2026-12-28. Numbers: "hubs §n" = analysis/hubs.ipynb, section n; the figure is
+% report/figures/hubs_agreement.pdf, written by that notebook (§5, figure cell). About 600 words in prose.
+% Not repeated here (in 4.1, Jonas): the full network's hubs are water, salt, sugar; garlic and onion lead the backbone.
+\subsection{Hubs}
+\label{sec:hubs}
+
+% Verdict first: five measures name largely the same hubs, aromatic bases rather than staples, but agree less than the
+% degrees alone would make them, because who is central depends on how ingredients are combined.
+
+\paragraph{Which ingredients are central.}
+The most important ingredient is garlic (ranked first in all five centralities), followed by onion (top 4 in all the measures shown in Figure~\ref{fig:hubs}a).
+In the top 10 by degree (on the backbone), we find some aromatics and seasonings (garlic, onion, scallion, ginger, \dots). In the full network, the staples (water, salt, sugar) are at the top but they do not make the top 10 on the backbone. This is because the staples are used everywhere, there are not many links that are above random, hence their importance is limited.
+Two interesting ingredients are salt and sugar. Salt shows how something can be important via its partners, and sugar via bridging different communities.
+Salt is only 17th by degree but 3rd by eigenvector and 2nd by closeness. It does not have as many partners as the top hubs do but those partners are the best connected. 63 out of the 100 best connected ingredients are linked to salt and the 40 ingredients with degrees close to salt have no more than 58 of them. In the configuration model all the ranks for salt drop back down to 13--20. Hence we could say that the high eigenvector value of salt is due to whom it is connected to and not its degree.
+Sugar is 2nd for betweenness and 113th for eigenvector. It lies directly within the sweet community and links this to the use of sugar in East and Southeast Asian cooking (where it is used in savoury dishes) but not really to Western savoury cooking (only 3 of its 438 links). 75\% of the betweenness is due to the connection between the sweet and Asian communities. The low eigenvector value can be put down to the distance between the eigenvector core and the position of the sweet community. In the configuration model the ranks of sugar are 16--27, hence the difference between the two measures is due to the community structure.
+
+
+%- garlic is the most central ingredient of the backbone in all five measures and onion is among the first four in each 
+  % src: hubs §2 (onion 2, 4, 2, 3, 2 in the order degree, betweenness, eigenvector, closeness, PageRank)
+%- the degree top ten are aromatic bases and seasonings, not staples: garlic, onion, scallion, ginger, olive oil, soy sauce, pepper, black pepper, shallot and bay leaf; the staples that lead the full network fall far behind (salt 17th, flour 65th of 6,516; Section~\ref{sec:structure})
+  % src: hubs §2 (rank table: butter 15, salt 17, water 22, sugar 24, egg 39, flour 65). NOTE for Jonas: structure.tex says salt 18; degree 480 gives rank 17 (checked 2026-12-22 with min / first / average ties)
+%- salt is 17th by degree but 3rd by eigenvector and 2nd by closeness: it has fewer partners than the top hubs, but they are the best-connected ones (63 of the 100 best-connected ingredients, against at most 58 for the 40 ingredients closest to it in degree); in the configuration model all its ranks fall back to 13--20
+  % src: hubs §2 (rank table), §6 (peers: degree 341-618, median 40.5 of the top 100; mean partner degree 129 vs median 96, max 116; configuration model 5 seeds)
+%- sugar is 2nd by betweenness but 113th by eigenvector: it belongs to the sweet community and links it to East and Southeast Asian cooking, where sugar also seasons savoury dishes, but hardly to Western savoury cooking (3 of its 438 links); three quarters of its betweenness come from paths between sweet and Asian ingredients, and the sweet community lies far from the eigenvector core; in the configuration model its ranks are 16--27
+  % src: hubs §6 (links: sweet 308, East Asia 58, Southeast Asia 55, South Asia 14, savoury Western 3; betweenness by pair of communities: sweet-East Asia 46%, sweet-Southeast Asia 30%, sweet-sweet 9%, sweet-savoury Western 5%; mean eigenvector sweet 0.015 vs savoury Western 0.046)
+
+\paragraph{The measures agree, but less than popularity predicts.}
+The different centrality measures agree strongly (Spearman 0.76--0.98, mean 0.89). They form two pairs:
+\begin{itemize}
+  \item degree with PageRank (0.98)
+  \item eigenvector with closeness (0.98)
+\end{itemize}
+Betweenness agrees the least (only 0.76 with eigenvector). See Figure~\ref{fig:hubs}b for the agreement between each pair.
+The measures agree more in the configuration model (the mean Spearman correlation is 0.95), and the top 20 lists have 18.7 items in common versus 14.6 in the real network. If the centralities being presented were based only upon the degree distribution then they would agree as much as in the configuration model. Thus we believe that the real network does contain some structure (communities, core partners, \dots) which causes the measures to disagree.
+This is due to how the ingredients are put together rather than the recipe structure itself. For the restricted backbone the real recipes agree less than their configuration model in 9 out of 10 cases (mean difference $-0.025$) whereas the shuffled recipes agree slightly more in 8 out of 10 ($+0.018$).
+
+The hubs are therefore not simply the most connected ingredients. An ingredient can be central in three ways:
+\begin{itemize}
+  \item many partners (degree), such as garlic and onion
+  \item central partners (eigenvector), such as salt
+  \item bridging communities (betweenness), such as sugar
+\end{itemize}
+Most of these hubs connect communities, as presented in Section~\ref{sec:universal}. 
+
+%- the five measures correlate strongly (Spearman 0.76--0.98, mean 0.89), in two pairs: degree with PageRank and eigenvector with closeness (both 0.98), while betweenness agrees least (Figure~\ref{fig:hubs}b)
+  % src: hubs §3 (betweenness 0.76 with eigenvector, 0.80 with closeness)
+%- in the configuration model, which keeps the degrees, they agree more: mean Spearman 0.95 against 0.89, and two top-20 lists share 18.7 ingredients against 14.6
+  % src: hubs §4 (summary table; 5 seeds, std 0.001)
+%- the lower agreement comes from how ingredients are combined, not from recipe structure: on the restricted backbone, real recipes agree less than their configuration model in 9 of 10 pairs (mean gap $-0.025$), shuffled recipes slightly more in 8 of 10 ($+0.018$)
+  % src: hubs §4 (gaps table; 0.92 vs 0.95 real, 0.93 vs 0.92 shuffled, mean of 5 seeds; top-20 overlap gap -4.6 vs -0.6); §5 figure cell (full backbone: all 10 pairs)
+%- so the hubs are not just the most connected ingredients: an ingredient can be central by having many partners, central partners or by bridging communities, and these differ; most hubs connect communities (Section~\ref{sec:universal})
+  % src: interpretation; connector hubs 127 of 207 in universal_roles (Jonas)
+
+\paragraph{Caveats.}
+There are two caveats with this approach:
+As the shuffled recipes have more ingredients for the same 62,083 links only the gap to the networks' own configuration model can be compared (not the value). The gap is small and does not vary much between the different seeds (std 0.001) hence we only use 3 seeds for the configuration model.
+The Spearman correlation over the 6,516 ingredients is dominated by the many ingredients with few links, therefore we also give the top-20 overlap.
+%- shuffled recipes need more ingredients for the same 62,083 links (about 6,400 against 4,431), so only the gaps to each network's own configuration model are comparable, not the agreement values; the gaps are small (3 seeds per configuration model)
+  % src: hubs §4 (nodes column; mean degree about 19 vs 28); full backbone gap -0.06
+%- Spearman over 6,516 ingredients is dominated by the many with few links, which is why we also report the top-20 overlap
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hubs_agreement.pdf}
+  \caption{(a)~Rank of the 16 best-ranked ingredients of the backbone under each of the five centralities (1 = most central), ordered by mean rank. (b)~For each pair of measures, the Spearman correlation minus that of the network's own configuration model (mean of 3 seeds): backbone (filled blue), restricted backbone of equal link count to the shuffled recipes (hollow blue), and shuffled recipes (orange, mean of 5 seeds, line = range over seeds). Below 0 the measures agree less than the degrees alone give.}
+  \label{fig:hubs}
+\end{figure}

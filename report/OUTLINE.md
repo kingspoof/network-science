@@ -18,7 +18,7 @@ Sections follow the question, not the person. 7,000-8,500 words in total.
 | 2 | Data | Recipes, ingredients, labels (AI-made, checked on a sample); no duplicate detection; Japan supplies 15% of recipes; drafted in `dataset.tex` | – | Lucien | 600 |
 | 3.1 | Methods: network and backbone | Projection; backbone = statistically validated network (Tumminello et al. 2011, course L12), Poisson, Bonferroni; unweighted, largest component; "average local clustering coefficient" | – | Jonas | 250 |
 | 3.2 | Methods: null models | Configuration model and shuffled recipes; why the edge swap is not enough for recipes; only pairs with expected count >= 1 | – | Jonas | 150 |
-| 3.3 | Methods: node level and substitution | Centralities, weighted vs unweighted, clustering variants; role, name and fit scores | – | Lucien | 150 |
+| 3.3 | Methods: node level and substitution | Centralities (unweighted, on the backbone) and their agreement; role, name and fit scores | – | Lucien | 150 |
 | 3.4 | Methods: communities and cuisines | Louvain, Leiden, label propagation, consensus, NMI; signature profiles, cuisine map, country-stratified expected counts | – | Roger | 250 |
 | 4.1 | Structure beyond popularity | The full network is popularity (its disassortativity is structural); the backbone has structure; half recipe structure, half what cooks combine | real vs configuration vs shuffled | Jonas (+ Lucien) | 800 |
 | 4.2 | Hubs | Which ingredients are central, and how centralities agree | centralities | Lucien | 600 |

@@ -26,3 +26,6 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
 report/src/*.aux
+
+# personal Claude Code notes
+CLAUDE.local.md
