@@ -749,7 +749,7 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
     do not depend on Japan: clustering 0.53, assortativity -0.22, breakdown 0.15 without it, the same as after
     removing 140k random recipes; 85% of the links stay (87% random), top hubs unchanged. Only Japanese ingredients
     (yuzu, shiso, myoga, mentsuyu, natto, ponzu) lose their links.
-  - (owner: Roger, decision: Roger) `links_fusion.ipynb` still has its own `stratified_expected`; switch to `Cooccurrence.stratified_expected`?
+  - Done (Roger, 2026-12-29): `links_fusion.ipynb` uses `Cooccurrence.stratified_expected`; the results are identical.
   - (owner: Lucien and Jonas, decision: both) Clustering check: done. Both use the unweighted average local clustering; full network 0.732,
     edge swap 0.655, recipe shuffle 0.81 in both notebooks. Lucien also reports transitivity (0.220) and weighted
     clustering (0.878): name the measure in the report. Decided (2026-12-16): the report always says "average local
@@ -809,9 +809,8 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
 
   (Owner: team, decision: team, still open) Optional: notebooks write key numbers into `report/numbers.tex` as LaTeX commands, so the text never holds a copied
   number. Agree before anyone writes, so all three parts follow the same scheme.
-- **Report: NMI overlap (owner: Jonas and Roger, decision: both).** Section 4.6 (Diets) reports the NMI of the consensus
-  communities with ingredient diet (0.09) and origin region (0.37). If Roger's 4.3 reports it too, keep it in one place
-  and point to it from the other.
+- **Report: NMI overlap (decided by Roger, 2026-12-29).** The NMI of the consensus communities with diet and origin region is
+  given in 4.3 only; 4.6 (Diets) points to it. Jonas: please check the shortened paragraph in `diets.tex`.
 - **TODO for the final review: section titles (decision: team).** Jonas renamed 4.5 to "Shared hubs and robustness" and
   4.6 to "Diets" (also in `report/OUTLINE.md`). Check all titles together at the end: no colons ("Regional:
   communities" reads oddly as a printed title) and one capitalisation rule (sentence case; `dataset.tex` mixes cases).
