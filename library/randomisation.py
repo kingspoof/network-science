@@ -7,17 +7,11 @@ from library.cooccurrence import Cooccurrence, cooccurrence_graph, shared_recipe
 
 
 def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | None = None) -> list[nx.Graph]:
-    """
-    Build n randomised ingredient co-occurrence graphs as a null model for the real one.
-
-    The ingredients are shuffled across recipes, so every recipe keeps its number of ingredients
-    and every ingredient keeps the number of recipes it appears in, but which ingredients are combined
-    is random. Each shuffled recipe table is then turned into a graph the same way as the real one
-    (Cooccurrence.graph: edge weight = number of shared recipes).
+    """Build n randomised ingredient co-occurrence graphs: ingredients shuffled across recipes.
 
     ingredients: recipe -> ingredient table with the columns 'recipe_id' and 'name' (ingredients.pkl)
     n: number of randomised graphs to generate
-    seed: random seed, for reproducible graphs
+    seed: random seed
     """
     names = np.asarray(pd.factorize(ingredients['name'])[1])
     graphs = []
@@ -28,12 +22,9 @@ def randomise_ingredient_graphs(ingredients: pd.DataFrame, n: int, seed: int | N
 
 
 def shuffled_cooccurrences(ingredients: pd.DataFrame, n: int, seed: int | None = None):
-    """Yield n Cooccurrence objects built on shuffled recipes (same shuffle as randomise_ingredient_graphs):
-    every recipe keeps its size and every ingredient its number of recipes, the combinations are random.
-    Use them like the real Cooccurrence, e.g. co.top_links(k) for a backbone of the same size as the real one.
-    Caution: the columns follow pd.factorize(ingredients['name']) (order of first appearance, only ingredients that occur
-    in a recipe), not ingredient_info['name'] as in Cooccurrence(info). Masks or indices built on the real object do not
-    fit, look names up via co.names, and N (hence the Bonferroni denominator) differs slightly."""
+    """Yield n Cooccurrence objects built on shuffled recipes (same shuffle as randomise_ingredient_graphs).
+    The columns follow pd.factorize(ingredients['name']), not ingredient_info; look names up via co.names.
+    """
     names = np.asarray(pd.factorize(ingredients['name'])[1])
     for B in _shuffled_incidences(ingredients, n, seed):
         yield Cooccurrence.from_incidence(B, names)
@@ -47,11 +38,9 @@ def _shuffled_incidences(ingredients: pd.DataFrame, n: int, seed: int | None):
     n_recipes, n_ingredients = recipe_idx.max() + 1, len(names)
 
     for _ in range(n):
-        # shuffling the ingredient column keeps both the recipe sizes and the ingredient frequencies
         codes = rng.permutation(ingredient_codes)
 
-        # the shuffle can put the same ingredient twice into a recipe. reshuffle those rows together with
-        # an equal number of random rows (a permutation of a subset keeps the frequencies) until none are left
+        # reshuffle ingredients that occur twice in a recipe
         while True:
             key = recipe_idx.astype(np.int64) * n_ingredients + codes
             order = np.argsort(key)

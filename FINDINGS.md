@@ -261,7 +261,8 @@ and shuffled recipes, 3 graphs):
   recipes 0.81 / 0.93 / 0.26. C falls with degree, from about 1 for rare ingredients to 0.05 for the largest hubs, which the
   nulls reproduce, so it is no evidence of hierarchy. The real network is *less* clustered than shuffled recipes: ingredients
   are spread over more groups (cuisines, dish types) that are not all linked.
-- Caveat: betweenness in this notebook uses 500 sampled pivots; the full-network comparison is not part of the report.
+- Caveat: the full-network results are not part of the report (the centralities of the full network, with 500 sampled
+  betweenness pivots, were removed from the notebook on 2026-12-30; `hubs.ipynb` has them on the backbone).
 
 ## Anti-network / taboos (owner: Lucien, `analysis/anti_network.ipynb`)
 

@@ -1,9 +1,7 @@
 """USDA FoodData Central (SR Legacy) nutrition for our ingredients: protein, fat and energy per 100 g.
 
-The data is fetched by download_data.py into data.nosynch/usda/ and read straight from the zip. Our ingredient names
-are mapped onto USDA foods by fixed rules (see match_usda) plus a short list of manual corrections (USDA_MANUAL). All
-corrections but the last block were chosen before any score was compared with Recipe1MSubs; the last block (four entries)
-came from a code review after the evaluation and is marked as such.
+Names are mapped by fixed rules (match_usda) plus manual corrections (USDA_MANUAL). All corrections but the last block
+were chosen before any score was compared with Recipe1MSubs; the last block came from a code review after the evaluation.
 """
 import re
 import zipfile
@@ -24,11 +22,9 @@ PROTEIN, FAT, ENERGY = 1003, 1004, 1008   # FoodData Central nutrient ids: prote
 EXCLUDED_CATEGORIES = {"Baby Foods", "Fast Foods", "Meals, Entrees, and Side Dishes", "American Indian/Alaska Native Foods",
                        "Restaurant Foods", "Branded Food Products Database", "Quality Control Materials", "Snacks",
                        "Breakfast Cereals"}
-# For these categories the cooked entry is preferred (dry lentils or rice have three times the protein of cooked ones,
-# and nobody cooks with the dry weight); everywhere else the raw entry.
+# categories whose cooked entry is preferred (raw everywhere else)
 COOKED_CATEGORIES = {"Legumes and Legume Products", "Cereal Grains and Pasta"}
-# USDA categories that fit each of our food groups; the food group of the ingredient (ingredient_info) is used to choose
-# between USDA foods with the same words ("almond": the nut, not the oil). Only a preference, never a filter.
+# USDA categories that fit each of our food groups (a preference, never a filter)
 COMPATIBLE = {
     "vegetable": {"Vegetables and Vegetable Products", "Legumes and Legume Products", "Spices and Herbs"},
     "fruit": {"Fruits and Fruit Juices", "Vegetables and Vegetable Products"},
@@ -41,8 +37,7 @@ COMPATIBLE = {
     "meat": {"Pork Products", "Beef Products", "Lamb, Veal, and Game Products", "Sausages and Luncheon Meats"},
     "poultry": {"Poultry Products"},
 }
-# Foods used in condiment amounts: their per-100-g nutrients say nothing about what a spoonful adds to a dish. Decided by
-# the USDA category, so butter and cream (USDA: dairy), sugars and sauces are scored; oils, lard and margarine are not.
+# foods used in condiment amounts get no score
 NO_SCORE_CATEGORIES = {"Spices and Herbs", "Fats and Oils"}
 # a word in capitals or a brand in the first part marks a branded product ("POST Bran Flakes", "Pillsbury Golden Layer ...")
 _BRAND = re.compile(r"\b(?!USDA\b)[A-Z]{3,}\b|^(?:Pillsbury|Kraft|Campbell|Keebler|Nabisco|Kellogg|Heinz)", re.ASCII)
@@ -51,10 +46,7 @@ VARIANTS = {"canned", "frozen", "dehydrated", "imitation", "substitute", "flavor
             "restaurant", "mixture", "dessert", "sweetened", "fortified", "instant", "powder", "dried", "glazed", "topping",
             "nonfat", "free", "fried", "sheep", "yolk", "spinach", "flour"}
 
-# our name -> (exact USDA description or None for "no nutrition score", reason), where the rules choose a wrong or no
-# food. Principle for the meats (the reference vectors): the raw food as sold. A generic name gets the composite of
-# retail cuts, lean and fat; a named cut its own raw entry; cured meats their cured entry; stocks the home-prepared
-# stock; seasonings, bouillon cubes and powders and other non-meats get no score.
+# our name -> (exact USDA description or None for no score, reason). Meats: the raw food as sold
 _BEEF = 'Beef, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/8" fat, all grades, raw'
 _PORK = "Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, raw"
 _LAMB = 'Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4" fat, choice, raw'
@@ -131,7 +123,7 @@ USDA_MANUAL = {
                                           "chicken seasoning", "chicken stock powder", "chicken bouillon cube",
                                           "chicken bouillon powder", "beef bouillon cube", "sucuk"]},
 }
-# Second correction pass (before any score was compared with Recipe1MSubs): the whole list of rule matches was read.
+# second correction pass (before any evaluation)
 USDA_MANUAL.update({
     "mushroom": ('Mushrooms, white, raw', 'the rules took morel'),
     "chicken liver": ('Chicken, liver, all classes, raw', 'the rules took a canned pate'),
@@ -182,7 +174,7 @@ USDA_MANUAL.update({
     "olive": ('Olives, ripe, canned (small-extra large)', 'olives'),
     "green olive": ('Olives, pickled, canned or bottled, green', 'green olives'),
 })
-# Plain foods the rules missed because of their wording (same pass, before any evaluation)
+# plain foods the rules missed (same pass)
 USDA_MANUAL.update({name: (description, "plain food, other wording") for description, names in {
     'Peppers, sweet, green, raw': ['bell pepper', 'green bell pepper'],
     'Peppers, sweet, red, raw': ['red bell pepper'],
@@ -232,7 +224,7 @@ USDA_MANUAL.update({name: (description, "plain food, other wording") for descrip
     'Alcoholic beverage, rice (sake)': ['rice wine'],
     'Sugars, granulated': ['superfine sugar', 'rock sugar'],
 }.items() for name in names})
-# Rule matches that broke the principles above (still before any evaluation)
+# rule matches that broke the principles above (before any evaluation)
 USDA_MANUAL.update({
     'red lentil': ('Lentils, mature seeds, cooked, boiled, without salt',
         'legumes are taken cooked; red lentils exist only raw'),
@@ -243,9 +235,7 @@ USDA_MANUAL.update({
     'greek yogurt': ('Yogurt, Greek, plain, whole milk',
         'whole milk like the other yogurts'),
 })
-# Post-review pass, AFTER the evaluation (code review of 2026-12-16): rule matches whose name is not in the first part of
-# the best-ranked USDA description keep that one food, chosen by fewest extra words, which picked odd varieties. Only the nutrient vectors change,
-# not which names are scored. ("roast beef" keeps the deli entry: as an ingredient it is mostly the sliced roast.)
+# post-review pass, AFTER the evaluation (code review of 2026-12-16)
 USDA_MANUAL.update({
     'zucchini': ('Squash, summer, zucchini, includes skin, raw', 'post-review: the rules took baby zucchini'),
     'bread roll': ('Rolls, dinner, plain, commercially prepared (includes brown-and-serve)',
@@ -291,18 +281,8 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
     """Map our ingredient names onto USDA foods. One row per name: fdc_id, description, how, the nutrient columns,
     n_usda (number of USDA foods behind the row) and usda_foods (their descriptions).
 
-    how: "manual" (USDA_MANUAL), "tokens" (every word of the name occurs in the USDA description), "dropped words"
-    (the same after dropping leading words one at a time, never a CLASS_WORD, as in substitutes.match_name) or
-    "unmatched". Among several foods these decide, in this order: the category fits the food group of the name
-    (COMPATIBLE; groups: name -> food_group), the name is the head of the description ("Tofu, raw, ..."), the name is
-    inside the first part of it, the preferred state (cooked for legumes and grains, raw otherwise) and no variant word
-    (canned, imitation, ...). All foods that are equal on these (varieties such as white, morel and shiitake mushroom)
-    are used together: protein, fat, energy and the two energy shares are their medians; fdc_id and description name the
-    one with the fewest extra words and the shortest description. If the name is not in the first part of the best-ranked
-    description (category fit ranks before the head checks), only that one food is used.
-    Known limits (not corrected, see FINDINGS): the state check only asks whether "raw" / "cooked" occurs, so cooked
-    entries that also say "raw" (or meats where no entry says "raw") enter the median; and the pool can hold related
-    foods, not only varieties (onion with spring onion, butter with ghee, salami with turkey salami). Manual entries are a single food. Excluded categories never match."""
+    how: "manual", "tokens", "dropped words" or "unmatched". groups: name -> food_group.
+    """
     manual = USDA_MANUAL if manual is None else manual
     groups = groups or {}
     pool = usda[~usda["category"].isin(EXCLUDED_CATEGORIES) & ~usda["description"].str.contains(_BRAND)].reset_index(drop=True)
@@ -360,9 +340,7 @@ def match_usda(names, usda: pd.DataFrame, manual: dict | None = None, groups: di
             row.update(n_usda=len(idx), usda_foods=" | ".join(sorted(pool.loc[idx, "description"])))
         rows.append(row)
     out = pd.DataFrame(rows).set_index("name")
-    # confident: matched by hand, or by all words of the name in a category that fits its food group (if known). Food
-    # groups without an entry in COMPATIBLE ("other": gelatin, baking powder, baking soda) are never confident by rule;
-    # scored: confident, has energy, and is not a condiment-weight food
+    # confident: by hand, or by all words in a category that fits the food group; scored: confident, with energy, no condiment
     fits_group = [(n not in groups) or out.at[n, "category"] in COMPATIBLE.get(groups[n], set()) for n in out.index]
     out["confident"] = (out["how"] == "manual") | ((out["how"] == "tokens") & np.array(fits_group))
     out["scored"] = out["confident"] & out["protein_share"].notna() & ~out["category"].isin(NO_SCORE_CATEGORIES)
