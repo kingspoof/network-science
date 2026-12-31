@@ -261,7 +261,8 @@ and shuffled recipes, 3 graphs):
   recipes 0.81 / 0.93 / 0.26. C falls with degree, from about 1 for rare ingredients to 0.05 for the largest hubs, which the
   nulls reproduce, so it is no evidence of hierarchy. The real network is *less* clustered than shuffled recipes: ingredients
   are spread over more groups (cuisines, dish types) that are not all linked.
-- Caveat: betweenness in this notebook uses 500 sampled pivots; the full-network comparison is not part of the report.
+- Caveat: the full-network results are not part of the report (the centralities of the full network, with 500 sampled
+  betweenness pivots, were removed from the notebook on 2026-12-30; `hubs.ipynb` has them on the backbone).
 
 ## Anti-network / taboos (owner: Lucien, `analysis/anti_network.ipynb`)
 
@@ -271,7 +272,7 @@ tail, over **all** pairs: `significant_links(tail="under")` only tests pairs tha
 pairs that never meet (significant once the expected count is above about 22). Avoided = significant and at most 10% of
 the expected shared recipes (with this many recipes small deviations are significant: butter and scallion 5,515 against
 17,780 expected).
-- 20,433 pairs (3.0%) are avoided, 7,294 of them never share a recipe. **Shuffled recipes (3 seeds): 0**, so it is no
+- 20,433 pairs (3.1%) are avoided, 7,294 of them never share a recipe. **Shuffled recipes (3 seeds): 0**, so it is no
   artefact of recipe sizes and popularity. Country labels permuted: 20,435 (the stratification then changes nothing).
 - Within countries (expected counts computed inside each country, as `stratified_expected`): 10,680 avoided (1.6%), 3,284
   never together. 41% of the pooled pairs (8,460) stay avoided: dish clashes. The other 11,973 are cuisine splits (butter
@@ -324,7 +325,7 @@ on 7,761 validation examples):
 - Caveats: one named substitute per comment (other valid ones count as misses); 29% of the examples cannot be matched;
   Recipe1M is mostly US recipes and many swaps are fats or seasonings; universal ingredients (salt, water) get weak
   suggestions; no quantities or taste. The numbers are not comparable with Jonas's meat test (percentile against equally
-  frequent meat-free candidates, popularity 0.71), only the conclusion is.
+  frequent meat-free candidates, popularity 0.72), only the conclusion is.
 
 Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case it is useful:
 - **Neighbourhood overlap finds dish context.** My first replacement method was close to your idea (overlap of

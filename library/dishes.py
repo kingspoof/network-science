@@ -1,8 +1,4 @@
-"""Dish type of a recipe, derived from the consensus communities of the backbone (analysis/communities.ipynb).
-
-recipes.pkl has no dish category, so a recipe is classified by its ingredients: it gets the community that holds most
-of them. The community labelled "sweet" (sugar, egg, butter, flour, ...) covers baking, desserts and most drinks.
-"""
+"""Dish type of a recipe: the consensus community (analysis/communities.ipynb) that holds most of its ingredients."""
 import numpy as np
 import pandas as pd
 
@@ -11,14 +7,13 @@ from library.data import ROOT
 DISH_TYPES = {0: "savoury Western", 1: "sweet", 2: "East Asia", 3: "Southeast Asia", 4: "South Asia", 5: "Americas",
               6: "West Africa"}
 PARTITION = ROOT / "analysis" / "results" / "consensus_partition.csv"
-# one typical ingredient per dish type: if communities.ipynb renumbers its communities, dish_types fails loudly
+# one typical ingredient per dish type
 MARKERS = {"savoury Western": "olive oil", "sweet": "sugar", "East Asia": "soy sauce", "Southeast Asia": "fish sauce",
            "South Asia": "garam masala", "Americas": "tortilla", "West Africa": "palm oil"}
 
 
 def dish_types(co, partition: pd.DataFrame | None = None) -> np.ndarray:
-    """Dish type of every row of co.B (a Cooccurrence): one of DISH_TYPES' values, "tie" when two communities hold
-    equally many of the recipe's ingredients, or "none" when no ingredient is in a large community.
+    """Dish type of every row of co.B: one of DISH_TYPES' values, "tie" or "none".
 
     partition: the consensus partition (columns ingredient, community); read from analysis/results by default.
     """

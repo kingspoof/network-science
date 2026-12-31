@@ -1,27 +1,8 @@
 """Meat replacements from context vectors: which meat-free ingredient is used in the contexts in which a meat is used?
 
-The context of an ingredient x in a group of recipes is its vector of PPMI values with all context ingredients y:
-PPMI(x, y) = max(0, log(observed shared recipes / expected)), where the expected count is stratified (sum over strata s
-of n_x,s * n_y,s / R_s, the strata being country x recipe length) and only pairs with expected >= 1 count (below that
-the test is meaningless, see CLAUDE.md). Context ingredients are only those allowed in meat-free cooking, so the
-omnivore and the meat-free vectors of a candidate have the same dimensions; x itself and the candidate are removed
-from every comparison.
-
-Only pairs with expected >= 5 count (CLAUDE.md asks for >= 1 as the minimum): split-half reliability of the gain across
-candidates (two disjoint halves of the recipes, mean Spearman over meats) is 0.32 at 1, 0.38 at 3, 0.42 at 5, 0.46 at 10;
-at 10 the stock control starts to fail (chopped tomato before vegetable broth). Chosen without looking at Recipe1MSubs.
-
-A candidate c takes the place of a meat m if c, cooked WITHOUT meat, appears in the contexts of m, more than c cooked
-in omnivore recipes does (omnivore cooking shows the contexts of the meat itself: lime and clove are cooked with
-the meats, whatever they replace):
     gain(m, c)        = cos(m_omni, c_free) - cos(m_omni, c_omni)
-    specificity(m, c) = gain(m, c) - mean over meats of gain(., c)             (generic fillers have none)
+    specificity(m, c) = gain(m, c) - mean over meats of gain(., c)
     rr(m, c)          = 1 / rank of m among all omnivore ingredients x ordered by cos(c_free, x_omni)
-                        (does c take the place of this meat, or of something else, e.g. oyster sauce?)
-
-Both groups are matched in size within country x length (matched_rows), otherwise the smaller group has sparser
-vectors and every cosine falls for power reasons. The null shuffles the group labels inside those strata
-(shuffled_labels) and runs the same pipeline.
 """
 from types import SimpleNamespace
 
@@ -91,13 +72,11 @@ def shuffled_labels(group, strata, usable, seed):
 
 
 def context_ppmi(B, rows, strata, targets, contexts, weights=None, min_expected=1.0, keep=None, rng=None):
-    """PPMI of every target ingredient with every context ingredient over the recipes `rows` (array of ints),
-    stratified expected counts, entries with expected < min_expected set to 0. Shape (len(targets), len(contexts)).
+    """PPMI of every target ingredient with every context ingredient over the recipes `rows`, with stratified
+    expected counts; entries with expected < min_expected are 0. Shape (len(targets), len(contexts)).
 
-    weights: optional weight per row (e.g. Poisson(1) for a bootstrap); duplicated recipes count in observed and expected.
-    keep: optional probability per target of keeping each of its recipes (thinning, needs rng); the target then behaves
-    like an ingredient that is rarer by that factor, in observed and expected counts alike.
-    An ingredient is never its own context (diagonal 0)."""
+    weights: optional weight per row. keep: optional probability per target of keeping each of its recipes (needs rng).
+    """
     w = np.ones(len(rows)) if weights is None else np.asarray(weights, dtype=float)
     Bg = B[rows]
     Bx, By = Bg[:, targets], Bg[:, contexts]
@@ -133,12 +112,10 @@ def _cosines(A, Bm, drop_a=None, drop_b=None):
 
 def replacement_scores(B, strata, omni_rows, free_rows, meats, candidates, contexts, omni_weights=None,
                        free_weights=None, min_expected=5.0, seed=0, equalise=True):
-    """gain and rr (both meats x candidates) for one pair of matched samples (see the module text).
+    """gain and rr (both meats x candidates) for one pair of matched samples.
 
-    equalise: a candidate's recipes in the larger of the two groups are thinned to the number in the smaller group
-    (gain only), so cos(m, c_free) and cos(m, c_omni) rest on equally many recipes. Without it the gain correlates with
-    log(n_free / n_omni) (0.4-0.6 for chicken): candidates used mostly without meat have sparse omnivore vectors and look
-    meat-free-specific for that reason alone. rr uses the unthinned vectors."""
+    equalise: thin a candidate's recipes in the larger group to the number in the smaller group (gain only).
+    """
     rng = np.random.default_rng(seed)
     contexts, candidates = np.asarray(contexts), np.asarray(candidates)
     pos = {c: j for j, c in enumerate(contexts)}
@@ -159,7 +136,7 @@ def replacement_scores(B, strata, omni_rows, free_rows, meats, candidates, conte
     Cf, Co = ppmi(free_rows, candidates, free_weights, keep_free), ppmi(omni_rows, candidates, omni_weights, keep_omni)
     gain = _cosines(M, Cf, drop_a=drop_m) - _cosines(M, Co, drop_a=drop_m)
 
-    # reciprocal rank: candidate c (meat-free, unthinned) against all omnivore ingredients x = meats + candidates
+    # reciprocal rank
     Cf, Co = ppmi(free_rows, candidates, free_weights), ppmi(omni_rows, candidates, omni_weights)
     X = np.vstack([M, Co])
     xpos = np.array([pos.get(i, -1) for i in np.concatenate([meats, candidates])])
@@ -177,14 +154,9 @@ def run_replacements(d, seeds=range(5), n_boot=40, n_null=20, min_meat=300, min_
                      min_expected=5.0, progress=None):
     """Context-vector replacement scores with seeds, a recipe bootstrap and the label-shuffled null (d = meat_setup).
 
-    Meats: diet "meat" with >= min_meat omnivore recipes in the matched sample of the first seed; candidates: allowed in
-    meat-free cooking with >= min_candidate recipes in BOTH groups; contexts: allowed in meat-free cooking with
-    >= min_context recipes. The sets are fixed for all replicates, so replicates are comparable.
-
-    Returns a namespace: meats, candidates (ingredient indices), gain / rr (point estimate: mean over seeds),
-    boot_gain / boot_rr (n_boot x meats x candidates; each replicate = one seed's matched sample with Poisson(1) recipe
-    weights), null_gain (n_null x meats x candidates: labels shuffled inside the country x length strata, then matched
-    and scored like the real data), n_free, n_omni (candidate recipes in the matched sample of the first seed)."""
+    Returns a namespace: meats, candidates (ingredient indices), gain / rr (mean over seeds), boot_gain / boot_rr and
+    null_gain (replicates x meats x candidates), n_free, n_omni.
+    """
     first = matched_rows(d.group, d.strata, d.usable, list(seeds)[0])
     count = {g: np.asarray(d.B[first[g]].sum(axis=0)).ravel() for g in PAIR}
     meats = np.flatnonzero(d.meat & (count["omnivore"] >= min_meat))
@@ -194,7 +166,7 @@ def run_replacements(d, seeds=range(5), n_boot=40, n_null=20, min_meat=300, min_
     tick = progress or (lambda *a: None)
 
     def score(rows, seed, weights=False):
-        rng = np.random.default_rng(777 + seed)   # one generator for both groups: independent weights
+        rng = np.random.default_rng(777 + seed)
         w = {g: rng.poisson(1.0, len(rows[g])) if weights else None for g in PAIR}
         return replacement_scores(d.B, d.strata, rows["omnivore"], rows["meat-free"], omni_weights=w["omnivore"],
                                   free_weights=w["meat-free"], seed=seed, **kw)
@@ -242,16 +214,12 @@ def _nearest_added(context, pool, k, exclude=None, chunk=500):
 
 def paired_neighbours(d, meats, candidates, k=5, min_pool=300, cap_recipes=800, cap_pool=3000, min_recipes=20,
                       n_boot=200, seed=0):
-    """Paired control for the replacements: the SAME omnivore recipes (containing the meat, in one country), looked at
-    without their meat, are matched to their k most similar meat-free recipes and to their k most similar OTHER
-    omnivore recipes containing the same meat (both pools of the same size, from the same country, similarity on
-    the meat-free-allowed ingredients). An ingredient added in the meat-free neighbours more than in the
-    omnivore neighbours is a replacement; one added equally (lime with chicken) belongs to the dish.
+    """Paired control: omnivore recipes with the meat, without it, matched to their k most similar meat-free recipes
+    and to their k most similar other omnivore recipes with the same meat (same country, same pool size).
 
-    Returns, per meat (index into d.names): a DataFrame over the candidates with columns diff (mean over recipes of
-    share added by meat-free neighbours minus share added by omnivore neighbours), low, high (95% bootstrap over recipes),
-    free, omni, and the number of recipes. Countries need min_pool meat-free usable recipes; at most cap_recipes
-    recipes per meat and country and cap_pool pool recipes."""
+    Returns, per meat: a DataFrame over the candidates with columns diff, low, high (95% bootstrap over recipes), free,
+    omni, and the number of recipes.
+    """
     rng = np.random.default_rng(seed)
     B, ok = d.B, sp.diags(d.meat_free_ok.astype(float))
     Bc = (B @ ok).tocsr()                       # only ingredients allowed in meat-free cooking
@@ -292,10 +260,9 @@ def paired_neighbours(d, meats, candidates, k=5, min_pool=300, cap_recipes=800, 
 
 
 def percentile_of_substitutes(score, meat_names, candidate_names, pairs):
-    """For every Recipe1MSubs pair (one user comment) whose original is a row and whose substitute is a column of
-    score (meats x candidates; NaN rows are skipped): the share of the other candidates that the true substitute beats
-    (ties count half). 0.5 = a random candidate, 1 = always first. pairs: output of recipe1msubs_pairs, already
-    restricted to meat -> meat-free swaps. Returns the pairs with columns 'percentile' and 'meat' (our name)."""
+    """For every Recipe1MSubs pair in score (meats x candidates): the share of the other candidates that the true
+    substitute beats (ties count half). Returns the pairs with columns 'percentile' and 'meat'.
+    """
     row = {m: i for i, m in enumerate(meat_names)}
     col = {c: j for j, c in enumerate(candidate_names)}
     use = pairs[pairs["original_ours"].isin(row) & pairs["substitute_ours"].isin(col)].copy()
@@ -338,11 +305,10 @@ def matched_percentile(score, meat_names, candidate_names, pairs, strata_of_cand
 
 
 def minimal_pairs(d, min_core=4):
-    """Minimal pairs: an omnivore recipe and a meat-free recipe of the same country that differ only by the meat (and by
-    at most one extra ingredient in the meat-free recipe). Returns (omnivore recipes with >= min_core non-meat
-    ingredients and a meat, how many of them have an identical meat-free recipe, how many have one that adds exactly
-    one ingredient (two separate counts out of the first, not nested: a recipe with both kinds of twin is in both),
-    Series of how often each (meat, added ingredient) occurs)."""
+    """Omnivore and meat-free recipes of the same country that differ only by the meat (and at most one added ingredient).
+    Returns (number of omnivore recipes, number with an identical twin, number with a one-ingredient twin,
+    Series of (meat, added ingredient) counts).
+    """
     from collections import defaultdict
     indptr, ind = d.B.indptr, d.B.indices
     items = lambda r: ind[indptr[r]:indptr[r + 1]]
@@ -374,11 +340,9 @@ def minimal_pairs(d, min_core=4):
 
 
 def cluster_bootstrap_mean(evaluated, n_boot=2000, seed=0):
-    """Mean percentile per comment and 95% interval from a bootstrap over unique (original, substitute) pairs: the
-    comments of one pair (110 users replacing chicken breast with tofu) are one score cell, not 110 independent
-    observations. Also returns the unweighted mean over the unique pairs.
-    evaluated: output of percentile_of_substitutes / matched_percentile. Returns (mean per comment, low, high,
-    mean per unique pair, number of unique pairs)."""
+    """Mean percentile per comment and 95% interval from a bootstrap over unique (original, substitute) pairs.
+    Returns (mean per comment, low, high, mean per unique pair, number of unique pairs).
+    """
     g = evaluated.groupby(["original_ours", "substitute_ours"])["percentile"].agg(["sum", "count"]).to_numpy()
     rng = np.random.default_rng(seed)
     boots = []

@@ -1,7 +1,4 @@
-"""Robustness of a network (symmetric scipy sparse adjacency matrix) to node removal.
-
-attack follows the size of the largest connected component, as a share of the original nodes, while nodes are
-removed in a given order; fractions are the shares of removed nodes at which it is evaluated."""
+"""Robustness of a network (symmetric scipy sparse adjacency matrix) to node removal."""
 import networkx as nx
 import numpy as np
 import scipy.sparse.csgraph as sp_csgraph
