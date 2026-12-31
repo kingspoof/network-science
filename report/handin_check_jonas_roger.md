@@ -12,7 +12,7 @@ Please fix or decide the points below; line numbers are as of today.
   `diets` say "drafted with Claude" in their header comments, so the declaration has to cover that.
 - [ ] **Who did what** (`whodidwhat.tex`): check your rows. Jonas's row lists the "meat paragraph in §4.7", which does
   not exist yet.
-- [ ] **Bibliography**: the EU allergen URL runs about 4.9 cm into the margin. Proposed fix: `\usepackage{xurl}` in
+- [x] **Bibliography**: the EU allergen URL runs about 4.9 cm into the margin. Proposed fix: `\usepackage{xurl}` in
   `main.tex` (shared file, so agree first).
 
 ## Jonas
@@ -56,7 +56,7 @@ Please fix or decide the points below; line numbers are as of today.
   §3.4 or here.
 - [ ] **Figure cells run separately**: `communities.ipynb` cell 50 and `signatures.ipynb` cell 46 have no execution
   count. The outputs are there, but the convention is a top-to-bottom re-run before committing.
-- [ ] **`discussion.tex:36`** "and for meat they are worse" depends on Jonas's paragraph (see above); the comment there
+- [x] **`discussion.tex:36`** "and for meat they are worse" depends on Jonas's paragraph (see above); the comment there
   already has the current 0.54 against 0.72.
 
 ## Checked and fine

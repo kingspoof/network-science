@@ -55,7 +55,7 @@ Clean build after the fixes (in a copy outside iCloud): 17 pages, no undefined r
   within countries).
 - [ ] `:68`, `:72` "PPMI" → "PPMI fit" (as in your bullets)
 - [ ] `:95` "would be expected" → "could"
-- [ ] `:60–65` the heading "The same holds for meat." prints with nothing under it; Jonas's paragraph is on no branch
+- [x] `:60–65` the heading "The same holds for meat." prints with nothing under it; Jonas's paragraph is on no branch
   (checked 30 Dec). If it doesn't come: delete heading and placeholder, tell Roger (`discussion.tex:36` "and for meat
   they are worse"), and fix `whodidwhat.tex:52`.
 

@@ -610,7 +610,7 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   vectors 0.77 [0.54, 0.90]; tofu alone 0.97 and 0.90; without tofu (34 comments, 16 pairs) context vectors 0.57
   [0.32, 0.79] include 0.5, the paired control 0.71 [0.53, 0.84] does not (suggestive only). Fat, seasoning,
   dairy and grain swaps are below chance (0.36 and 0.43). Stocks -> vegetable stock / broth work (positive control).
-  Popularity alone on the 52 tofu comments: percentile 0.82, so the raw values do not clearly beat it; among equally
+  Popularity alone on the 52 tofu comments: percentile 0.82, which the paired control clearly beats and the context vectors do not; among equally
   popular candidates context vectors 0.91 [0.69, 0.99], paired control 0.94 [0.76, 0.99], popularity 0.20
   (notebook section 4.2, added 2026-12-31).
 - **Reciprocal rank carries a modest signal beyond popularity, but its lists are not usable.** The meat is the omnivore

@@ -82,7 +82,7 @@ Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the
 | Roles (hub z ≥ 2.5; connector 0.30 < P ≤ 0.75; provincial P ≤ 0.30): 127 connector, 79 provincial, 1 kinless hub | [`breakdown.ipynb`](analysis/breakdown.ipynb) §2b |
 | Breakdown at 15%: component of 2,665, pieces of at most 8, 2,372 single ingredients; satellites 43% vs 31–32% in the configuration model; each of the five largest communities about half in the largest component at 15%; restricted backbone: shuffled recipes also break early (0.02 vs 0.10) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §1 (community table, satellite check); [`backbone_checks.ipynb`](analysis/backbone_checks.ipynb) §1 (fair comparison, degree attack columns) |
 | Allergen and animal-product removal against random (column `random draws >= observed`); 9 degree bins, top bin 65–926 (printed in §3) | [`breakdown.ipynb`](analysis/breakdown.ipynb) §3–4 |
-| **Figure 2**: targeted attack; allergen and animal-product removal | [`breakdown.ipynb`](analysis/breakdown.ipynb), figure cell before the findings → [`report/figures/breakdown_removal.pdf`](report/figures/breakdown_removal.pdf) |
+| **Figure 2**: targeted attack; allergen and animal-product removal | [`breakdown.ipynb`](analysis/breakdown.ipynb), last figure cell → [`report/figures/breakdown_removal.pdf`](report/figures/breakdown_removal.pdf) |
 
 ## 4.6 Diets
 
@@ -92,3 +92,11 @@ Numbers of 4.3, 4.4 and 5 come from the new `recipes.pkl` (from `final.db`); the
 | Dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2 |
 | Ingredients nearly absent from the omnivore backbone, degree 30–48 in the vegan one | [`diets.ipynb`](analysis/diets.ipynb) §4 |
 | **Figure 3**: dish types per diet | [`diets.ipynb`](analysis/diets.ipynb) §2, figure cell → [`report/figures/diets_dishes.pdf`](report/figures/diets_dishes.pdf) |
+
+## 4.7 Substitutes: meat paragraph
+
+| Claim | Notebook, section |
+|---|---|
+| 354 of 771 meat comments scored; percentile of the context vectors and of popularity | [`meat_replacements.ipynb`](analysis/meat_replacements.ipynb) §4 |
+| Intervals clustered by unique pair; tofu alone against equally popular candidates | [`meat_replacements.ipynb`](analysis/meat_replacements.ipynb) §4.2 |
+| Reciprocal-rank top-five lists (8 of 45 against 12) | [`meat_replacements.ipynb`](analysis/meat_replacements.ipynb) §4.3 |
