@@ -31,7 +31,7 @@ Please fix or decide the points below; line numbers are as of today.
   figure is Figure 5 now.
 - [x] **Stale TODO** `methods_network.tex:23` ("\ref to Roger's methods once labelled"): the `\ref` is there, the
   comment can go.
-- [ ] **Cleanup commit 6906f27** on `lucien-documentation` (not on main yet, commit message "trim notebook text,
+- [x] **Cleanup commit 6906f27** on `lucien-documentation` (not on main yet, commit message "trim notebook text,
   comments and unused code") also touches seven of your notebooks: backbone_checks, breakdown, diets,
   global_structure, labels, meat_companions, meat_replacements. Same cells, shorter code, identical outputs. Please
   look at the diff before it goes to main.

@@ -4,7 +4,7 @@
 \label{sec:universal}
 
 Cuisines share two broad communities and a set of hub ingredients, but few links.
-The best-connected ingredients hold the backbone together, which popularity alone can already explain, while no allergen or animal-product group does.
+The best-connected ingredients hold the backbone together, as they also do with shuffled recipes, while no allergen or animal-product group does.
 
 The backbone splits into communities more clearly than its degrees imply, with modularity 0.52 against 0.14 for 10 networks rewired with the same degrees. % src: communities sections 7 and 8 (Roger); igraph rewire, about 10 swaps per link
 Its consensus partition (Section~\ref{sec:methods_communities}) has 7 communities with at least 10 ingredients. % src: communities section 8 (Roger); 22 communities in all, breakdown cell 2. Label sec:methods_communities: Roger's 3.4
@@ -17,7 +17,7 @@ Most hubs connect the communities.
 Of the 207 hubs, 127 are connector hubs, such as garlic, onion, scallion, ginger, soy sauce and pepper. % src: breakdown section 2b (127 connector, 79 provincial, 1 kinless hub)
 Another 79 are provincial hubs with most of their links in their own community, such as olive oil, sesame oil, parsley and thyme, and one is a kinless hub with links spread over many communities. % src: breakdown section 2b
 
-Removing the best-connected ingredients breaks the backbone early, but popularity alone already does this.
+Removing the best-connected ingredients breaks the backbone early, but shuffled recipes break down early too.
 A targeted attack breaks the backbone at 15\% of the ingredients removed and its configuration model at 20\% (Figure~\ref{fig:universal_attack}a). % src: global_structure section 3; breakdown section 1
 On the restricted backbone, shuffled recipes also break down much earlier than their configuration model (0.02 against 0.10), so no particular combinations are needed for it. % src: backbone_checks section 1 (real 0.04 vs 0.18; shuffled 0.02 vs 0.10, 5 seeds; length-corrected shuffled 0.02 vs 0.16)
 The backbone loses single ingredients rather than whole cuisines.
