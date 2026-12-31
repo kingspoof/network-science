@@ -9,8 +9,8 @@ Region is the dominant factor, on top of a base of ingredients that all cuisines
 \paragraph{Structure beyond popularity.}
 This answer is based on the backbone, because the full network mostly reflects how common each ingredient is (Section~\ref{sec:structure}). % (Jonas)
 The backbone is about four times as clustered as its degrees predict. % (Jonas) src: structure.tex (0.53 vs 0.13)
-Approximately 40\% of the extra clustering still exists if the recipes are shuffled and must therefore be due to recipe size and ingredient popularity. % (Jonas) src: structure.tex (0.72 / 1.80, restricted backbone)
-The other part relates to which ingredients are used together, within a dish or within a cuisine. % (Jonas) src: structure.tex
+Among pairs expected in at least one recipe, shuffled recipes reproduce about 40\% of the extra clustering, which is therefore due to recipe sizes and ingredient popularity. % (Jonas) src: structure.tex (0.72 / 1.80, restricted backbone)
+The rest relates to which ingredients are used together, within a dish or within a cuisine. % (Jonas) src: structure.tex
 
 \paragraph{Regional cuisines.}
 Five of the seven large communities belong to a certain region, and the countries of one region have similar signatures (Sections~\ref{sec:communities} and~\ref{sec:cuisines}).
@@ -23,17 +23,16 @@ Cuisines share ingredients more than they share pairings.
 Two large communities, one savoury and one sweet, are used in all regions, but few links hold in most countries (Section~\ref{sec:universal}). % (Jonas) 72 links in at least 40 of 51 countries
 The hubs of the backbone are aromatic ingredients such as garlic and onion rather than staples, and the majority of them connect several communities (Sections~\ref{sec:hubs} and~\ref{sec:universal}). % (Lucien) src: hubs section 2; (Jonas) 127 of 207 are connector hubs
 Hubs are central in different ways: salt is linked to the best-connected ingredients, whereas sugar connects baking with Asian cooking. % (Lucien) src: hubs section 6
-Removing the hubs breaks the backbone early, but popularity alone can already explain this, and no allergen or group of animal products holds the network together. % (Jonas) src: universal_roles.tex
+Removing the hubs breaks the backbone early, but shuffled recipes break down early too, and no allergen or group of animal products holds the network together. % (Jonas) src: universal_roles.tex
 
 \paragraph{Dietary categories.}
-Diet mainly changes what is cooked rather than how the ingredients are connected (Section~\ref{sec:diets}). % (Jonas)
 The networks of vegan, vegetarian, pescatarian and omnivore recipes all have a similar structure, but the types of dishes vary. % (Jonas) src: diets.tex, Table 2
 Vegetarian recipes are mainly sweet, omnivore recipes mainly savoury Western, and pescatarian recipes often East Asian. % (Jonas) src: diets.tex (65%, 61%, 36%)
-Diet therefore partly follows the other two dimensions, the type of dish and the region. % interpretation
+Differences between diets are therefore partly differences between kinds of dishes and between regions. % interpretation
 
 \paragraph{Substitutes.}
 The position of an ingredient within the network describes the context it is cooked in, but does not indicate what could replace it (Section~\ref{sec:substitutes}). % (Lucien)
-Ingredients with similar neighbours are hardly better substitutes than popular ones, and for meat they are worse. % (Lucien) hit@10 9.8% vs 9.1%; (Jonas) meat: FINDINGS, context 0.54 vs popularity 0.72
+Ingredients with similar neighbours are hardly better substitutes than popular ones, and for meat they do no better. % (Lucien) hit@10 9.8% vs 9.1%; (Jonas) meat: FINDINGS, context 0.54 vs popularity 0.72
 The similarity of neighbours becomes useful only in combination with the similarity of names. % (Lucien) hit@10: name 13.5%, role + name 24.7%
 However, the network does well at completing a recipe: a removed ingredient is among its top ten suggestions in about half of the cases. % (Lucien) tempered score 48.9%, popularity 32.8%
 
@@ -46,7 +45,7 @@ The translation of ingredient names and the assignment of diet, food group and a
 A hand check of 200 ingredients found no errors in these labels, while consistency checks revealed 25 wrongly labelled ingredients, which make up only 0.21\% of the ingredient mentions and were left unchanged. % (Lucien) src: dataset_stats section 4 (11 wrong diets, 14 wrong allergens)
 There are also limitations inherent in each analysis.
 The region of origin is determined from our own recipes, which favours it over food group and diet. % src: communities section 5
-Our removal experiments do not allow cooks to substitute a missing ingredient. % (Jonas) src: universal_roles.tex
+Our removal experiments assume that cooks do not replace a missing ingredient. % (Jonas) src: universal_roles.tex
 The test of substitutes relies on comments on mostly American recipes, which name only one valid choice each. % (Lucien) Recipe1MSubs
 
 \paragraph{Outlook.}
