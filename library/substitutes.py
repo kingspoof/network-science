@@ -1,12 +1,6 @@
 """Recipe1MSubs: ingredient substitution pairs from user comments (Fatemi et al. 2023, arXiv:2302.07960).
 
-External ground truth for the meat replacements. download_data.py fetches the three files (train / val / test) into
-data.nosynch/recipe1msubs/ and checks their SHA-256 sums. Licence CC BY-NC 4.0: use with attribution, do not
-redistribute the raw pairs (data.nosynch/ is git-ignored; commit only aggregated counts).
-
-Each entry is one recipe of Recipe1M (mostly US sites) with one substitution (original, substitute) that a user
-reported in a comment. Names are Recipe1M's (e.g. "boneless_skinless_chicken_breast"); recipe1msubs_pairs maps them
-onto our ingredient names, and every step of that mapping is recorded in the result.
+Licence CC BY-NC 4.0: do not redistribute the raw pairs (data.nosynch/ is git-ignored; commit only aggregated counts).
 """
 import pickle
 
@@ -29,17 +23,14 @@ MANUAL_MATCHES = {
     "beef_mince": ("ground beef", "minced beef; dropping 'beef' would match 'mince'"),
 }
 
-# match_name never reduces a name to one of these bare nouns by dropping words: "halibut steak" is not beef, "turkey
-# cutlet" is not a cutlet of any meat, "chili powder" is not a powder.
+# bare nouns that match_name never reduces a name to
 GENERIC_HEADS = {"powder", "slice", "roast", "mince", "cutlet", "tenderloin", "fillet", "steak", "bone", "seasoning",
                  "meat", "drumstick", "suet"}
-# ... and never drops a word that changes what the ingredient is: "soy sausage" is not a sausage, "vegetable suet" no suet,
-# "dairy free cheese" is not cheese, "almond flour" is not flour. State words (fresh, dried, low fat, ...) are dropped.
+# words that match_name never drops
 CLASS_WORDS = {"soy", "veggie", "vegetable", "vegetarian", "vegan", "meatless", "imitation", "mock", "faux", "plant",
                "gluten", "dairy", "lactose", "nut", "egg", "meat", "almond", "coconut", "cashew", "oat"}
 
-# Meat families of the originals, by whole word in our ingredient name ("ham" does not match "hamburger").
-# Checked in this order: "ground turkey" is minced meat, "chicken sausage" chicken.
+# meat families of the originals, by whole word, checked in this order
 MEAT_FAMILIES = [
     ("minced meat", ("ground", "mince", "minced")),
     ("chicken / turkey", ("chicken", "turkey")),
@@ -85,11 +76,7 @@ def _forms(name):
 
 def match_name(raw: str, ours: set, synonyms=()) -> tuple:
     """Map a Recipe1M name onto our ingredient names: (our name or None, how).
-
-    how: "manual" (MANUAL_MATCHES), "exact" (after '_' -> ' ' and lower case, or a singular form), "synonym" (via a
-    Recipe1M synonym of the original), or "dropped words" (leading words dropped one at a time, e.g.
-    "lean ground beef" -> "ground beef"; the head of an English noun phrase is at its end). Words that change the
-    ingredient (CLASS_WORDS) are never dropped, and a name is never reduced to a bare generic noun (GENERIC_HEADS).
+    how: "manual", "exact", "synonym" or "dropped words".
     """
     if raw in MANUAL_MATCHES:
         return MANUAL_MATCHES[raw][0], "manual"

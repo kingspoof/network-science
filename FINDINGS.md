@@ -261,7 +261,8 @@ and shuffled recipes, 3 graphs):
   recipes 0.81 / 0.93 / 0.26. C falls with degree, from about 1 for rare ingredients to 0.05 for the largest hubs, which the
   nulls reproduce, so it is no evidence of hierarchy. The real network is *less* clustered than shuffled recipes: ingredients
   are spread over more groups (cuisines, dish types) that are not all linked.
-- Caveat: betweenness in this notebook uses 500 sampled pivots; the full-network comparison is not part of the report.
+- Caveat: the full-network results are not part of the report (the centralities of the full network, with 500 sampled
+  betweenness pivots, were removed from the notebook on 2026-12-30; `hubs.ipynb` has them on the backbone).
 
 ## Anti-network / taboos (owner: Lucien, `analysis/anti_network.ipynb`)
 
@@ -271,7 +272,7 @@ tail, over **all** pairs: `significant_links(tail="under")` only tests pairs tha
 pairs that never meet (significant once the expected count is above about 22). Avoided = significant and at most 10% of
 the expected shared recipes (with this many recipes small deviations are significant: butter and scallion 5,515 against
 17,780 expected).
-- 20,433 pairs (3.0%) are avoided, 7,294 of them never share a recipe. **Shuffled recipes (3 seeds): 0**, so it is no
+- 20,433 pairs (3.1%) are avoided, 7,294 of them never share a recipe. **Shuffled recipes (3 seeds): 0**, so it is no
   artefact of recipe sizes and popularity. Country labels permuted: 20,435 (the stratification then changes nothing).
 - Within countries (expected counts computed inside each country, as `stratified_expected`): 10,680 avoided (1.6%), 3,284
   never together. 41% of the pooled pairs (8,460) stay avoided: dish clashes. The other 11,973 are cuisine splits (butter
@@ -324,7 +325,7 @@ on 7,761 validation examples):
 - Caveats: one named substitute per comment (other valid ones count as misses); 29% of the examples cannot be matched;
   Recipe1M is mostly US recipes and many swaps are fats or seasonings; universal ingredients (salt, water) get weak
   suggestions; no quantities or taste. The numbers are not comparable with Jonas's meat test (percentile against equally
-  frequent meat-free candidates, popularity 0.71), only the conclusion is.
+  frequent meat-free candidates, popularity 0.72), only the conclusion is.
 
 Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case it is useful:
 - **Neighbourhood overlap finds dish context.** My first replacement method was close to your idea (overlap of
@@ -332,8 +333,8 @@ Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case
   the same meats, so they share the meat's context. Subtracting the candidate's own context in the group where the
   original is present removed them (`library.replacement_scores`).
 - **Test against a popularity baseline.** Against what users actually substituted (Recipe1MSubs, see the data source
-  note under Open questions) the number of recipes of the candidate alone scored 0.71 (0.5 = chance); our best context
-  method scored 0.53. `library.replacements.matched_percentile` compares the true substitute only with equally popular
+  note under Open questions) the number of recipes of the candidate alone scored 0.72 (0.5 = chance); the context-vector
+  gain scored 0.54. `library.replacements.matched_percentile` compares the true substitute only with equally popular
   candidates.
 - **Candidates**: ingredients allowed in the target diet with at least 200 recipes in each of the two groups compared
   (below that the context is empty), thinned to equal recipe counts in both groups; PPMI with stratified expected
@@ -554,23 +555,20 @@ and the notebooks.
   evidence that the corrected companions hold, red wine 27 of 29 countries), the Recipe1MSubs test and its bootstrap
   intervals (the external check of the network method).
 - **Not in the report unless needed** (at most one sentence under limitations): paired control (E, §2), minimal pairs
-  (A, §3), nutrition similarity (§6), the independent dish classifier and its kappa (§3.1 of `meat_companions`), the
+  (A, §3), the independent dish classifier and its kappa (§3.1 of `meat_companions`), the
   drink-like and threshold checks. Tofu is recovered by the context vectors too (0.90), so dropping E loses no claim.
 - **Code cleanup at the end, not now:** once the report text is final, notebook sections and library code that no
-  report claim uses can be removed (candidates: `meat_replacements` §2, §3, §6; `library/nutrition.py` together with
-  the USDA download in `download_data.py` and `inflect` in `requirements.txt`; unused parts of
-  `library/replacements.py`). Before removing anything: check that no other notebook imports it, and update the
+  report claim uses can be removed (candidates: `meat_replacements` §2, §3; unused parts of
+  `library/replacements.py`; the nutrition comparison is already removed). Before removing anything: check that no other notebook imports it, and update the
   numbers here. Until then everything stays, because the numbers in this file come from it.
 - **Text cleanup at the end, in the same pass** (only Jonas's notebooks; others decide for theirs): the notebooks
   hold about 9,700 words of explanation, much of it repeated in the notebook's findings table, in this file and later
   in the report. The interpretation belongs in the report; the notebooks are its evidence. (The tutors' solution
   notebooks explain a lot because they *are* the report there; we have a separate report, so their style shows how
   to write the interpretation, not where to put it.) Planned:
-  - per section only the question, the method in one or two sentences, the null model and a one-line verdict;
-  - text of removed sections goes with their code; the history of earlier versions shrinks to one sentence where it
-    is the lesson (the degree ratio, `meat_companions` §1.5);
-  - the findings table at the end of a notebook keeps only the claims the report uses, with their numbers; long
-    caveats stay here only;
+  - per section only the question, the method in one or two sentences and the null model. No interpretation,
+    verdicts or hand-written findings tables (Jonas, 2026-12-31): those belong in the report and in this file;
+  - text of removed sections goes with their code;
   - finally one check that every number in the report appears in a notebook output.
   Order: report text final, then code cleanup, then text cleanup. Markdown changes need no re-run; removed code does.
 
@@ -612,17 +610,15 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   vectors 0.77 [0.54, 0.90]; tofu alone 0.97 and 0.90; without tofu (34 comments, 16 pairs) context vectors 0.57
   [0.32, 0.79] include 0.5, the paired control 0.71 [0.53, 0.84] does not (suggestive only). Fat, seasoning,
   dairy and grain swaps are below chance (0.36 and 0.43). Stocks -> vegetable stock / broth work (positive control).
+  Popularity alone on the 52 tofu comments: percentile 0.82, which the paired control clearly beats and the context vectors do not; among equally
+  popular candidates context vectors 0.91 [0.69, 0.99], paired control 0.94 [0.76, 0.99], popularity 0.20
+  (notebook section 4.2, added 2026-12-31).
 - **Reciprocal rank carries a modest signal beyond popularity, but its lists are not usable.** The meat is the omnivore
   ingredient whose contexts the candidate occupies; against equally popular candidates 0.63 [0.57, 0.68] (popularity
   alone 0.51), for every kind of substitute. But its top five per meat are dish partners (chicken breast: cucumber, red
   onion, lemon juice; beef: carrot, vinegar; lamb: mint, parsley), and over 9 named meats only 8 of 45 top-five slots
   are substitutes reported in Recipe1MSubs, against 12 for the five most popular candidates (notebook section 4.3).
   Tofu and stocks are the only clear recoveries.
-  The advantage holds on the 282 comments of section 6 (candidates with a nutrition score): +0.13 [0.03, 0.24] over
-  popularity with the deciles of all 469 candidates (rules-only matching: +0.11 [0.00, 0.21]). Deciles recomputed on
-  the scored candidates only (about 29 per decile) give +0.18 [0.08, 0.29] with the manual matching but +0.06
-  [-0.01, 0.15] with the rules-only matching. There the reciprocal rank scores 0.64 in both, and it is the baseline
-  that moves: popularity alone scores 0.47 with the manual matching and 0.58 rules only.
 - **Few confident replacements.** Context vectors pass the null-calibrated filter for 28 (meat, candidate) cells in 17 of
   87 meats (chicken breast -> tofu; beef steak -> silken tofu). The paired control returns what
   meat-free cooking uses in general (olive oil, zucchini, eggplant, egg) for every meat. The two methods barely agree
@@ -635,29 +631,10 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   be scored because the substitute is too rare in our data ("vegetarian ground meat", 46 comments, and tempeh). Many
   comments are fat or seasoning swaps, not protein replacements.
 
-**Nutrition as an outside comparison (`meat_replacements.ipynb` section 6).** Candidates ranked by how close they are to
-the meat in protein share, fat share and protein per 100 g (USDA), with no recipes and no protein cut-off. All methods
-are compared on the 282 comments (178 unique pairs) that every one of them can score. The main comparison was fixed
-before the run; four matching corrections and the second popularity-matched measure came from a code review after it.
-- **Nutrition similarity does not beat popularity:** 0.58 [0.50, 0.67] against 0.74 [0.70, 0.77], difference
-  -0.16 [-0.24, -0.08]. Without the four post-review corrections the same (-0.16); without any manual matching
-  correction -0.13 [-0.21, -0.06] (268 comments).
-- **No method beats popularity here:** reciprocal rank ties it (+0.01 [-0.04, 0.05]), context-vector gain -0.19, paired
-  control -0.20. Against equally popular candidates (deciles of all 469) the reciprocal rank keeps its advantage
-  (+0.13, see above).
-- **Its lists are mostly cheese and egg**, which resemble meat in protein and fat. For nine named meats, 3 of 45
-  top-five foods are a reported substitute (tofu each time; popularity: 11). Names that map to the same USDA food
-  (mozzarella / mozzarella cheese / pizza cheese) are counted as one food; counted by name it is 1 of 45.
-- **Legume substitutes (tofu, beans; 80 comments, 27 pairs):** nutrition 0.89 [0.79, 0.95], paired control 0.87
-  [0.72, 0.95], reciprocal rank 0.80 [0.63, 0.88], C gain 0.78, popularity 0.74; against equally popular candidates (deciles of all 469)
-  nutrition 0.90, paired control 0.87, popularity 0.41. A nutrient table finds them about as well as the network.
-  This split was added after the fact, with no paired test, and the intervals overlap.
-- Caveats: 69 of 87 meats and 290 of 469 candidates have a score. 60 and 132 of them were matched by hand
-  (AI-assisted), and no person has checked the matching yet. The USDA categories "Spices and Herbs" and "Fats and
-  Oils" get no score (oils, lard, margarine); butter, cream, sugars and sauces are scored, because USDA files them
-  elsewhere. Known limits of the rules, not corrected (second review): cooked entries can enter a "raw" median (apple;
-  pork sausage, a reference meat), and a median can pool related foods (onion with spring onion, butter with ghee,
-  salami with turkey salami). The conclusion is the same with the rules alone and with the manual matching.
+**Nutrition similarity, tried and removed (2026-12-31).** Ranking candidates by protein share, fat share and protein per
+100 g (USDA SR Legacy) did not beat popularity on the 282 comments every method could score: 0.58 [0.50, 0.67] against
+0.74 [0.70, 0.77]. Its lists were mostly cheese and egg; on tofu and bean substitutes it reached 0.89 [0.79, 0.95]. The
+matching was never checked by a person. The report does not use it, so the code was removed (it is in the git history).
 
 Robustness: independent dish classifier (food groups only, kappa 0.75 / 0.46): 17/20 companions; without drink-like
 recipes 20/20; length bins 17-20 of 20; the pairing change is stable across thresholds.
@@ -726,9 +703,6 @@ a blood sausage, is vegetarian); ORs describe co-use, not causes.
   `library.recipe1msubs_pairs(info)` maps its names onto ours and records how each name was matched (exact, synonym,
   dropped words, manual correction in `library.substitutes.MANUAL_MATCHES`); 771 of its swaps replace a meat by a
   vegan or vegetarian ingredient. It is external ground truth for anything about substitutes, not only meat.
-- **New data source (Jonas): USDA FoodData Central, SR Legacy** (public domain), protein, fat and energy per 100 g.
-  `python download_data.py` fetches it into `data.nosynch/usda/` (SHA-256 checked), and `library.match_usda` maps our
-  ingredient names onto it. **Run `pip install -r requirements.txt` again:** the matching needs `inflect`.
 - Jonas's parts, to discuss:
   - Done (Jonas): meat companions (`meat_companions.ipynb`), now with Mantel-Haenszel odds ratios within country x recipe length
     instead of backbone degrees, and meat replacements (`meat_replacements.ipynb`), tested against Recipe1MSubs (see

@@ -26,7 +26,7 @@ Sections follow the question, not the person. 7,000-8,500 words in total.
 | 4.4 | Regional: cuisines | Signatures and cuisine map (a continuum); half the links come from mixing cuisines, yet the structure survives | cuisine map | Roger (+ Jonas) | 900 |
 | 4.5 | Shared hubs and robustness | Thin universal layer: 2 functional communities, 54 near-universal links, connector hubs; hubs, not cuisines, hold the backbone together | attack curves / roles | Jonas (+ Roger) | 600 |
 | 4.6 | Diets | Diet barely organises the network: same structure without meat, different dishes (NMI with diet lowest); ends with one sentence pointing to 4.7 for meat replacements | dish mix | Jonas (+ Roger) | 700 |
-| 4.7 | Substitutes: what a network role can and cannot tell | Two independent tests agree: a network role describes the context an ingredient is cooked in, not what replaces it. All substitutions (Lucien): similar partners alone barely beat popularity and return companions (hit@10 9.8% vs 9.1%, 7,671 substitutions); name embeddings help (24.7%). Meat (Jonas, own paragraph and file): context methods below popularity (0.53 vs 0.71), dish partners, tofu the exception. To complete a recipe, popularity-tempered co-occurrence works best (hit@10 48.9%); avoided pairs if finished | hit@k by method | Lucien (+ Jonas) | 600 |
+| 4.7 | Substitutes: what a network role can and cannot tell | Two independent tests agree: a network role describes the context an ingredient is cooked in, not what replaces it. All substitutions (Lucien): similar partners alone barely beat popularity and return companions (hit@10 9.8% vs 9.1%, 7,671 substitutions); name embeddings help (24.7%). Meat (Jonas, own paragraph and file): context-vector gain below popularity (0.54 vs 0.72), dish partners, tofu the exception. To complete a recipe, popularity-tempered co-occurrence works best (hit@10 48.9%); avoided pairs if finished | hit@k by method | Lucien (+ Jonas) | 600 |
 | 5 | Discussion | Answer to the research question; limitations (US ground truth, AI labels, Japan share, no duplicate detection, one website per country) | – | Roger | 700 |
 
 "(+ name)": the section also uses that person's results; they check those sentences. Methods 3.1-3.4 each in their own
@@ -36,7 +36,7 @@ file, written by whoever built the method; a method used in one analysis only ge
 meat" (in his own file, e.g. `substitutes_meat.tex`, included in 4.7), then the shared conclusion: two methods on two
 sets of substitutions agree, which is stronger than either alone. Elsewhere only pointers: 4.6 ends with one sentence
 pointing to 4.7; the discussion uses it in one sentence for the research question. Name the difference: popularity is a
-strong baseline for meat (0.71, meat-free candidates only, percentile) and a weak one for all substitutions (9.1% hit@10,
+strong baseline for meat (0.72, meat-free candidates only, percentile) and a weak one for all substitutions (9.1% hit@10,
 all ingredients ranked), so only the conclusion is comparable, not the numbers.
 
 Per person: Jonas 2,500, Roger 2,650, Lucien 2,450 words (7,600 in total).

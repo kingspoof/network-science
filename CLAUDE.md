@@ -42,4 +42,4 @@ Ingredient co-occurrence network analysis. Read `FINDINGS.md` for results so far
 - Commit notebooks with their outputs (plots and tables are the results). Re-run the notebook top to bottom before committing so the outputs match the code. Each person edits only their own notebook, which avoids merge conflicts.
 - Put heavy results in small CSVs under `analysis/results/`, and a short summary with caveats in `FINDINGS.md`.
 - Before merging, have another Claude/person review the branch (`/code-review`).
-- Notebook style: short markdown question per section, small code cells, a findings table at the end.
+- Notebook style: short markdown question per section, small code cells.

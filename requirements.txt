@@ -29,7 +29,6 @@ httpcore==1.0.9
 httpx==0.28.1
 idna==3.20
 igraph==1.0.0
-inflect==7.6.0
 ipykernel==7.4.0
 ipython==9.18.1
 ipython_pygments_lexers==1.1.1

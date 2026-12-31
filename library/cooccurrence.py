@@ -11,11 +11,7 @@ from scipy.stats import poisson
 
 
 def shared_recipes(B: sp.spmatrix) -> sp.coo_matrix:
-    """Number of shared recipes of every ingredient pair, from a recipe x ingredient incidence matrix B.
-
-    B.T @ B is the same as adding a clique per recipe, but done in one sparse multiplication.
-    Only the upper triangle is kept, which also drops the diagonal (self loops).
-    """
+    """Number of shared recipes of every ingredient pair (upper triangle), from a recipe x ingredient matrix B."""
     return sp.triu(B.T @ B, k=1).tocoo()
 
 
@@ -30,11 +26,7 @@ def cooccurrence_graph(names: np.ndarray, W: sp.coo_matrix) -> nx.Graph:
 def significant_links(shared: np.ndarray, expected: np.ndarray, n_ingredients: int, level: float = 0.01,
                       tail: str = "over") -> np.ndarray:
     """True for every ingredient pair that shares significantly more (tail="over") or fewer (tail="under")
-    recipes than expected.
-
-    Poisson approximation of the hypergeometric test, Bonferroni-corrected over all ingredient pairs.
-    Only pairs that share at least one recipe are tested, so "under" cannot see pairs that never co-occur.
-    Pairs of rare ingredients have expected counts far below 1 and are practically never significant "under".
+    recipes than expected. Poisson approximation, Bonferroni over all pairs; only pairs that share a recipe are tested.
     """
     p = poisson.sf(shared - 1, expected) if tail == "over" else poisson.cdf(shared, expected)
     return p < level / (n_ingredients * (n_ingredients - 1) / 2)
@@ -89,18 +81,13 @@ class Cooccurrence:
         self.W = shared_recipes(B)
 
     def expected(self, factor: float = 1.0) -> np.ndarray:
-        """Shared recipes of every pair in W if ingredients were placed in recipes independently: n_i * n_j / R.
-
-        factor scales this, e.g. to account for long recipes making any pair more likely to co-occur.
-        """
+        """Expected shared recipes of every pair in W: factor * n_i * n_j / R."""
         return factor * self.n[self.W.row] * self.n[self.W.col] / self.R
 
     def stratified_expected(self, labels: np.ndarray) -> np.ndarray:
-        """Expected shared recipes of every pair in W if ingredients were placed independently WITHIN each group:
-        sum over groups g of n_i,g * n_j,g / R_g. labels: one group (e.g. country) per row of B.
-
-        Pairs that are only frequent together because both belong to the same groups (e.g. cuisines) are then no
-        longer more frequent than expected."""
+        """Expected shared recipes of every pair in W within groups: sum over g of n_i,g * n_j,g / R_g.
+        labels: one group (e.g. country) per row of B.
+        """
         labels = np.asarray(labels)
         if len(labels) != self.B.shape[0] or pd.isna(labels).any():
             raise ValueError("labels needs one group per recipe (row of B) and no missing values; map them to e.g. ''")
@@ -129,11 +116,9 @@ class Cooccurrence:
                   min_expected: float | None = None, seed: int | None = None) -> np.ndarray:
         """Boolean mask over the pairs in W: the k pairs with the smallest p-values.
 
-        With k = significant_links().sum() this is the backbone. Choosing the same k in a null model compares
-        networks of equal size, whatever the significance level (in a null model almost nothing is significant).
-        min_expected: only pairs with at least this expected count compete. In a null model the smallest p-values
-        otherwise go to rare ingredients that meet once by chance (expected << 1), where the test is meaningless.
-        seed: break ties between equal p-values at random (default: by storage order)."""
+        min_expected: only pairs with at least this expected count compete.
+        seed: break ties between equal p-values at random (default: by storage order).
+        """
         logp = self.log_pvalues(factor, expected)
         eligible = np.ones(len(logp), dtype=bool)
         if min_expected is not None:
@@ -164,10 +149,7 @@ class Cooccurrence:
         return cooccurrence_graph(self.names, self.W)
 
     def network(self, keep: np.ndarray, weighted: bool = True) -> nx.Graph:
-        """Graph of the pairs in W selected by the mask keep, restricted to its largest connected component.
-
-        Weighted by the number of shared recipes, unless weighted=False.
-        """
+        """Graph of the pairs in W selected by keep, restricted to its largest connected component (weighted unless weighted=False)."""
         G = nx.Graph()
         a, b = self.names[self.W.row[keep]], self.names[self.W.col[keep]]
         if weighted:
