@@ -333,8 +333,8 @@ Note from Jonas (meat replacements, `analysis/meat_replacements.ipynb`), in case
   the same meats, so they share the meat's context. Subtracting the candidate's own context in the group where the
   original is present removed them (`library.replacement_scores`).
 - **Test against a popularity baseline.** Against what users actually substituted (Recipe1MSubs, see the data source
-  note under Open questions) the number of recipes of the candidate alone scored 0.71 (0.5 = chance); our best context
-  method scored 0.53. `library.replacements.matched_percentile` compares the true substitute only with equally popular
+  note under Open questions) the number of recipes of the candidate alone scored 0.72 (0.5 = chance); the context-vector
+  gain scored 0.54. `library.replacements.matched_percentile` compares the true substitute only with equally popular
   candidates.
 - **Candidates**: ingredients allowed in the target diet with at least 200 recipes in each of the two groups compared
   (below that the context is empty), thinned to equal recipe counts in both groups; PPMI with stratified expected
@@ -567,11 +567,9 @@ and the notebooks.
   in the report. The interpretation belongs in the report; the notebooks are its evidence. (The tutors' solution
   notebooks explain a lot because they *are* the report there; we have a separate report, so their style shows how
   to write the interpretation, not where to put it.) Planned:
-  - per section only the question, the method in one or two sentences, the null model and a one-line verdict;
-  - text of removed sections goes with their code; the history of earlier versions shrinks to one sentence where it
-    is the lesson (the degree ratio, `meat_companions` §1.5);
-  - the findings table at the end of a notebook keeps only the claims the report uses, with their numbers; long
-    caveats stay here only;
+  - per section only the question, the method in one or two sentences and the null model. No interpretation,
+    verdicts or hand-written findings tables (Jonas, 2026-12-31): those belong in the report and in this file;
+  - text of removed sections goes with their code;
   - finally one check that every number in the report appears in a notebook output.
   Order: report text final, then code cleanup, then text cleanup. Markdown changes need no re-run; removed code does.
 
@@ -613,6 +611,9 @@ intervals are bootstrapped over unique (original, substitute) pairs.
   vectors 0.77 [0.54, 0.90]; tofu alone 0.97 and 0.90; without tofu (34 comments, 16 pairs) context vectors 0.57
   [0.32, 0.79] include 0.5, the paired control 0.71 [0.53, 0.84] does not (suggestive only). Fat, seasoning,
   dairy and grain swaps are below chance (0.36 and 0.43). Stocks -> vegetable stock / broth work (positive control).
+  Popularity alone on the 52 tofu comments: percentile 0.82, so the raw values do not clearly beat it; among equally
+  popular candidates context vectors 0.91 [0.69, 0.99], paired control 0.94 [0.76, 0.99], popularity 0.20
+  (notebook section 4.2, added 2026-12-31).
 - **Reciprocal rank carries a modest signal beyond popularity, but its lists are not usable.** The meat is the omnivore
   ingredient whose contexts the candidate occupies; against equally popular candidates 0.63 [0.57, 0.68] (popularity
   alone 0.51), for every kind of substitute. But its top five per meat are dish partners (chicken breast: cucumber, red

@@ -17,7 +17,7 @@ Please fix or decide the points below; line numbers are as of today.
 
 ## Jonas
 
-- [ ] **Meat paragraph in §4.7** (`substitutions.tex:60`): only the heading "The same holds for meat." and placeholder
+- [x] **Meat paragraph in §4.7** (`substitutions.tex:60`): only the heading "The same holds for meat." and placeholder
   comments exist, so the heading prints with nothing under it. It is on no branch (checked 30 Dec).
   Current numbers in `meat_replacements.ipynb`: context-vector gain 0.54 [0.46, 0.62] against popularity 0.72
   [0.68, 0.76], as in your entry at `FINDINGS.md:608–609`. The older 0.53 against 0.71 is still in the placeholder
@@ -25,11 +25,11 @@ Please fix or decide the points below; line numbers are as of today.
   "C reciprocal rank" (0.71) is level with popularity (0.72), so "worse than popularity" is clear only for C gain.
   If the paragraph does not come, the heading goes, and so do `discussion.tex:36` ("and for meat they are worse") and
   `whodidwhat.tex:52`.
-- [ ] **`methods_network.tex:32` "about 0.19"**: not printed in any notebook (read off the breakdown figure). Recomputed
+- [x] **`methods_network.tex:32` "about 0.19"**: not printed in any notebook (read off the breakdown figure). Recomputed
   from the curve: the largest component is still 11% of the network at 0.19 and 1.6% at 0.20, so "about 0.20" fits
   better (or print the value in `breakdown.ipynb`). The comment on that line still says "Figure 2a"; the breakdown
   figure is Figure 5 now.
-- [ ] **Stale TODO** `methods_network.tex:23` ("\ref to Roger's methods once labelled"): the `\ref` is there, the
+- [x] **Stale TODO** `methods_network.tex:23` ("\ref to Roger's methods once labelled"): the `\ref` is there, the
   comment can go.
 - [ ] **Cleanup commit 6906f27** on `lucien-documentation` (not on main yet, commit message "trim notebook text,
   comments and unused code") also touches seven of your notebooks: backbone_checks, breakdown, diets,

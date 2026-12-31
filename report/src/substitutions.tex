@@ -58,11 +58,7 @@ role + name + 0.1 fit & 6.9 & 14.7 & 26.9 & 0.136 \\
 % src (figure): substitution.ipynb, cell "Figure for the report: benchmark hit@k" (writes report/figures/substitution_hit_at_k.pdf)
 
 \paragraph{The same holds for meat.}
-% Jonas: own paragraph, own file, e.g. \input{src/substitutes_meat}. Numbers are his (meat_replacements.ipynb, FINDINGS "Meat companions and replacements").
-% TODO: Pull jonas information here
-%- context methods rank the true meat replacement below popularity (0.53 against 0.71, 0.5 = chance) and return dish partners; tofu is the exception
-  % src: FINDINGS, Substitutes note from Jonas. TODO Jonas: wording of the measure (percentile among meat-free candidates), confirm numbers
-%- two methods on two sets of substitutions reach the same conclusion, which is stronger than either alone; only the conclusion is comparable, not the numbers, since popularity is a strong baseline for meat (meat-free candidates only) and a weak one for all substitutions (all ingredients ranked)
+\input{src/substitutes_meat}
 
 \paragraph{What the network is good for: completing a recipe.}
 What the network can help with on the other hand is completing a recipe. After removing an ingredient, the tempered score presents the original ingredient within the top 10 candidates in 48.9\% of test recipes. Popularity finds the original ingredient in 32.8\% of recipes, PPMI in 8.1\% and the name embeddings in 2.6\%.
