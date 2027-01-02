@@ -11,7 +11,7 @@ For each substitution, we check how high the substitute ranks among all candidat
 With the shift score, the substitute reaches 0.54 on average, no clear improvement on the 0.5 expected by chance, while ranking by popularity alone reaches 0.72. % src: section 4.2, intervals clustered by unique pair
 Tofu is an exception. Compared with equally popular candidates, tofu reaches 0.91 and popularity only 0.20. However, we looked at tofu separately only after seeing the results. % src: section 4.2, tofu alone, popularity-matched, 52 comments, post hoc
 
-A second score, the ranking score, works differently. For a candidate such as tofu, we order all ingredients of meat recipes by how similar their partners are to those of tofu in meat-free recipes. The higher chicken comes in this order, the better tofu scores as a replacement for chicken.
+A second score, the ranking score, works differently. For a candidate such as tofu, we order all meats and candidates, as used in meat recipes, by how similar their partners are to those of tofu in meat-free recipes. The higher chicken comes in this order, the better tofu scores as a replacement for chicken.
 On the same test, the ranking score does better and reaches 0.71, about the same as popularity. % src: sections 4 and 4.2, "C reciprocal rank", percentile and popularity-matched
 Its suggestions are still not usable.
 Of its top five suggestions for nine common meats, only 8 of 45 were named by users even once. % src: section 4.3

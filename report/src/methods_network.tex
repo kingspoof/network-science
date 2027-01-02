@@ -14,7 +14,7 @@ To keep only the links that popularity does not explain, we build a statisticall
 If ingredients were placed in recipes independently, ingredients $i$ and $j$ would share $n_i n_j / R$ recipes, where $n_i$ is the number of recipes containing $i$ and $R = 936{,}212$ the number of recipes. % src: library/cooccurrence.py (expected)
 A link is kept if the observed number is significantly larger under a Poisson test, at level 0.01 with a Bonferroni correction over all $N(N-1)/2$ ingredient pairs. % src: library/cooccurrence.py (significant_links); CLAUDE.md
 This differs from \citet{tumminello2011validated}, who use a hypergeometric test and, in their full method, also account for the degrees of the other node set, here the recipe sizes.
-The largest connected component of the kept links has 6,516 ingredients and 84,089 links. % src: global_structure, Networks
+The test keeps 84,102 pairs. Their largest connected component has 6,516 ingredients and 84,089 links. % src: global_structure, Networks
 We call this unweighted network the backbone, and every result refers to it unless another network is named.
 
 To check that the results do not depend on how we select these links, we repeat the main comparisons with two alternative selection rules (Section~\ref{sec:structure}). % src: global_structure section 4
@@ -30,6 +30,7 @@ We assign hub roles as in \citet{guimera2005functional}, but based on the consen
 An ingredient is a hub if its degree within its community is at least 2.5 standard deviations above the community mean. % src: breakdown section 2b (z >= 2.5)
 Its participation coefficient $P_i = 1 - \sum_s (k_{is}/k_i)^2$, where $k_{is}$ counts its links into community $s$, is 0 when all links stay in its own community.
 Hubs with $P_i \le 0.30$ are provincial and hubs with $0.30 < P_i \le 0.75$ connectors. % src: breakdown section 2b (roles_of)
+This stricter definition is used only for the hub roles (Section~\ref{sec:universal}). Elsewhere, ``hub'' means an ingredient that is central in the whole network, by its number of links or another centrality measure.
 
 \paragraph{Robustness.}
 In a targeted attack we repeatedly remove the ingredient of highest current degree, and in random failure we remove ingredients at random (mean of 10 runs). % src: global_structure section 3; course L07 (random failure, targeted attack)

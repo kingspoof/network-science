@@ -22,8 +22,8 @@ Under a targeted attack, it breaks down when 15\% of the ingredients are removed
 Shuffled recipes also break down much earlier than their configuration model (at 0.02 against 0.10 on the restricted backbone). % src: backbone_checks section 1 (real 0.04 vs 0.18; shuffled 0.02 vs 0.10, 5 seeds; length-corrected shuffled 0.02 vs 0.16)
 So an early breakdown can also happen without real ingredient combinations.
 
-What falls apart are mainly single ingredients, not whole cuisines.
-When 15\% are removed, the largest component still holds 2,665 ingredients, and each of the five largest communities still has about half of its remaining ingredients in it. % src: breakdown cell 4 (0.45--0.55 for the five largest communities at 15%)
+At 15\% removed, what falls apart are mainly single ingredients, not whole cuisines.
+The largest component then still holds 2,665 ingredients, and each of the five largest communities still has about half of its remaining ingredients in it. % src: breakdown cell 4 (0.45--0.55 for the five largest communities at 15%)
 Most of the others are satellites: 2,372 ingredients left on their own because all their partners were removed. % src: breakdown section 1
 The remaining ingredients, about 500, form small pieces of at most 8 ingredients. % src: 6,516 x 0.85 - 2,665 - 2,372 = about 500
 Satellites make up 43\% of the remaining ingredients, compared with 31--32\% in the configuration model. % src: breakdown section 1, satellite check (configuration model seeds 0--2: 1,792 / 1,785 / 1,739)
@@ -31,7 +31,7 @@ Satellites make up 43\% of the remaining ingredients, compared with 31--32\% in 
 Whole groups of ingredients do not hold the backbone together.
 We removed one allergen group at a time, and also all animal products. Animal products alone carry 41\% of the links.
 In every case, at most 3.5\% of the remaining ingredients were cut off from the largest component (Figure~\ref{fig:universal_attack}b). % src: breakdown sections 3 and 4
-No group did clearly more damage than random ingredients of the same degrees. % src: breakdown sections 3 and 4 (milk and mustard: 17/20 draws cut off less, inside the 5--95% range)
+No group did clearly more damage than random ingredients of similar degrees. % src: breakdown sections 3 and 4 (milk and mustard: 17/20 draws cut off less, inside the 5--95% range)
 Animal products, gluten, tree nuts and crustaceans even did less damage than each of the 20 random draws. % src: breakdown sections 3 and 4 (0/20 draws >= observed: gluten, tree nut, crustacean, meat, meat and seafood, all animal products)
 
 This result has limits.
@@ -42,6 +42,6 @@ Finally, a few allergen labels are known to be wrong (Section~\ref{sec:dataset})
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/breakdown_removal.pdf}
-  \caption{(a)~Largest component of the backbone and its configuration model (1 seed) under a targeted attack, and the backbone under random failure (grey, mean of 10 runs); numbers mark the breakdown. (b)~Removing one allergen or animal-product group (blue) or as many random ingredients of the same degrees (grey, mean of 20 draws); the largest groups are labelled.}
+  \caption{(a)~Largest component of the backbone and its configuration model (1 seed) under a targeted attack, and the backbone under random failure (grey, mean of 10 runs); numbers mark the breakdown. (b)~Removing one allergen or animal-product group (blue) or as many random ingredients of similar degrees (grey, mean of 20 draws); the largest groups are labelled.}
   \label{fig:universal_attack}
 \end{figure}
