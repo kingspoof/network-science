@@ -1,10 +1,19 @@
 % Owner: Jonas. Status: prose draft (2026-12-31), drafted with Claude. Included below the heading in substitutions.tex.
 % All numbers: analysis/meat_replacements.ipynb (section named per line); intervals are bootstrapped over unique pairs.
-Comparing an ingredient's partners across diets does not find meat-free replacements for meat either.
-In savoury recipes with and without meat, matched in country and recipe length, we describe each ingredient by its PPMI vector (here with expected counts per country and recipe length), and score a meat-free candidate higher the more its meat-free vector resembles the meat's, beyond how much the two already resemble each other in meat recipes. % src: intro and section 2, C "gain"
-We test this on the 354 Recipe1MSubs comments that replace a meat with a meat-free ingredient we can score, by the percentile of the named substitute among all candidates (0.5 is chance). % src: section 4 (354 of 771)
-The mean percentile is 0.54 (95\% interval 0.46 to 0.62), which cannot be told apart from chance, while popularity alone reaches 0.72 (0.68 to 0.76). % src: section 4.2, intervals clustered by unique pair
-Ranking candidates by how high the meat places among all ingredients of meat recipes that resemble them does better: it matches popularity (0.71) and keeps some signal among equally popular candidates (0.63 against 0.51). % src: sections 4 and 4.2, "C reciprocal rank", percentile and popularity-matched
-Its top five suggestions for nine common meats are still not usable: only 8 of 45 are substitutes that a comment names, against 12 for the five most popular candidates, and for chicken breast it suggests cucumber and red onion. % src: section 4.3
-Tofu is the exception: among equally popular candidates, the first score places it at 0.91 and popularity at 0.20, although we looked at tofu separately only after seeing the results. % src: section 4.2, tofu alone, popularity-matched, 52 comments, post hoc
-Overall, as for all substitutions, similar partners mostly show what an ingredient is cooked with, not what replaces it.
+Comparing an ingredient's partners in recipes with and without meat does not find replacements either.
+We use savoury recipes, matched by country and recipe length.
+We describe each ingredient by its PPMI vector, here with expected counts per country and recipe length.
+The idea is that a replacement, cooked without meat, should have partners like those of the meat in meat recipes.
+
+A first score, the shift score, asks whether a candidate becomes more like the meat when we move from meat recipes to meat-free ones.
+We test it on 354 substitutions that users named in recipe comments (Recipe1MSubs), each replacing a meat with one of our meat-free candidates. % src: section 4 (354 of 771)
+For each substitution, we check how high the substitute ranks among all candidates, as a percentile.
+With the shift score, the substitute reaches 0.54 on average, no clear improvement on the 0.5 expected by chance, while ranking by popularity alone reaches 0.72. % src: section 4.2, intervals clustered by unique pair
+Tofu is an exception. Compared with equally popular candidates, tofu reaches 0.91 and popularity only 0.20. However, we looked at tofu separately only after seeing the results. % src: section 4.2, tofu alone, popularity-matched, 52 comments, post hoc
+
+A second score, the ranking score, works differently. For a candidate such as tofu, we order all ingredients of meat recipes by how similar their partners are to those of tofu in meat-free recipes. The higher chicken comes in this order, the better tofu scores as a replacement for chicken.
+On the same test, the ranking score does better and reaches 0.71, about the same as popularity. % src: sections 4 and 4.2, "C reciprocal rank", percentile and popularity-matched
+Its suggestions are still not usable.
+Of its top five suggestions for nine common meats, only 8 of 45 were named by users even once. % src: section 4.3
+As an example, it suggests cucumber and red onion for chicken breast.
+Simply suggesting the five most common ingredients in meat-free recipes for every meat would give 12. % src: section 4.3

@@ -3,35 +3,41 @@
 \subsection{Shared hubs and robustness}
 \label{sec:universal}
 
-Cuisines share two broad communities and a set of hub ingredients, but few links.
-The best-connected ingredients hold the backbone together, as they also do with shuffled recipes, while no allergen or animal-product group does.
+The best-connected ingredients hold the backbone together, while no allergen or animal-product group does. Shuffled recipes are also held together by their best-connected ingredients.
 
-The backbone splits into communities more clearly than its degrees imply, with modularity 0.52 against 0.14 for 10 networks rewired with the same degrees. % src: communities sections 7 and 8 (Roger); igraph rewire, about 10 swaps per link
+The backbone has clear communities. Its modularity is 0.52, compared with 0.14 for random networks with the same degrees (10 networks). % src: communities sections 7 and 8 (Roger); igraph rewire, about 10 swaps per link
 Its consensus partition (Section~\ref{sec:methods_communities}) has 7 communities with at least 10 ingredients. % src: communities section 8 (Roger); 22 communities in all, breakdown cell 2. Label sec:methods_communities: Roger's 3.4
 Two of them, the savoury Western and the sweet community, hold 58\% of the ingredients and are used by recipes from all regions, least in East, Southeast and South Asia (Section~\ref{sec:communities}). % src: communities section 8 (Roger), world map cell 49; 58% = (1,992 + 1,810) / 6,516, breakdown cell 2. Label sec:communities: Roger's 4.3
-Only 72 links are significant in at least 40 of the 51 countries with at least 2,000 recipes, among them baking pairs and aromatic bases such as garlic with onion. % src: links_fusion part 1 section 1 (Roger)
-When the country labels are shuffled, so that every country is a random sample of all recipes, 365 links pass the same threshold. % src: links_fusion part 1 section 1 (Roger)
-Countries thus share far fewer links than if they all drew from one common pool of recipes.
+We build a backbone for each of the 51 countries with at least 2,000 recipes. Only 72 links appear in 40 or more of them, among them baking pairs and aromatic bases such as garlic with onion. % src: links_fusion part 1 section 1 (Roger)
+When the country labels are shuffled, so that every country is a random sample of all recipes, 365 links appear in 40 or more backbones. % src: links_fusion part 1 section 1 (Roger)
+The real countries reach only about a fifth of that number.
+So which ingredients are combined depends on the country.
 
 Most hubs connect the communities.
 Of the 207 hubs, 127 are connector hubs, such as garlic, onion, scallion, ginger, soy sauce and pepper. % src: breakdown section 2b (127 connector, 79 provincial, 1 kinless hub)
-Another 79 are provincial hubs with most of their links in their own community, such as olive oil, sesame oil, parsley and thyme, and one is a kinless hub with links spread over many communities. % src: breakdown section 2b
+Another 79 are provincial hubs with most of their links in their own community, such as olive oil, sesame oil, parsley and thyme. The remaining one, lime, has its links spread over many communities. % src: breakdown section 2b
 
-Removing the best-connected ingredients breaks the backbone early, but shuffled recipes break down early too.
-A targeted attack breaks the backbone at 15\% of the ingredients removed and its configuration model at 20\% (Figure~\ref{fig:universal_attack}a). % src: global_structure section 3; breakdown section 1
-On the restricted backbone, shuffled recipes also break down much earlier than their configuration model (0.02 against 0.10), so no particular combinations are needed for it. % src: backbone_checks section 1 (real 0.04 vs 0.18; shuffled 0.02 vs 0.10, 5 seeds; length-corrected shuffled 0.02 vs 0.16)
-The backbone loses single ingredients rather than whole cuisines.
-At 15\% removed, each of the five largest communities still has about half of its remaining ingredients in the largest component, which holds 2,665 ingredients. % src: breakdown cell 4 (0.45--0.55 for the five largest communities at 15%)
-The rest are pieces of at most 8 ingredients and 2,372 satellites, single ingredients whose partners were all among the removed hubs. % src: breakdown section 1
-Satellites make up 43\% of the ingredients not removed, against 31--32\% in the configuration model. % src: breakdown section 1, satellite check (configuration model seeds 0--2: 1,792 / 1,785 / 1,739)
-We did not count them on shuffled recipes.
+Removing the best-connected ingredients breaks the backbone early.
+Under a targeted attack, it breaks down when 15\% of the ingredients are removed, but its configuration model only at 20\% (Figure~\ref{fig:universal_attack}a). % src: global_structure section 3; breakdown section 1
+Shuffled recipes also break down much earlier than their configuration model (at 0.02 against 0.10 on the restricted backbone). % src: backbone_checks section 1 (real 0.04 vs 0.18; shuffled 0.02 vs 0.10, 5 seeds; length-corrected shuffled 0.02 vs 0.16)
+The early breakdown therefore does not depend on which ingredients are combined.
+
+What falls apart are mainly single ingredients, not whole cuisines.
+When 15\% are removed, the largest component still holds 2,665 ingredients, and each of the five largest communities still has about half of its remaining ingredients in it. % src: breakdown cell 4 (0.45--0.55 for the five largest communities at 15%)
+Most of the others are satellites: 2,372 ingredients left on their own because all their partners were removed. % src: breakdown section 1
+The remaining ingredients, about 500, form small pieces of at most 8 ingredients. % src: 6,516 x 0.85 - 2,665 - 2,372 = about 500
+Satellites make up 43\% of the remaining ingredients, compared with 31--32\% in the configuration model. % src: breakdown section 1, satellite check (configuration model seeds 0--2: 1,792 / 1,785 / 1,739)
 
 Whole groups of ingredients do not hold the backbone together.
-Removing all ingredients of one allergen, or all animal products with 41\% of the links, cuts off at most 3.5\% of the remaining ingredients (Figure~\ref{fig:universal_attack}b). % src: breakdown sections 3 and 4
-No group cuts off clearly more than as many random ingredients of the same degrees. % src: breakdown sections 3 and 4 (milk and mustard: 17/20 draws cut off less, inside the 5--95% range)
-Animal products, gluten, tree nuts and crustaceans even cut off less than each of 20 random draws, so they matter less than random ingredients of the same degrees. % src: breakdown sections 3 and 4 (0/20 draws >= observed: gluten, tree nut, crustacean, meat, meat and seafood, all animal products)
-These removals do not let the network rewire or substitute ingredients. % src: breakdown
-The degree matching is also coarse, since the top of the 9 degree bins spans degrees 65 to 926, and a few allergen labels are known to be wrong (Section~\ref{sec:dataset}). % src: breakdown section 3 (bins printed there); labels: Lucien's hand check of 2026-12-28, 14 wrong allergen labels (dataset_stats section 4)
+We removed one allergen group at a time, and also all animal products. Animal products alone carry 41\% of the links.
+In every case, at most 3.5\% of the remaining ingredients were cut off from the largest component (Figure~\ref{fig:universal_attack}b). % src: breakdown sections 3 and 4
+No group did clearly more damage than random ingredients of the same degrees. % src: breakdown sections 3 and 4 (milk and mustard: 17/20 draws cut off less, inside the 5--95% range)
+Animal products, gluten, tree nuts and crustaceans even did less damage than each of the 20 random draws. % src: breakdown sections 3 and 4 (0/20 draws >= observed: gluten, tree nut, crustacean, meat, meat and seafood, all animal products)
+
+This result has limits.
+Our removals do not add new links, although cooks may replace a missing ingredient. % src: breakdown
+The comparison with random ingredients is also rough, since the highest of the 9 degree groups ranges from degree 65 to 926.
+Finally, a few allergen labels are known to be wrong (Section~\ref{sec:dataset}). % src: breakdown section 3 (bins printed there); labels: Lucien's hand check of 2026-12-28, 14 wrong allergen labels (dataset_stats section 4)
 
 \begin{figure}[t]
   \centering
