@@ -13,7 +13,7 @@ This full network has $N = 8{,}612$ ingredients and 1,748,421 links. % src: glob
 To keep only the links that popularity does not explain, we build a statistically validated network \citep{tumminello2011validated}. % src: course L12
 If ingredients were placed in recipes independently, ingredients $i$ and $j$ would share $n_i n_j / R$ recipes, where $n_i$ is the number of recipes containing $i$ and $R = 936{,}212$ the number of recipes. % src: library/cooccurrence.py (expected)
 A link is kept if the observed number is significantly larger under a Poisson test, at level 0.01 with a Bonferroni correction over all $N(N-1)/2$ ingredient pairs. % src: library/cooccurrence.py (significant_links); CLAUDE.md
-This differs from \citet{tumminello2011validated}, who use a hypergeometric test.
+This differs from \citet{tumminello2011validated}, who use a hypergeometric test and, in their full method, also account for the degrees of the other node set, here the recipe sizes. We do not, but a recipe-length correction barely changes the backbone's clustering, assortativity and breakdown (Section~\ref{sec:structure}).
 The largest connected component of the kept links has 6,516 ingredients and 84,089 links. % src: global_structure, Networks
 We call this unweighted network the backbone, and every result refers to it unless another network is named.
 
