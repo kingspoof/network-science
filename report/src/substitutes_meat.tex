@@ -6,7 +6,7 @@ We describe each ingredient by its PPMI vector, here with expected counts per co
 The idea is that a replacement, cooked without meat, should have partners like those of the meat in meat recipes.
 
 A first score, the shift score, asks whether a candidate becomes more like the meat when we move from meat recipes to meat-free ones.
-We test it on 354 substitutions that users named in recipe comments (Recipe1MSubs), each replacing a meat with one of our meat-free candidates. % src: section 4 (354 of 771)
+We test it on 354 substitutions that users named in recipe comments (Recipe1MSubs, \citealp{fatemi2023substitute}), each replacing a meat with one of our meat-free candidates. % src: section 4 (354 of 771)
 For each substitution, we check how high the substitute ranks among all candidates, as a percentile.
 With the shift score, the substitute reaches 0.54 on average, no clear improvement on the 0.5 expected by chance, while ranking by popularity alone reaches 0.72. % src: section 4.2, intervals clustered by unique pair
 Tofu is an exception. Compared with equally popular candidates, tofu reaches 0.91 and popularity only 0.20. However, we looked at tofu separately only after seeing the results. % src: section 4.2, tofu alone, popularity-matched, 52 comments, post hoc

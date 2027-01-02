@@ -8,8 +8,8 @@ The best-connected ingredients hold the backbone together, while no allergen or 
 The backbone has clear communities. Its modularity is 0.52, compared with 0.14 for random networks with the same degrees (10 networks). % src: communities sections 7 and 8 (Roger); igraph rewire, about 10 swaps per link
 Its consensus partition (Section~\ref{sec:methods_communities}) has 7 communities with at least 10 ingredients. % src: communities section 8 (Roger); 22 communities in all, breakdown cell 2. Label sec:methods_communities: Roger's 3.4
 Two of them, the savoury Western and the sweet community, hold 58\% of the ingredients and are used by recipes from all regions, least in East, Southeast and South Asia (Section~\ref{sec:communities}). % src: communities section 8 (Roger), world map cell 49; 58% = (1,992 + 1,810) / 6,516, breakdown cell 2. Label sec:communities: Roger's 4.3
-We build a backbone for each of the 51 countries with at least 2,000 recipes. Only 72 links appear in 40 or more of them, among them baking pairs and aromatic bases such as garlic with onion. % src: links_fusion part 1 section 1 (Roger)
-When the country labels are shuffled, so that every country is a random sample of all recipes, 365 links appear in 40 or more backbones. % src: links_fusion part 1 section 1 (Roger)
+We repeat the backbone test of Section~\ref{sec:methods_network} for every backbone link, separately in each of the 51 countries with at least 2,000 recipes. Only 72 links are significant in 40 or more of them, among them baking pairs and aromatic bases such as garlic with onion. % src: links_fusion part 1 section 1 (Roger)
+When the country labels are shuffled, so that every country is a random sample of all recipes, 365 links are significant in 40 or more of them. % src: links_fusion part 1 section 1 (Roger)
 The real countries reach only about a fifth of that number.
 So which ingredients are combined depends on the country.
 
@@ -20,7 +20,7 @@ Another 79 are provincial hubs with most of their links in their own community, 
 Removing the best-connected ingredients breaks the backbone early.
 Under a targeted attack, it breaks down when 15\% of the ingredients are removed, but its configuration model only at 20\% (Figure~\ref{fig:universal_attack}a). % src: global_structure section 3; breakdown section 1
 Shuffled recipes also break down much earlier than their configuration model (at 0.02 against 0.10 on the restricted backbone). % src: backbone_checks section 1 (real 0.04 vs 0.18; shuffled 0.02 vs 0.10, 5 seeds; length-corrected shuffled 0.02 vs 0.16)
-The early breakdown therefore does not depend on which ingredients are combined.
+So an early breakdown can also happen without real ingredient combinations.
 
 What falls apart are mainly single ingredients, not whole cuisines.
 When 15\% are removed, the largest component still holds 2,665 ingredients, and each of the five largest communities still has about half of its remaining ingredients in it. % src: breakdown cell 4 (0.45--0.55 for the five largest communities at 15%)
