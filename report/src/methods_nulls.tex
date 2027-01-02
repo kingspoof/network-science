@@ -19,7 +19,7 @@ To give both networks the same number of links, we therefore take the pairs with
 A p-value is the probability that a pair shares at least that many recipes by chance, so a small value means this is unlikely.
 Two rare ingredients are expected to share almost no recipe by chance, so even a few shared recipes look surprising and give a small p-value. % src: backbone_checks section 1 (markdown before the fair comparison: the unrestricted shuffled backbone spans all 8,612 ingredients)
 To keep such pairs out of the list, we only consider pairs that chance alone would put together in at least one recipe ($n_i n_j / R \ge 1$).
-We call the resulting networks \emph{restricted backbones}. We build one from the real recipes and one from each shuffle. All of them have 62,083 links, or 58,240 with the recipe-length correction. The real one has 4,431 ingredients and the shuffled ones between 6,415 and 6,493. % src: backbone_checks sections 1 and 2 (with the recipe-length correction 58,240 pairs, 4,372 ingredients)
+Of the 84,102 significant pairs of the real recipes, 62,083 meet this condition. We then take as many pairs from each shuffle. With the recipe-length correction, this number is 58,240. We call the resulting networks \emph{restricted backbones}. The real one has 4,431 ingredients and the shuffled ones between 6,415 and 6,493. % src: backbone_checks sections 1 and 2 (with the recipe-length correction 58,240 pairs, 4,372 ingredients)
 Because these networks differ in their degrees, we compare each one with a configuration model built from its own degrees.
 
 \paragraph{Group removals.}
