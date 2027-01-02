@@ -7,7 +7,7 @@ We asked to what extent a global ingredient network is organised around regional
 Region is the dominant factor, on top of a base of ingredients that all cuisines share, while diet has little impact.
 
 \paragraph{Structure beyond popularity.}
-This answer is based on the backbone, because the full network mostly reflects how common each ingredient is (Section~\ref{sec:structure}). % (Jonas)
+This answer is based on the backbone, because the full network's structure mostly follows from its degrees (Section~\ref{sec:structure}). % (Jonas)
 The backbone is about four times as clustered as its degrees predict. % (Jonas) src: structure.tex (0.53 vs 0.13)
 Among pairs expected in at least one recipe, shuffled recipes reproduce about 40\% of the extra clustering, which is therefore due to recipe sizes and ingredient popularity. % (Jonas) src: structure.tex (0.72 / 1.80, restricted backbone)
 The rest relates to which ingredients are used together, within a dish or within a cuisine. % (Jonas) src: structure.tex
@@ -23,11 +23,11 @@ Cuisines share ingredients more than they share pairings.
 Two large communities, one savoury and one sweet, are used in all regions, but few links hold in most countries (Section~\ref{sec:universal}). % (Jonas) 72 links in at least 40 of 51 countries
 The hubs of the backbone are aromatic ingredients such as garlic and onion rather than staples, and the majority of them connect several communities (Sections~\ref{sec:hubs} and~\ref{sec:universal}). % (Lucien) src: hubs section 2; (Jonas) 127 of 207 are connector hubs
 Hubs are central in different ways: salt is linked to the best-connected ingredients, whereas sugar connects baking with Asian cooking. % (Lucien) src: hubs section 6
-Removing the hubs breaks the backbone early, but shuffled recipes break down early too, and no allergen or group of animal products holds the network together. % (Jonas) src: universal_roles.tex
+Removing the best-connected ingredients breaks the backbone early, but shuffled recipes break down early too. No allergen or group of animal products holds the network together. % (Jonas) src: universal_roles.tex
 
 \paragraph{Dietary categories.}
 The networks of vegan, vegetarian, pescatarian and omnivore recipes all have a similar structure, but the types of dishes vary (Section~\ref{sec:diets}). % (Jonas) src: diets.tex, Table 2
-Vegetarian recipes are mainly sweet, omnivore recipes mainly savoury Western, and pescatarian recipes often East Asian. % (Jonas) src: diets.tex (65%, 61%, 36%)
+Vegetarian recipes are mainly sweet, omnivore recipes mainly savoury Western, and pescatarian recipes are more often East Asian than others. % (Jonas) src: diets.tex (65%, 61%, 36%)
 Differences between diets are therefore partly differences between kinds of dishes and between regions. % interpretation
 
 \paragraph{Substitutes.}
@@ -38,7 +38,7 @@ However, the network does well at completing a recipe: a removed ingredient is a
 
 \paragraph{Limitations.}
 Our recipes were taken from websites and are not a random sample of what people cook.
-Japan supplies about 15\% of them; nevertheless, our global measures remain the same without it. % (Jonas) src: backbone_checks section 4
+Japan supplies about 15\% of them; nevertheless, our global measures barely change without it. % (Jonas) src: backbone_checks section 4
 Of the 88 countries, 32 are represented by a single website, so some of their characteristics may be due to that website. % (Lucien) src: dataset_stats section 3
 We did not remove duplicate recipes. % src: FINDINGS, decided 2026-12-16
 The translation of ingredient names and the assignment of diet, food group and allergens were done by a language model (Section~\ref{sec:dataset}). % (Lucien)
